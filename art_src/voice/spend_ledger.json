@@ -1,0 +1,29 @@
+{
+ "currency": "USD",
+ "note": "Estimated paid-price spend. No secrets in this file.",
+ "spent_usd": 0.0,
+ "reserved": {},
+ "entries": [
+  {
+   "usd": 0.0,
+   "ts": "2026-12-12T14:12:51",
+   "model": "gemini-3.8-flash-lite-tts",
+   "kind": "probe",
+   "text": "Your process has been terminated!",
+   "id": "ec7d775d26fb",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "usage_source": "released: HTTP 402",
+   "reserved_usd": 0.098361
+  }
+ ],
+ "by_model": {
+  "gemini-3.8-flash-lite-tts": {
+   "calls": 1,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "usd": 0.0
+  }
+ },
+ "updated": "2026-12-12T14:12:51+0100"
+}

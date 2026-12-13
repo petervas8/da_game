@@ -1,0 +1,12 @@
+{
+  "mode": "backdrop",
+  "path": "env/wedding_far.png",
+  "output": "env/wedding/far.png",
+  "size": [960, 540],
+  "depth": "far",
+  "levels": [48, 195],
+  "ramp": ["3e3546", "484a77", "625565", "7f708a", "7f708a"],
+  "warm": ["45293f", "694f62", "625565", "966c6c", "7f708a"],
+  "threshold": 6,
+  "smooth": true
+}

@@ -1,0 +1,12 @@
+{
+  "mode": "backdrop",
+  "path": "env/wedding_mid.png",
+  "output": "env/wedding/mid.png",
+  "size": [960, 540],
+  "depth": "mid",
+  "chroma": "green",
+  "levels": [10, 200],
+  "ramp": ["2e222f", "323353", "484a77", "625565", "7f708a"],
+  "warm": ["2e222f", "45293f", "753c54", "694f62", "966c6c"],
+  "crop": [50, 0, 1609, 948]
+}

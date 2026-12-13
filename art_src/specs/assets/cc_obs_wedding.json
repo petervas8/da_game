@@ -1,0 +1,40 @@
+{
+  "mode": "sprite",
+  "output": "games/chaos-crew/obs_wedding.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "rows": [
+    {
+      "path": "props/chaos-crew/wedding.png",
+      "chroma": "green",
+      "size": [96, 112],
+      "names": [
+        "obs_cake"
+      ],
+      "boxes": [
+        [63, 23, 703, 701]
+      ]
+    },
+    {
+      "path": "props/chaos-crew/wedding.png",
+      "chroma": "green",
+      "size": [56, 64],
+      "names": [
+        "obs_table_round"
+      ],
+      "boxes": [
+        [804, 54, 1367, 677]
+      ]
+    },
+    {
+      "path": "props/chaos-crew/wedding.png",
+      "chroma": "green",
+      "size": [64, 56],
+      "names": [
+        "obs_speaker_stack"
+      ],
+      "boxes": [
+        [1486, 151, 2121, 627]
+      ]
+    }
+  ]
+}

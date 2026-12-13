@@ -1,0 +1,213 @@
+{
+  "frames": {
+    "obs_hydrant": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 36
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 36
+      },
+      "sourceSize": {
+        "w": 24,
+        "h": 36
+      }
+    },
+    "obs_float_a_0": {
+      "frame": {
+        "x": 0,
+        "y": 36,
+        "w": 112,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 84
+      }
+    },
+    "obs_float_a_1": {
+      "frame": {
+        "x": 112,
+        "y": 36,
+        "w": 112,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 84
+      }
+    },
+    "obs_float_b_0": {
+      "frame": {
+        "x": 0,
+        "y": 120,
+        "w": 112,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 84
+      }
+    },
+    "obs_float_b_1": {
+      "frame": {
+        "x": 112,
+        "y": 120,
+        "w": 112,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 84
+      }
+    },
+    "obs_float_c_0": {
+      "frame": {
+        "x": 0,
+        "y": 204,
+        "w": 112,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 84
+      }
+    },
+    "obs_float_c_1": {
+      "frame": {
+        "x": 112,
+        "y": 204,
+        "w": 112,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 84
+      }
+    },
+    "lane_marker": {
+      "frame": {
+        "x": 0,
+        "y": 288,
+        "w": 112,
+        "h": 8
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 112,
+        "h": 8
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 8
+      }
+    },
+    "lane_arrow_0": {
+      "frame": {
+        "x": 0,
+        "y": 296,
+        "w": 16,
+        "h": 12
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 12
+      },
+      "sourceSize": {
+        "w": 16,
+        "h": 12
+      }
+    },
+    "lane_arrow_1": {
+      "frame": {
+        "x": 16,
+        "y": 296,
+        "w": 16,
+        "h": 12
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 12
+      },
+      "sourceSize": {
+        "w": 16,
+        "h": 12
+      }
+    }
+  },
+  "meta": {
+    "image": "obs_street.png",
+    "format": "RGBA8888",
+    "scale": "1",
+    "size": {
+      "w": 224,
+      "h": 308
+    }
+  }
+}

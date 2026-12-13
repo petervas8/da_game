@@ -1,0 +1,73 @@
+{
+  "mode": "sprite",
+  "output": "games/bomb-squad/tiles_bunker.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "rows": [
+    {
+      "path": "props/bomb-squad/fixed_code.png",
+      "outline": false,
+      "size": [48, 48],
+      "boxes": [
+        [0, 0, 48, 48],
+        [48, 0, 96, 48],
+        [96, 0, 144, 48],
+        [144, 0, 192, 48]
+      ],
+      "names": [
+        "floor_a",
+        "floor_b",
+        "floor_c",
+        "floor_spawn"
+      ]
+    },
+    {
+      "path": "props/bomb-squad/walls.png",
+      "chroma": "magenta",
+      "size": [48, 48],
+      "boxes": [
+        [63, 59, 381, 392],
+        [63, 499, 381, 833]
+      ],
+      "names": [
+        "wall_border",
+        "pillar"
+      ],
+      "remap": {
+        "f9c22b": "9babb2",
+        "fbb954": "9babb2",
+        "fbff86": "c7dcd0",
+        "f79617": "7f708a",
+        "a884f3": "7f708a",
+        "fca790": "9babb2"
+      }
+    },
+    {
+      "path": "props/bomb-squad/crates.png",
+      "chroma": "magenta",
+      "size": [48, 48],
+      "remap": {
+        "fb6b1d": "e6904e",
+        "ea4f36": "cd683d",
+        "b33831": "9e4539",
+        "ae2334": "7a3045",
+        "d5e04b": "fbb954",
+        "f79617": "fbb954",
+        "eaaded": "c7dcd0"
+      },
+      "boxes": [
+        [69, 64, 287, 258],
+        [359, 64, 580, 258],
+        [624, 64, 907, 258],
+        [925, 64, 1225, 258],
+        [1215, 39, 1525, 258]
+      ],
+      "names": [
+        "crate",
+        "crate_burn_0",
+        "crate_burn_1",
+        "crate_burn_2",
+        "crate_burn_3"
+      ]
+    }
+  ]
+}

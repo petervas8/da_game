@@ -1,0 +1,5 @@
+micro-5 5.3.1
+npm: @fontsource/micro-5
+license: OFL-1.1 (see LICENSE)
+homepage: https://github.com/scfried/soft-type-micro
+pixel unit: 150 font units (cap height 5 px)

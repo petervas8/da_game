@@ -1,0 +1,12 @@
+{
+  "mode": "block",
+  "remap": {"625565": "484a77"},
+  "path": "env/temple_wall.png",
+  "output": "games/action-arena/arena_temple_step.png",
+  "size": [460, 32],
+  "tile": [460, 22],
+  "top": ["c7dcd0", "92a984", "374e4a"],
+  "joint": 55,
+  "crop": [0, 351, 2172, 535],
+  "gain": 0.72
+}

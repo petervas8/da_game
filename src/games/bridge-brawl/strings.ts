@@ -1,0 +1,41 @@
+import { registerStrings } from '@/core/i18n';
+
+/** Bridge Brawl UI text. Keys are `bb.<key>`. */
+export const BB_STRINGS = {
+  level: 'LEVEL {n} / {total}',
+  final_level: 'FINAL LEVEL',
+  arena_canyon: 'Canyon Outpost',
+  arena_rooftop: 'Rooftop Gap',
+  arena_mansion: 'Mansion Hall',
+  arena_layout: '{arena} - {layout}',
+  trophy: 'TROPHY!',
+  time_up: 'TIME UP!',
+  tie: 'TIE!',
+  reaches_trophy: '{player} reaches the trophy!',
+  leads_at_time: '{player} was further along',
+  nobody_leads: 'Dead even at the bell',
+  card_title: 'Level {n} of {total}',
+  auto_next: 'Continuing automatically',
+  mult_total: 'x{n}  =  {total}',
+  row_trophy: 'Trophy bonus',
+  row_block: 'Block points',
+  row_mult: 'Block multiplier',
+  row_goal: 'Goal points',
+  row_lost: 'Lost-ball penalty',
+  row_level: 'Level total',
+  row_total: 'Running total',
+  next_level: 'Next level',
+  finish: 'Finish',
+  launch: 'Launch',
+  mult: 'x{n}',
+  jinx: 'JINX!',
+  wide: 'WIDE!',
+  twin: 'TWIN!',
+  tnt: 'BOOM!',
+  goal: 'GOAL!',
+  trophies_one: '{n} trophy',
+  trophies: '{n} trophies',
+  hurry: '{s}',
+} as const;
+
+registerStrings('bb', BB_STRINGS);

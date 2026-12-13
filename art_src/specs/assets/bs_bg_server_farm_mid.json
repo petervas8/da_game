@@ -1,0 +1,18 @@
+{
+  "mode": "backdrop",
+  "output": "games/bomb-squad/bg_server_farm_mid.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "path": "props/bomb-squad/set_server_farm.png",
+  "size": [960, 540],
+  "depth": "mid",
+  "crop": [0, 702, 1122, 1402],
+  "levels": [10, 130],
+  "ramp": [
+    "313638",
+    "3e3546",
+    "323353",
+    "484a77",
+    "547e64"
+  ],
+  "chroma": "magenta"
+}

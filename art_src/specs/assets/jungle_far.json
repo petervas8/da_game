@@ -1,0 +1,10 @@
+{
+  "mode": "backdrop",
+  "path": "env/jungle_far.png",
+  "output": "env/jungle/far.png",
+  "size": [960, 540],
+  "depth": "far",
+  "levels": [74, 253],
+  "ramp": ["323353", "374e4a", "547e64", "7f708a", "92a984"],
+  "smooth": true
+}

@@ -1,0 +1,169 @@
+{
+  "mode": "sprite",
+  "output": "games/bomb-squad/bs_sprites.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "rows": [
+    {
+      "path": "props/bomb-squad/fixed_code.png",
+      "outline": false,
+      "size": [48, 48],
+      "boxes": [
+        [0, 192, 48, 240],
+        [48, 192, 96, 240],
+        [96, 192, 144, 240],
+        [144, 192, 192, 240],
+        [192, 192, 240, 240],
+        [240, 192, 288, 240],
+        [288, 192, 336, 240],
+        [336, 192, 384, 240],
+        [384, 192, 432, 240],
+        [432, 192, 480, 240]
+      ],
+      "names": [
+        "bomb_0",
+        "bomb_1",
+        "bomb_2",
+        "bomb_band_p1",
+        "bomb_band_p2",
+        "bomb_band_p3",
+        "bomb_band_p4",
+        "bomb_flash",
+        "flame_center_0",
+        "flame_mid_h_0"
+      ]
+    },
+    {
+      "path": "props/bomb-squad/fixed_code.png",
+      "outline": false,
+      "size": [48, 48],
+      "boxes": [
+        [0, 240, 48, 288],
+        [48, 240, 96, 288],
+        [96, 240, 144, 288],
+        [144, 240, 192, 288],
+        [192, 240, 240, 288],
+        [240, 240, 288, 288],
+        [288, 240, 336, 288],
+        [336, 240, 384, 288],
+        [384, 240, 432, 288],
+        [432, 240, 480, 288]
+      ],
+      "names": [
+        "flame_tip_0",
+        "flame_center_1",
+        "flame_mid_h_1",
+        "flame_tip_1",
+        "flame_center_2",
+        "flame_mid_h_2",
+        "flame_tip_2",
+        "flame_center_3",
+        "flame_mid_h_3",
+        "flame_tip_3"
+      ]
+    },
+    {
+      "path": "props/bomb-squad/fixed_code.png",
+      "outline": false,
+      "size": [48, 48],
+      "boxes": [
+        [0, 288, 48, 336],
+        [48, 288, 96, 336],
+        [96, 288, 144, 336]
+      ],
+      "names": [
+        "fx_explode_flash",
+        "pu_glow_0",
+        "pu_glow_1"
+      ]
+    },
+    {
+      "path": "props/bomb-squad/fixed_code.png",
+      "outline": false,
+      "size": [16, 16],
+      "boxes": [
+        [0, 336, 16, 352],
+        [16, 336, 32, 352],
+        [32, 336, 48, 352],
+        [48, 336, 64, 352]
+      ],
+      "names": [
+        "pu_sparkle_0",
+        "pu_sparkle_1",
+        "pu_sparkle_2",
+        "pu_sparkle_3"
+      ]
+    },
+    {
+      "path": "props/bomb-squad/fixed_code.png",
+      "outline": false,
+      "size": [64, 64],
+      "boxes": [
+        [0, 352, 64, 416],
+        [64, 352, 128, 416],
+        [128, 352, 192, 416]
+      ],
+      "names": [
+        "shield_bubble_0",
+        "shield_bubble_1",
+        "shield_bubble_2"
+      ]
+    },
+    {
+      "path": "props/bomb-squad/fixed_code.png",
+      "outline": false,
+      "size": [48, 48],
+      "boxes": [
+        [0, 416, 48, 464],
+        [48, 416, 96, 464],
+        [96, 416, 144, 464]
+      ],
+      "names": [
+        "steel_target_0",
+        "steel_target_1",
+        "steel_shadow"
+      ]
+    },
+    {
+      "path": "props/bomb-squad/fixed_code.png",
+      "outline": false,
+      "size": [48, 96],
+      "boxes": [
+        [0, 464, 48, 560]
+      ],
+      "names": [
+        "fx_warp"
+      ]
+    },
+    {
+      "path": "props/bomb-squad/tokens.png",
+      "chroma": "green",
+      "size": [48, 48],
+      "padding": 6,
+      "boxes": [
+        [56, 65, 470, 481],
+        [551, 65, 964, 481],
+        [1046, 65, 1458, 481],
+        [56, 539, 471, 964],
+        [551, 539, 964, 964]
+      ],
+      "names": [
+        "pu_bomb",
+        "pu_range",
+        "pu_speed",
+        "pu_kick",
+        "pu_shield"
+      ]
+    },
+    {
+      "path": "props/bomb-squad/tokens.png",
+      "chroma": "green",
+      "size": [48, 48],
+      "boxes": [
+        [1048, 557, 1456, 947]
+      ],
+      "names": [
+        "steel_block"
+      ]
+    }
+  ]
+}

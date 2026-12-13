@@ -1,0 +1,14 @@
+You are the game-scene engineer for "Bomb Squad" (id `bomb-squad`) in Action Arcade, a Phaser 4.3 + TypeScript browser party game, 960x540 pixel art, controller-first (repo: /home/cloud-desktop/code/da_game). Bomb Squad is the vertical-slice game (DECISIONS.md entry 6): it sets the quality bar for the others.
+
+Read `docs/briefs/SCENE_BRIEF.md` first and follow it exactly (`<id>` = `bomb-squad`). Private e2e port: **5227**. Visual target: `art_src/mockups/game_bomb_squad.png` and `game_bomb_squad_grid.png`; `art_src/mockups/README.md` lists what to copy and what to ignore. A finished scene you can copy structure from: `src/games/trigger-frenzy/` (index.ts, scene/, assets.ts, ART_STATUS.md, tests/e2e/trigger-frenzy.spec.ts).
+
+Rules: GAME_DESIGN.md section 5. Sim API, field units (720x528 px field, 15x11 tiles of 48 px; the scene offsets it), state and event shapes: `src/games/bomb-squad/README.md`; sprites: `ART_NEEDS.md`. 74 unit tests exist.
+
+Game-specific requirements:
+- Layout like the mock-up: the field centred (offset so 720x528 sits inside 960x540 with room for HUD columns left and right), timer on top, per-player badges in the side columns (portrait icon, P-tag + shape, name, round-win stars, current power-up levels: bombs, blast, speed, kick, shield).
+- Heroes as `CharacterSprite` (side view in a top-down game, DECISIONS entry 5): `run` while moving, facing by x direction (keep last facing when moving vertically), `action` when placing a bomb, `ko` on death with a puff and the hero's ko voice line, `victory` for the round winner. Player tag always visible.
+- Tiles: floor flat and pale with a subtle grid, steel pillars solid with ink outline and a top face, crates clearly breakable (wood, cracks). Four arena looks: Bunker, Server Farm (teleport pads), Ice Station (ice patches that read as slippery), Jungle Camp (mud). Code-drawn, final-quality where simple.
+- Bombs: round, ink-outlined, owner-colour band, fuse spark, pulsing faster as the fuse runs out; a kicked bomb slides with dust. Explosions: plus-shaped flames per tile from the event's flame list, bright core, fast and punchy, with crate debris, small shake via `this.fx`, chain reactions visibly staggered. Danger readability matters more than spectacle.
+- Power-ups: five icons that differ by shape and symbol (not colour alone), bob and sparkle; burning power-ups flash and vanish; pickup = pop text + sound.
+- Round flow: round intro ("ROUND 2", arena name), freeze before start, round end banner with the winner (or DRAW), round-win stars filling, hurry-up warning in the last 30 s (siren sound, timer pulsing red, music switch to the hurry track), sudden-death falling steel blocks with a shadow telegraph before they land, match end → results.
+- Movement must feel great on pads and keys: responsive, never sticky, corner assist. Tune the sim's tuning numbers if needed and keep its tests green.

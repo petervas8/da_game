@@ -1,0 +1,49 @@
+{
+ "_note": "Extra audition voices from the Extended Voice Library (GET /v1beta/voices, 2026-12-12). Used only with tts_generate.py --samples --with-extras. Whether these ids work in speech_config is not yet verified (no paid call succeeded).",
+ "bride": [
+  {
+   "voice": "en-gb-advisor-1",
+   "why": "British female voice; the posh English accent comes from the voice, not from the style text"
+  }
+ ],
+ "ohno": [
+  {
+   "voice": "en-gb-assistant-2",
+   "why": "British male, low; suave British spy"
+  }
+ ],
+ "bones": [
+  {
+   "voice": "en-gb-csagent-3",
+   "why": "British male, 62, medium pitch; older professor"
+  }
+ ],
+ "maxine": [
+  {
+   "voice": "en-au-training-1",
+   "why": "Australian female, low, 'energetic, colorful, fast'"
+  }
+ ],
+ "ian": [
+  {
+   "voice": "en-gb-advisor-9",
+   "why": "Glasgow male, low; Scottish without asking the model to fake it"
+  }
+ ],
+ "gran": [
+  {
+   "voice": "en-gb-training-2",
+   "why": "female, 64, medium"
+  },
+  {
+   "voice": "en-us-tutor-9",
+   "why": "female, 65, medium, 'light, airy'"
+  }
+ ],
+ "wuhoo": [
+  {
+   "voice": "en-us-concierge-3",
+   "why": "male, 62, medium, 'light, airy'; elderly and light"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "mode": "backdrop",
+  "output": "games/bomb-squad/bg_server_farm_far.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "path": "props/bomb-squad/set_server_farm.png",
+  "size": [960, 540],
+  "depth": "far",
+  "crop": [0, 0, 1122, 700],
+  "levels": [10, 130],
+  "ramp": [
+    "313638",
+    "3e3546",
+    "323353"
+  ]
+}

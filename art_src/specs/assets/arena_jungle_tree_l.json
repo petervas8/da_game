@@ -1,0 +1,11 @@
+{
+  "mode": "block",
+  "path": "env/jungle_wall.png",
+  "output": "games/action-arena/arena_jungle_tree_l.png",
+  "size": [310, 160],
+  "tile": [310, 179],
+  "top": ["cddf6c", "92a984", "374e4a"],
+  "joint": 62,
+  "crop": [0, 0, 1086, 724],
+  "gain": 0.63
+}

@@ -1,0 +1,19 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/ambusher_0.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "path": "props/maze-mayhem/ambusher.png",
+  "chroma": "green",
+  "size": [
+    48,
+    56
+  ],
+  "boxes": [
+    [
+      88,
+      39,
+      799,
+      830
+    ]
+  ]
+}

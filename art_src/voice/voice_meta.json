@@ -1,0 +1,344 @@
+[
+ {
+  "name": "Zephyr",
+  "id": "zephyr",
+  "gender": "female",
+  "pitch": "high",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Bright, positive, and forward-looking voice with a higher pitch. Recommended for showreels or product announcements."
+ },
+ {
+  "name": "Puck",
+  "id": "puck",
+  "gender": "male",
+  "pitch": "low",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Upbeat, energetic, and cheerful voice with a rich, approachable tone. Recommended for podcasts, conversational agents, entertainment reviews, or ads."
+ },
+ {
+  "name": "Charon",
+  "id": "charon",
+  "gender": "male",
+  "pitch": "low",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Informative and steady voice with a low pitch. Recommended for technical explainers or documentaries."
+ },
+ {
+  "name": "Kore",
+  "id": "kore",
+  "gender": "female",
+  "pitch": "medium",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Firm, direct, and authoritative voice with a medium pitch. Recommended for news reports or official messages."
+ },
+ {
+  "name": "Fenrir",
+  "id": "fenrir",
+  "gender": "male",
+  "pitch": "low",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Excitable, high-energy, and passionate voice with a lower-middle pitch. Recommended for sports clips or energetic intros."
+ },
+ {
+  "name": "Leda",
+  "id": "leda",
+  "gender": "female",
+  "pitch": "high",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Youthful, vibrant, and energetic voice with a higher pitch. Recommended for pop culture updates or gaming content."
+ },
+ {
+  "name": "Orus",
+  "id": "orus",
+  "gender": "male",
+  "pitch": "low",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Firm, serious, and no-nonsense voice with a lower-middle pitch. Recommended for project reports or safety readouts."
+ },
+ {
+  "name": "Aoede",
+  "id": "aoede",
+  "gender": "female",
+  "pitch": "medium",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Breezy, light, and relaxed voice with a medium pitch. Recommended for lifestyle or travel vlogs."
+ },
+ {
+  "name": "Callirrhoe",
+  "id": "callirrhoe",
+  "gender": "female",
+  "pitch": "medium",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Easy-going, relaxed, and casual voice with a medium pitch. Recommended for friendly guides or casual vlogs."
+ },
+ {
+  "name": "Autonoe",
+  "id": "autonoe",
+  "gender": "female",
+  "pitch": "medium",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Bright, positive, and enthusiastic voice with a medium pitch. Recommended for promotions or product feature updates."
+ },
+ {
+  "name": "Enceladus",
+  "id": "enceladus",
+  "gender": "male",
+  "pitch": "low",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Breathy, intimate, and soft-spoken voice with a low pitch. Recommended for storytelling or intimate narrations."
+ },
+ {
+  "name": "Iapetus",
+  "id": "iapetus",
+  "gender": "male",
+  "pitch": "low",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Clear, crisp, and articulate voice with a lower-middle pitch. Recommended for help videos or onboarding walkthroughs."
+ },
+ {
+  "name": "Umbriel",
+  "id": "umbriel",
+  "gender": "male",
+  "pitch": "low",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Easy-going, laid-back, and casual voice with a lower-middle pitch. Recommended for reviews or casual explainers."
+ },
+ {
+  "name": "Algieba",
+  "id": "algieba",
+  "gender": "male",
+  "pitch": "low",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Smooth, relaxed, and polished voice with a low pitch. Recommended for corporate videos or polished explainers."
+ },
+ {
+  "name": "Despina",
+  "id": "despina",
+  "gender": "female",
+  "pitch": "medium",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Smooth, mellow, and polished voice with a medium pitch. Recommended for marketing ads or professional e-learning."
+ },
+ {
+  "name": "Erinome",
+  "id": "erinome",
+  "gender": "female",
+  "pitch": "medium",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Clear, articulate, and precise voice with a medium pitch. Recommended for training walkthroughs or instructions."
+ },
+ {
+  "name": "Algenib",
+  "id": "algenib",
+  "gender": "male",
+  "pitch": "low",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Gravelly, grounded, and hard-hitting voice with a low pitch. Recommended for dramatic narration or intense stories."
+ },
+ {
+  "name": "Rasalgethi",
+  "id": "rasalgethi",
+  "gender": "male",
+  "pitch": "medium",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Informative and measured voice with a medium pitch. Recommended for history lectures or audiobooks."
+ },
+ {
+  "name": "Laomedeia",
+  "id": "laomedeia",
+  "gender": "female",
+  "pitch": "high",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Upbeat, energetic, and positive voice with a higher pitch. Recommended for sales pitches or social media marketing."
+ },
+ {
+  "name": "Achernar",
+  "id": "achernar",
+  "gender": "female",
+  "pitch": "high",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Soft, calm, and soothing voice with a higher pitch. Recommended for quiet or personal storytelling."
+ },
+ {
+  "name": "Alnilam",
+  "id": "alnilam",
+  "gender": "male",
+  "pitch": "low",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Firm, direct, and commanding voice with a lower-middle pitch. Recommended for authoritative instructions or announcements."
+ },
+ {
+  "name": "Schedar",
+  "id": "schedar",
+  "gender": "male",
+  "pitch": "low",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Even, balanced, and steady voice with a lower-middle pitch. Recommended for neutral scripts or documentation readouts."
+ },
+ {
+  "name": "Gacrux",
+  "id": "gacrux",
+  "gender": "female",
+  "pitch": "medium",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Mature, authoritative, and professional voice with a medium pitch. Recommended for official announcements or serious presentations."
+ },
+ {
+  "name": "Pulcherrima",
+  "id": "pulcherrima",
+  "gender": "neutral",
+  "pitch": "medium",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Forward, confident, and direct voice with a medium pitch. Recommended for sales calls or direct prompts."
+ },
+ {
+  "name": "Achird",
+  "id": "achird",
+  "gender": "male",
+  "pitch": "low",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Friendly, approachable, and warm voice with a lower-middle pitch. Recommended for casual walkthroughs or vlogs."
+ },
+ {
+  "name": "Zubenelgenubi",
+  "id": "zubenelgenubi",
+  "gender": "male",
+  "pitch": "low",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Casual, conversational, and laid-back voice with a lower-middle pitch. Recommended for startup updates or casual pitches."
+ },
+ {
+  "name": "Vindemiatrix",
+  "id": "vindemiatrix",
+  "gender": "female",
+  "pitch": "medium",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Gentle, mild, and calming voice with a medium pitch. Recommended for kids content or meditation videos."
+ },
+ {
+  "name": "Sadachbia",
+  "id": "sadachbia",
+  "gender": "male",
+  "pitch": "low",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Lively, animated, and engaging voice with a low pitch. Recommended for daily digests or podcasts."
+ },
+ {
+  "name": "Sadaltager",
+  "id": "sadaltager",
+  "gender": "male",
+  "pitch": "medium",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Knowledgeable and steady voice with a medium pitch. Recommended for scientific explanations or deep dives."
+ },
+ {
+  "name": "Sulafat",
+  "id": "sulafat",
+  "gender": "female",
+  "pitch": "medium",
+  "accent": "General American",
+  "language_code": "en-US",
+  "description": "Warm, inviting, and comforting voice with a medium pitch. Recommended for onboarding screens or warm welcomes."
+ },
+ {
+  "name": "en-gb-advisor-1",
+  "id": "en-gb-advisor-1",
+  "gender": "female",
+  "pitch": "medium",
+  "accent": "Winchester English",
+  "language_code": "en-GB",
+  "description": "30-year-old Lawyer from Winchester. Speaks with a Winchester English accent. Currently at a meditation retreat. Tone is professional yet approachable."
+ },
+ {
+  "name": "en-gb-assistant-2",
+  "id": "en-gb-assistant-2",
+  "gender": "male",
+  "pitch": "low",
+  "accent": "Winchester English",
+  "language_code": "en-GB",
+  "description": "25-year-old Friend from Winchester. Speaks with a Winchester English accent. Currently on the phone. Tone is professional yet approachable."
+ },
+ {
+  "name": "en-gb-csagent-3",
+  "id": "en-gb-csagent-3",
+  "gender": "male",
+  "pitch": "medium",
+  "accent": "Manchester English",
+  "language_code": "en-GB",
+  "description": "62-year-old Customer Service Agent from Manchester. Speaks with a Manchester English accent. Voice is cool, confident, and collaborative."
+ },
+ {
+  "name": "en-au-training-1",
+  "id": "en-au-training-1",
+  "gender": "female",
+  "pitch": "low",
+  "accent": "Sydney English",
+  "language_code": "en-AU",
+  "description": "37-year-old Cooking Show Host from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is energetic, colorful, and fast"
+ },
+ {
+  "name": "en-gb-advisor-9",
+  "id": "en-gb-advisor-9",
+  "gender": "male",
+  "pitch": "low",
+  "accent": "Glasgow English",
+  "language_code": "en-GB",
+  "description": "50-year-old Lawyer from Glasgow. Speaks with a Glasgow English accent. Voice is engaging and empathic."
+ },
+ {
+  "name": "en-gb-training-2",
+  "id": "en-gb-training-2",
+  "gender": "female",
+  "pitch": "medium",
+  "accent": "Winchester English",
+  "language_code": "en-GB",
+  "description": "64-year-old Instructional Video Host from Winchester. Speaks with a Winchester English accent. Voice is natural and clear."
+ },
+ {
+  "name": "en-us-tutor-9",
+  "id": "en-us-tutor-9",
+  "gender": "female",
+  "pitch": "medium",
+  "accent": "West Coast",
+  "language_code": "en-US",
+  "description": "65-year-old Writing Tutor from the West Coast. Speaks with a West Coast accent. Voice is light, airy, and precise"
+ },
+ {
+  "name": "en-us-concierge-3",
+  "id": "en-us-concierge-3",
+  "gender": "male",
+  "pitch": "medium",
+  "accent": "West Coast",
+  "language_code": "en-US",
+  "description": "62-year-old Hotel Concierge from the West Coast. Speaks with a West Coast accent. Voice is light, airy, and precise"
+ }
+]

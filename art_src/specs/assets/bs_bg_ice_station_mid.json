@@ -1,0 +1,17 @@
+{
+  "mode": "backdrop",
+  "output": "games/bomb-squad/bg_ice_station_mid.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "path": "props/bomb-squad/set_ice_station.png",
+  "size": [960, 540],
+  "depth": "mid",
+  "crop": [0, 707, 1115, 1411],
+  "levels": [10, 210],
+  "ramp": [
+    "313638",
+    "3e3546",
+    "484a77",
+    "7f708a"
+  ],
+  "chroma": "magenta"
+}

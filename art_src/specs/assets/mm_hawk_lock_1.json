@@ -1,0 +1,34 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/hawk_lock_1.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "path": "props/maze-mayhem/hawk.png",
+  "chroma": "green",
+  "size": [
+    48,
+    56
+  ],
+  "boxes": [
+    [
+      96,
+      -208,
+      1440,
+      688
+    ]
+  ],
+  "crop": [
+    0,
+    512,
+    1536,
+    1024
+  ],
+  "remap": {
+    "676633": "966c6c",
+    "a2a947": "f9c22b",
+    "f79617": "f9c22b",
+    "4c3e24": "323353",
+    "e83b3b": "ffffff",
+    "ae2334": "fbff86",
+    "6e2727": "f57d4a"
+  }
+}

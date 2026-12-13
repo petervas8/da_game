@@ -1,0 +1,106 @@
+{
+  "mode": "sprite",
+  "output": "games/trigger-frenzy/bandit.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "rows": [
+    {
+      "path": "props/trigger-frenzy/counter.png",
+      "chroma": "green",
+      "size": [112, 112],
+      "boxes": [
+        [47, 7, 461, 391],
+        [480, 12, 894, 394],
+        [902, 7, 1316, 391],
+        [1327, 7, 1741, 391],
+        [1747, 7, 2161, 391]
+      ],
+      "names": [
+        "bandit_counter_idle_0",
+        "bandit_counter_idle_1",
+        "bandit_counter_reach_0",
+        "bandit_counter_reach_1",
+        "bandit_counter_reach_2"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/counter.png",
+      "chroma": "green",
+      "size": [112, 112],
+      "boxes": [
+        [33, 366, 447, 750],
+        [470, 363, 884, 747],
+        [883, 363, 1297, 747],
+        [1298, 363, 1712, 747],
+        [1749, 363, 2163, 747]
+      ],
+      "names": [
+        "bandit_counter_reach_3",
+        "bandit_counter_hit_0",
+        "bandit_counter_hit_1",
+        "bandit_counter_steal_0",
+        "bandit_counter_flee_0"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/sneak.png",
+      "chroma": "green",
+      "size": [36, 32],
+      "boxes": [
+        [24, 60, 415, 407],
+        [468, 60, 859, 407],
+        [911, 59, 1302, 406],
+        [1355, 60, 1746, 407],
+        [26, 478, 417, 825],
+        [465, 459, 856, 806]
+      ],
+      "names": [
+        "bandit_sneak_walk_0",
+        "bandit_sneak_walk_1",
+        "bandit_sneak_walk_2",
+        "bandit_sneak_walk_3",
+        "bandit_sneak_hit_0",
+        "bandit_sneak_duck_0"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/sneak.png",
+      "chroma": "green",
+      "size": [24, 24],
+      "boxes": [
+        [1408, 505, 1673, 828]
+      ],
+      "names": [
+        "bandit_bag_idle"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/counter_rim.png",
+      "size": [112, 112],
+      "boxes": [
+        [0, 0, 112, 112],
+        [112, 0, 224, 112],
+        [224, 0, 336, 112],
+        [336, 0, 448, 112],
+        [448, 0, 560, 112],
+        [560, 0, 672, 112],
+        [672, 0, 784, 112],
+        [784, 0, 896, 112],
+        [896, 0, 1008, 112],
+        [1008, 0, 1120, 112]
+      ],
+      "names": [
+        "bandit_counter_idle_0_rim",
+        "bandit_counter_idle_1_rim",
+        "bandit_counter_reach_0_rim",
+        "bandit_counter_reach_1_rim",
+        "bandit_counter_reach_2_rim",
+        "bandit_counter_reach_3_rim",
+        "bandit_counter_hit_0_rim",
+        "bandit_counter_hit_1_rim",
+        "bandit_counter_steal_0_rim",
+        "bandit_counter_flee_0_rim"
+      ],
+      "outline": false
+    }
+  ]
+}

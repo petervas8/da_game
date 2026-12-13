@@ -1,0 +1,11 @@
+{
+  "mode": "backdrop",
+  "path": "env/menu_mid.png",
+  "output": "ui/backdrop_mid.png",
+  "size": [960, 540],
+  "depth": "mid",
+  "chroma": "green",
+  "levels": [2, 134],
+  "ramp": ["2e222f", "323353", "484a77", "625565", "7f708a"],
+  "warm": ["2e222f", "45293f", "694f62", "966c6c", "ab947a"]
+}

@@ -1,0 +1,175 @@
+import { expect, test, type Page } from '@playwright/test';
+import type { ChaosState } from '../../src/games/chaos-crew/sim/types';
+
+const KEY = 'ChaosCrew';
+
+async function shot(page: Page, name: string): Promise<void> {
+  await page.locator('canvas').screenshot({ path: `test-results/screens/chaos-crew_${name}.png` });
+}
+
+async function start(page: Page, solo: boolean, levels: number, arena = 'random'): Promise<string[]> {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  page.on('console', m => {
+    if (m.location().url.endsWith('/favicon.ico') && m.text().includes('404')) return;
+    if (m.type() === 'error' || /Texture .* has no frame/.test(m.text())) errors.push(m.text());
+  });
+  // Other agents edit files during a run. Keep Vite hot reload out of the test.
+  await page.routeWebSocket(/\/\?token=/, () => {});
+  await page.goto('/?fast=1&mute=1&seed=1&dev=1');
+  await page.waitForFunction(() => (window as any).__AA__?.scene() === 'DevLauncher');
+  await page.evaluate(({ solo, levels, arena }) => {
+    const aa = (window as any).__AA__;
+    if (solo) {
+      (window as any).__pad = aa.input.addVirtualDevice('virt0');
+      aa.session.join('virt0');
+    } else {
+      for (const level of [3, 2, 1, 2]) aa.session.addBot(level);
+    }
+    aa.flow.launch('chaos-crew', { levels, difficulty: 'normal', arena });
+  }, { solo, levels, arena });
+  await page.waitForFunction(key => (window as any).__AA__.game.scene.getScene(key)?.phase === 'playing', KEY);
+  return errors;
+}
+
+type Moment = 'calm' | 'play' | 'line' | 'crash' | 'peak' | 'timeup' | 'card' | 'skip' | 'final';
+
+/** Step the real MatchScene loop to a moment, then hold the frame for the screenshot. */
+async function advance(page: Page, moment: Moment, drive = true) {
+  return page.evaluate(({ key, moment, drive }) => {
+    const sc = (window as any).__AA__.game.scene.getScene(key);
+    const s: ChaosState = sc.sim.state;
+    const pad = (window as any).__pad;
+    const total = () => s.leaders.reduce((n, l) => n + l.followers.length, 0);
+    const reached = () => {
+      switch (moment) {
+        case 'calm': return s.phase === 'intro' && s.phaseTick >= 40;
+        case 'play': return s.phase === 'play' && s.playTick >= 5;
+        case 'line': return s.phase === 'play' && s.leaders.some(l => l.followers.length >= 4);
+        case 'crash': return s.phase === 'play' && s.leaders.some(l => l.invulnTicks > 0 && l.stats.crashes > 0 && l.invulnTicks >= 70);
+        case 'peak': return s.phase === 'play' && total() >= 14 && s.pickups.length > 0;
+        case 'timeup': return s.phase === 'timeup' && s.phaseTick >= 30;
+        case 'card': return s.phase === 'card' && s.phaseTick >= (pad ? 150 : 85);
+        case 'skip': return s.phase === 'intro' || s.phase === 'intermission';
+        case 'final': return s.phase === 'over';
+      }
+    };
+    sc.sys.sceneUpdate = sc.update;
+    for (let i = 0; i < 40000 && !reached() && sc.phase === 'playing'; i++) {
+      if (pad && drive) {
+        const f = sc.botInput(0, 3);
+        pad.setMove(f.moveX, f.moveY);
+        pad.setButton('a', moment === 'skip' || s.phase === 'card' ? true : false);
+      }
+      sc.sys.step(performance.now(), 1000 / 60);
+    }
+    sc.sys.sceneUpdate = () => {};
+    if (!reached()) throw Error(`Missed ${moment} at level ${s.level}, ${s.phase}, tick ${s.tick}`);
+    return { level: s.level, tick: s.tick, totals: s.totals.slice(), phase: s.phase };
+  }, { key: KEY, moment, drive });
+}
+
+async function resume(page: Page): Promise<void> {
+  await page.evaluate(key => {
+    const sc = (window as any).__AA__.game.scene.getScene(key);
+    sc.sys.sceneUpdate = sc.update;
+  }, KEY);
+}
+
+async function finish(page: Page, count: number) {
+  await advance(page, 'final');
+  await resume(page);
+  await page.waitForFunction(key => {
+    const aa = (window as any).__AA__;
+    return aa.flow.step === 'results' && aa.scene() !== key && aa.scene() !== '';
+  }, KEY);
+  const result = await page.evaluate(() => (window as any).__AA__.flow.lastResult);
+  expect(result.gameId).toBe('chaos-crew');
+  expect(result.aborted).toBeFalsy();
+  expect(result.placements).toHaveLength(count);
+  expect(result.placements[0].score).toBeGreaterThan(0);
+}
+
+test('four CPU seats play a full match to results and rematch', async ({ page }) => {
+  test.setTimeout(240_000);
+  const errors = await start(page, false, 3);
+  await advance(page, 'calm');
+  await shot(page, 'intro_4p');
+  await advance(page, 'line');
+  await shot(page, 'calm_4p');
+  await advance(page, 'crash');
+  await shot(page, 'crash_4p');
+  await advance(page, 'peak');
+  await shot(page, 'peak_4p');
+
+  // Ten seconds of normal play with no fast-forward. SwiftShader is software rendering.
+  await resume(page);
+  const perf = await page.evaluate(async () => {
+    const frame = () => new Promise<number>(resolve => requestAnimationFrame(resolve));
+    const intervals: number[] = [];
+    const t0 = await frame();
+    let last = t0;
+    while (last - t0 < 10000) {
+      const now = await frame();
+      intervals.push(now - last);
+      last = now;
+    }
+    intervals.sort((a, b) => a - b);
+    const n = intervals.length;
+    return { frames: n, mean: (last - t0) / n, p95: intervals[Math.floor(n * 0.95)], max: intervals[n - 1] };
+  });
+  console.log('[chaos-crew] Four players, ms per frame (SwiftShader software render)', perf);
+  expect(perf.frames).toBeGreaterThan(0);
+
+  await advance(page, 'timeup');
+  await shot(page, 'timeup');
+  await advance(page, 'card');
+  await shot(page, 'score_card_4p');
+  await finish(page, 4);
+  await page.evaluate(() => (window as any).__AA__.flow.rematch());
+  await page.waitForFunction(key => {
+    const aa = (window as any).__AA__;
+    const sc = aa.game.scene.getScene(key);
+    return aa.scene() === key && sc.phase === 'playing' && sc.sim.state.level === 1;
+  }, KEY);
+  expect(errors).toEqual([]);
+});
+
+test('one virtual pad steers, catches guests, skips a card and finishes solo', async ({ page }) => {
+  test.setTimeout(240_000);
+  const errors = await start(page, true, 3, 'rooftop_party');
+  await advance(page, 'calm', false);
+  await shot(page, 'intro_solo');
+  await advance(page, 'play', false);
+  const moved = await page.evaluate(key => {
+    const sc = (window as any).__AA__.game.scene.getScene(key);
+    const pad = (window as any).__pad;
+    const l = sc.sim.state.leaders[0];
+    sc.sys.sceneUpdate = sc.update;
+    const step = (n: number) => { for (let i = 0; i < n; i++) sc.sys.step(performance.now(), 1000 / 60); };
+    pad.setMove(1, 0);
+    step(6);
+    const h1 = l.heading;
+    pad.setMove(0, 1);
+    step(30);
+    const h2 = l.heading;
+    pad.reset();
+    sc.sys.sceneUpdate = () => {};
+    return { h1, h2 };
+  }, KEY);
+  // A real pad input changed the heading: the stick sets the heading.
+  expect(Math.abs(moved.h2 - moved.h1)).toBeGreaterThan(0.3);
+  await advance(page, 'line');
+  await shot(page, 'solo_play');
+  await advance(page, 'timeup');
+  const card = await advance(page, 'card');
+  expect(card.phase).toBe('card');
+  await shot(page, 'solo_card');
+  const next = await advance(page, 'skip');
+  expect(next.level >= card.level).toBe(true);
+  await page.evaluate(() => (window as any).__pad.reset());
+  await shot(page, 'solo_after_card');
+  await page.evaluate(() => (window as any).__pad.reset());
+  await finish(page, 1);
+  expect(errors).toEqual([]);
+});

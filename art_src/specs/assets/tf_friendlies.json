@@ -1,0 +1,166 @@
+{
+  "mode": "sprite",
+  "output": "games/trigger-frenzy/friendlies.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "rows": [
+    {
+      "path": "props/trigger-frenzy/crew.png",
+      "chroma": "green",
+      "size": [32, 40],
+      "boxes": [
+        [77, 31, 412, 353],
+        [505, 31, 840, 353],
+        [927, 31, 1262, 353],
+        [1352, 31, 1687, 353],
+        [1792, 31, 2127, 353]
+      ],
+      "names": [
+        "friendly_director_f_walk_0",
+        "friendly_director_f_walk_1",
+        "friendly_director_f_walk_2",
+        "friendly_director_f_walk_3",
+        "friendly_director_f_stun_0"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/crew.png",
+      "chroma": "green",
+      "size": [32, 40],
+      "boxes": [
+        [58, 369, 393, 691],
+        [486, 369, 821, 691],
+        [911, 369, 1246, 691],
+        [1336, 369, 1671, 691],
+        [1764, 369, 2099, 691]
+      ],
+      "names": [
+        "friendly_cat_f_walk_0",
+        "friendly_cat_f_walk_1",
+        "friendly_cat_f_walk_2",
+        "friendly_cat_f_walk_3",
+        "friendly_cat_f_stun_0"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/stunt.png",
+      "chroma": "green",
+      "size": [32, 40],
+      "boxes": [
+        [95, 57, 617, 767],
+        [707, 58, 1229, 768],
+        [1325, 32, 1847, 742]
+      ],
+      "names": [
+        "friendly_stunt_f_glide_0",
+        "friendly_stunt_f_glide_1",
+        "friendly_stunt_f_stun_0"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/crew.png",
+      "chroma": "green",
+      "size": [48, 60],
+      "boxes": [
+        [77, 31, 412, 353],
+        [505, 31, 840, 353],
+        [927, 31, 1262, 353],
+        [1352, 31, 1687, 353],
+        [1792, 31, 2127, 353]
+      ],
+      "names": [
+        "friendly_director_m_walk_0",
+        "friendly_director_m_walk_1",
+        "friendly_director_m_walk_2",
+        "friendly_director_m_walk_3",
+        "friendly_director_m_stun_0"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/crew.png",
+      "chroma": "green",
+      "size": [48, 60],
+      "boxes": [
+        [58, 369, 393, 691],
+        [486, 369, 821, 691],
+        [911, 369, 1246, 691],
+        [1336, 369, 1671, 691],
+        [1764, 369, 2099, 691]
+      ],
+      "names": [
+        "friendly_cat_m_walk_0",
+        "friendly_cat_m_walk_1",
+        "friendly_cat_m_walk_2",
+        "friendly_cat_m_walk_3",
+        "friendly_cat_m_stun_0"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/stunt.png",
+      "chroma": "green",
+      "size": [48, 60],
+      "boxes": [
+        [95, 57, 617, 767],
+        [707, 58, 1229, 768],
+        [1325, 32, 1847, 742]
+      ],
+      "names": [
+        "friendly_stunt_m_glide_0",
+        "friendly_stunt_m_glide_1",
+        "friendly_stunt_m_stun_0"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/crew.png",
+      "chroma": "green",
+      "size": [64, 80],
+      "boxes": [
+        [77, 31, 412, 353],
+        [505, 31, 840, 353],
+        [927, 31, 1262, 353],
+        [1352, 31, 1687, 353],
+        [1792, 31, 2127, 353]
+      ],
+      "names": [
+        "friendly_director_n_walk_0",
+        "friendly_director_n_walk_1",
+        "friendly_director_n_walk_2",
+        "friendly_director_n_walk_3",
+        "friendly_director_n_stun_0"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/crew.png",
+      "chroma": "green",
+      "size": [64, 80],
+      "boxes": [
+        [58, 369, 393, 691],
+        [486, 369, 821, 691],
+        [911, 369, 1246, 691],
+        [1336, 369, 1671, 691],
+        [1764, 369, 2099, 691]
+      ],
+      "names": [
+        "friendly_cat_n_walk_0",
+        "friendly_cat_n_walk_1",
+        "friendly_cat_n_walk_2",
+        "friendly_cat_n_walk_3",
+        "friendly_cat_n_stun_0"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/stunt.png",
+      "chroma": "green",
+      "size": [64, 80],
+      "boxes": [
+        [95, 57, 617, 767],
+        [707, 58, 1229, 768],
+        [1325, 32, 1847, 742]
+      ],
+      "names": [
+        "friendly_stunt_n_glide_0",
+        "friendly_stunt_n_glide_1",
+        "friendly_stunt_n_stun_0"
+      ]
+    }
+  ]
+}

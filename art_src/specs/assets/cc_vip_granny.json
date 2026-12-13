@@ -1,0 +1,11 @@
+{
+  "mode": "sprite",
+  "output": "games/chaos-crew/vip_granny.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "path": "props/chaos-crew/vip.png",
+  "size": [64, 64],
+  "chroma": "green",
+  "boxes": [
+    [460, 153, 863, 570]
+  ]
+}

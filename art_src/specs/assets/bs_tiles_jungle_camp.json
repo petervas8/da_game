@@ -1,0 +1,91 @@
+{
+  "mode": "sprite",
+  "output": "games/bomb-squad/tiles_jungle_camp.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "rows": [
+    {
+      "path": "props/bomb-squad/fixed_code.png",
+      "outline": false,
+      "size": [48, 48],
+      "boxes": [
+        [0, 144, 48, 192],
+        [48, 144, 96, 192],
+        [96, 144, 144, 192],
+        [144, 144, 192, 192]
+      ],
+      "names": [
+        "floor_a",
+        "floor_b",
+        "floor_c",
+        "floor_spawn"
+      ]
+    },
+    {
+      "path": "props/bomb-squad/walls.png",
+      "chroma": "magenta",
+      "size": [48, 48],
+      "boxes": [
+        [1393, 59, 1711, 392],
+        [1393, 499, 1711, 833]
+      ],
+      "names": [
+        "wall_border",
+        "pillar"
+      ],
+      "remap": {
+        "f9c22b": "9babb2",
+        "fbb954": "9babb2",
+        "fbff86": "c7dcd0",
+        "f79617": "7f708a",
+        "a884f3": "7f708a",
+        "fca790": "9babb2"
+      }
+    },
+    {
+      "path": "props/bomb-squad/crates.png",
+      "chroma": "magenta",
+      "size": [48, 48],
+      "remap": {
+        "fb6b1d": "e6904e",
+        "ea4f36": "cd683d",
+        "b33831": "9e4539",
+        "ae2334": "7a3045",
+        "d5e04b": "fbb954",
+        "f79617": "fbb954",
+        "eaaded": "c7dcd0"
+      },
+      "boxes": [
+        [69, 787, 287, 982],
+        [359, 787, 580, 982],
+        [624, 787, 907, 982],
+        [925, 787, 1225, 982],
+        [1215, 762, 1525, 982]
+      ],
+      "names": [
+        "crate",
+        "crate_burn_0",
+        "crate_burn_1",
+        "crate_burn_2",
+        "crate_burn_3"
+      ]
+    },
+    {
+      "path": "props/bomb-squad/mud.png",
+      "size": [48, 48],
+      "boxes": [
+        [419, 115, 895, 592],
+        [1277, 115, 1753, 592]
+      ],
+      "names": [
+        "mud_a",
+        "mud_b"
+      ],
+      "outline": false,
+      "remap": {
+        "9e4539": "966c6c",
+        "7a3045": "694f62",
+        "cd683d": "ab947a"
+      }
+    }
+  ]
+}

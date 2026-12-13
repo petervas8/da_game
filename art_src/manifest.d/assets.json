@@ -1,0 +1,1036 @@
+[
+  {
+    "path": "public/assets/ui/backdrop_far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/menu_far.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/ui/backdrop_mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/menu_mid.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/rooftop/far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/rooftop_far.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/rooftop/mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/rooftop_mid.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_rooftop_roof.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/rooftop_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/temple/far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/temple_far.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/temple/mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/temple_mid.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_temple_base.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/temple_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_temple_step.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/temple_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_temple_shrine.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/temple_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/jungle/far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/jungle_far.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/jungle/mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/jungle_mid.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_jungle_tree_l.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/jungle_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_jungle_tree_r.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/jungle_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/server/far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/server_far.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/server/mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/server_mid.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_server_floor.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/server_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_server_rack.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/server_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/wedding/far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/wedding_far.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/wedding/mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/wedding_mid.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_wedding_floor.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/wedding_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/env.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_sprites.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/action-arena/blast.png",
+      "art_src/raw/props/action-arena/bouquet.png",
+      "art_src/raw/props/action-arena/chair.png",
+      "art_src/raw/props/action-arena/chicken_bold.png",
+      "art_src/raw/props/action-arena/confetti.png",
+      "art_src/raw/props/action-arena/crane.png",
+      "art_src/raw/props/action-arena/peel_bold.png",
+      "art_src/raw/props/action-arena/thorns.png",
+      "art_src/raw/props/arena_blimp.png",
+      "art_src/raw/props/arena_boulder.png",
+      "art_src/raw/props/arena_pickups.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_sprites.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/action-arena/blast.png",
+      "art_src/raw/props/action-arena/bouquet.png",
+      "art_src/raw/props/action-arena/chair.png",
+      "art_src/raw/props/action-arena/chicken_bold.png",
+      "art_src/raw/props/action-arena/confetti.png",
+      "art_src/raw/props/action-arena/crane.png",
+      "art_src/raw/props/action-arena/peel_bold.png",
+      "art_src/raw/props/action-arena/thorns.png",
+      "art_src/raw/props/arena_blimp.png",
+      "art_src/raw/props/arena_boulder.png",
+      "art_src/raw/props/arena_pickups.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/bulldog_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/bulldog.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/bulldog_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/bulldog.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/ambusher_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/ambusher.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/ambusher_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/ambusher.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/poof.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/poof.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/hawk_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/hawk.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/hawk_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/hawk.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/box_p1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/boxes.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/box_p2.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/boxes.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/box_p3.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/boxes.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/box_p4.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/boxes.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/hawk_lock_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/hawk.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/hawk_lock_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/hawk.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/trigger-frenzy/targets.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/trigger-frenzy/critters.png",
+      "art_src/raw/props/trigger-frenzy/disc_drone_code.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/trigger-frenzy/targets.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/trigger-frenzy/critters.png",
+      "art_src/raw/props/trigger-frenzy/disc_drone_code.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/trigger-frenzy/friendlies.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/trigger-frenzy/crew.png",
+      "art_src/raw/props/trigger-frenzy/stunt.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/trigger-frenzy/friendlies.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/trigger-frenzy/crew.png",
+      "art_src/raw/props/trigger-frenzy/stunt.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/trigger-frenzy/bandit.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/trigger-frenzy/counter.png",
+      "art_src/raw/props/trigger-frenzy/counter_rim.png",
+      "art_src/raw/props/trigger-frenzy/sneak.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/trigger-frenzy/bandit.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/trigger-frenzy/counter.png",
+      "art_src/raw/props/trigger-frenzy/counter_rim.png",
+      "art_src/raw/props/trigger-frenzy/sneak.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/ui/preview_maze_mayhem.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/preview.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/bg_bunker_far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/set_bunker.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/bg_bunker_mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/set_bunker.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/bg_ice_station_far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/set_ice_station.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/bg_ice_station_mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/set_ice_station.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/bg_jungle_camp_far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/set_jungle_camp.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/bg_jungle_camp_mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/set_jungle_camp.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/bg_server_farm_far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/set_server_farm.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/bg_server_farm_mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/set_server_farm.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/bs_sprites.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/fixed_code.png",
+      "art_src/raw/props/bomb-squad/tokens.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/bs_sprites.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/fixed_code.png",
+      "art_src/raw/props/bomb-squad/tokens.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/tiles_bunker.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/crates.png",
+      "art_src/raw/props/bomb-squad/fixed_code.png",
+      "art_src/raw/props/bomb-squad/walls.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/tiles_bunker.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/crates.png",
+      "art_src/raw/props/bomb-squad/fixed_code.png",
+      "art_src/raw/props/bomb-squad/walls.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/tiles_ice_station.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/crates.png",
+      "art_src/raw/props/bomb-squad/fixed_code.png",
+      "art_src/raw/props/bomb-squad/walls.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/tiles_ice_station.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/crates.png",
+      "art_src/raw/props/bomb-squad/fixed_code.png",
+      "art_src/raw/props/bomb-squad/walls.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/tiles_jungle_camp.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/crates.png",
+      "art_src/raw/props/bomb-squad/fixed_code.png",
+      "art_src/raw/props/bomb-squad/mud.png",
+      "art_src/raw/props/bomb-squad/walls.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/tiles_jungle_camp.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/crates.png",
+      "art_src/raw/props/bomb-squad/fixed_code.png",
+      "art_src/raw/props/bomb-squad/mud.png",
+      "art_src/raw/props/bomb-squad/walls.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/tiles_server_farm.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/crates.png",
+      "art_src/raw/props/bomb-squad/fixed_code.png",
+      "art_src/raw/props/bomb-squad/walls.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/tiles_server_farm.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/crates.png",
+      "art_src/raw/props/bomb-squad/fixed_code.png",
+      "art_src/raw/props/bomb-squad/walls.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/ui/preview_bridge_brawl.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/bridge-brawl/preview.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/ui/preview_trigger_frenzy.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/trigger-frenzy/preview.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/ui/preview_chaos_crew.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/preview.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/ui/preview_bomb_squad.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/preview_v2.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/ui/preview_action_arena.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/action-arena/preview.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/guests.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/dj.png",
+      "art_src/raw/props/chaos-crew/dog.png",
+      "art_src/raw/props/chaos-crew/flower_kid.png",
+      "art_src/raw/props/chaos-crew/granny.png",
+      "art_src/raw/props/chaos-crew/waiter.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/guests.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/dj.png",
+      "art_src/raw/props/chaos-crew/dog.png",
+      "art_src/raw/props/chaos-crew/flower_kid.png",
+      "art_src/raw/props/chaos-crew/granny.png",
+      "art_src/raw/props/chaos-crew/waiter.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/guest_sash.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/ribbons.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/guest_sash.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/ribbons.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_rooftop.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/pool.png",
+      "art_src/raw/props/chaos-crew/rooftop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_rooftop.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/pool.png",
+      "art_src/raw/props/chaos-crew/rooftop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_street.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/floats.png",
+      "art_src/raw/props/chaos-crew/lane.png",
+      "art_src/raw/props/chaos-crew/rooftop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_street.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/floats.png",
+      "art_src/raw/props/chaos-crew/lane.png",
+      "art_src/raw/props/chaos-crew/rooftop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_wedding.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/wedding.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_wedding.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/wedding.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/vip_dj.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/vip.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/vip_dog.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/vip.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/vip_flower_kid.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/vip.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/vip_granny.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/vip.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/vip_waiter.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/vip.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  }
+]

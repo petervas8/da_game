@@ -1,0 +1,1010 @@
+[
+  {
+    "path": "public/assets/characters/bones.json",
+    "kind": "character_atlas",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "c3ced59183ae55aaeb39a5cce4a5229525494d69e6827cfe8da0468dd1ae3537"
+  },
+  {
+    "path": "public/assets/characters/bones.png",
+    "kind": "character",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "71d84d539e0bbc607e76138539d7b59599765c595680e1ae56c1c6b8e7fbbda4"
+  },
+  {
+    "path": "public/assets/characters/bones_v1.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "47869fbdbba8288e08d3bfb77deee6996deb20b0b1d3dd012dc7deb22d806a79"
+  },
+  {
+    "path": "public/assets/characters/bones_v2.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "b497e3b34030c3bd153a2b1cee059c7a4cf0fe626b59f5dc03416b0b6ba1c94f"
+  },
+  {
+    "path": "public/assets/characters/bones_v3.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "b56ac3d6cb99a2a3503b86bcd8e0513a7f1e777486bc0056d5a7f3669c11dfdd"
+  },
+  {
+    "path": "public/assets/characters/bride.json",
+    "kind": "character_atlas",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "5524a13a7d1a5b5f6d832e715e6bc8395c39dfbae9652bd4eb781e1badd04fae"
+  },
+  {
+    "path": "public/assets/characters/bride.png",
+    "kind": "character",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "6a1bc03d2d869e902b614f51e855ea35c9f67e90499ddf91c2ff752e43060b44"
+  },
+  {
+    "path": "public/assets/characters/bride_v1.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "e5f7448773d71c085cbae5496d65ac1b9168a60496b9f1bf5688e270b7c44f34"
+  },
+  {
+    "path": "public/assets/characters/bride_v2.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "6d5fb67ad7135dd462b9c50e846a74de10c4ccee21b97c803f7c4695899c4a58"
+  },
+  {
+    "path": "public/assets/characters/bride_v3.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "d124de2f8a0073a07a2bb9474b29d8c800622f5b90e137f431c14674d2c459ec"
+  },
+  {
+    "path": "public/assets/characters/creditor.json",
+    "kind": "character_atlas",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "95d06e2a4058ebbc0f9fb1ed7772e703d2d7a03d925417124880082c0e3fc515"
+  },
+  {
+    "path": "public/assets/characters/creditor.png",
+    "kind": "character",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "93d56adc2372296f7c6dc80996534e37738874a29cfee6e8bedd5eb8e4ff6233"
+  },
+  {
+    "path": "public/assets/characters/creditor_v1.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "3fa3f8df0421ec23943bbdded705a67fd25c2b7647d9da6b0ef35c1835ba6554"
+  },
+  {
+    "path": "public/assets/characters/creditor_v2.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "152022b5f81dab2c1e6af39601937e8dc9bd3e52ed0bfefc3144e8457e27fcb8"
+  },
+  {
+    "path": "public/assets/characters/creditor_v3.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "ca4f873293d8b0dffb4bd48ea04c915a9c1c718212f3ed8a3c694388a71b00e2"
+  },
+  {
+    "path": "public/assets/characters/deadfool.json",
+    "kind": "character_atlas",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "16be140e3621936254f8b530029a23d4c8540c0640997da05dc1abb9b01ca263"
+  },
+  {
+    "path": "public/assets/characters/deadfool.png",
+    "kind": "character",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "d270a3d87fe1e652de8567308cf8eb65c0a6abbaa2b3be72fe8629e3741529ce"
+  },
+  {
+    "path": "public/assets/characters/deadfool_v1.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "195b75eb841e4f991964d1cbcb359afd34700bbbc6f7a737d37e5b374362aeb5"
+  },
+  {
+    "path": "public/assets/characters/deadfool_v2.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "d61fa882e8db852f4d536877caa1bbf85c7c90a4b38c14dd57150f8af2a10c70"
+  },
+  {
+    "path": "public/assets/characters/deadfool_v3.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "457bab976c330e4e1e2689d18a4123f216ed46c6f0fc72d084ab7c3ecd95ab7f"
+  },
+  {
+    "path": "public/assets/characters/germinator.json",
+    "kind": "character_atlas",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "284ffcb33004f97c4a5e570eddceccb149eb09e4c6e204ab96e7db2ffbea4608"
+  },
+  {
+    "path": "public/assets/characters/germinator.png",
+    "kind": "character",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "a3755410a194cb575d63a6d513b1b926f267767929132a5cf0b7c40cbdef3fb7"
+  },
+  {
+    "path": "public/assets/characters/germinator_v1.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "388c9ddd0f6440dc4372a1acd21fcd82605bd17c838be09c8ca6f6df05d0115b"
+  },
+  {
+    "path": "public/assets/characters/germinator_v2.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "ac8e441e474c777faa8350a322796de510e04dca3fdb368f766e6c0d6258ff06"
+  },
+  {
+    "path": "public/assets/characters/germinator_v3.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "1bce48e5040629d0674b012011ee43384789518b8ac78bd852992374592ea92c"
+  },
+  {
+    "path": "public/assets/characters/governator.json",
+    "kind": "character_atlas",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "1cf474539c05d8b1dc2824a0166d10a64d5f9c2457329b522c40ae3871b7b1be"
+  },
+  {
+    "path": "public/assets/characters/governator.png",
+    "kind": "character",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "a4922b45312af2a6d233b82ba17e4eac9df8c100fb2f231f509db5cd39211615"
+  },
+  {
+    "path": "public/assets/characters/governator_v1.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "4fef6219921f7bb0ddf3aec8267e23783ebbe636caba228b8ba51af3458862ee"
+  },
+  {
+    "path": "public/assets/characters/governator_v2.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "7be3f881ac502d4a24b74797ff7c4328a1351d4d0dd055687fbf3db292d542bb"
+  },
+  {
+    "path": "public/assets/characters/governator_v3.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "60b0b5f83d09f4e9090f9d9213b8bcec8c23a6f28ae3e3258ecaa725b2eef87c"
+  },
+  {
+    "path": "public/assets/characters/gran.json",
+    "kind": "character_atlas",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "d4e3c5b3cceddcc53b451429ae2e76ad0f547ae8e49c2bd49150e65a39f6a056"
+  },
+  {
+    "path": "public/assets/characters/gran.png",
+    "kind": "character",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "d17e993d28ee752eb1df43b45ec1ddbc39cb03d15a7b0d0e07ab3c9a2466c82a"
+  },
+  {
+    "path": "public/assets/characters/gran_v1.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "60cab721277867524f358fa2c2b71a7f4df76118dd421cafec1a3a16dc4692c1"
+  },
+  {
+    "path": "public/assets/characters/gran_v2.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "32d8d56dcecab14f50261847027841d3f9cec335133dd7a619f6a5a7a3711cb2"
+  },
+  {
+    "path": "public/assets/characters/gran_v3.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "dc3ecafde899ebd1c98559765a1b658e672c6c59a7772821eee47082542af776"
+  },
+  {
+    "path": "public/assets/characters/ian.json",
+    "kind": "character_atlas",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "8712cf04c162023bc328127cd42da08467d375ae9aa1ebde38d795c6f244081e"
+  },
+  {
+    "path": "public/assets/characters/ian.png",
+    "kind": "character",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "62e850840dbc02a790a4193268bc613c6516fe850f98b137a22162ca0b272614"
+  },
+  {
+    "path": "public/assets/characters/ian_v1.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "21fea25347942646eba1042bc742019e4eb5799b11e1ef4b7434f54ef03b86c6"
+  },
+  {
+    "path": "public/assets/characters/ian_v2.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "cb8eac3d8f9ca396f2316aaf43aecc20fde974db8c1b1cfb97a7b119c7c94f0a"
+  },
+  {
+    "path": "public/assets/characters/ian_v3.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "3e3e6da8e32a7de56672883055329a4886d6574bd08b7823c579a7e1dc9db2bd"
+  },
+  {
+    "path": "public/assets/characters/juan.json",
+    "kind": "character_atlas",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "f48bf57a983cb81abefd5dc3ce57e6380900cee7d8bc7efd16586d3f31a3665e"
+  },
+  {
+    "path": "public/assets/characters/juan.png",
+    "kind": "character",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "887ac4a9bb665e2f87edcd6c91e2862313860a0af2a620d1327db420747525e4"
+  },
+  {
+    "path": "public/assets/characters/juan_v1.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "d8751e4def4f19befc408a9c72abedade84fd0c6812d5b75ab79b84444537e78"
+  },
+  {
+    "path": "public/assets/characters/juan_v2.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "bbe2a4b094e8555bd917d7c3c287fa390d3ccbdf0a583e8c4963fd499036cfe5"
+  },
+  {
+    "path": "public/assets/characters/juan_v3.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "df79008cc8ebc8f7cde406563e7d39c9e93d23d621dc15d1e8f3768f6e5a0fe5"
+  },
+  {
+    "path": "public/assets/characters/major.json",
+    "kind": "character_atlas",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "4b27f0e496112c30569d87289ddaa82606d5aaae9a9a6ced5c64568a11b291fe"
+  },
+  {
+    "path": "public/assets/characters/major.png",
+    "kind": "character",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "8487dd838912e3f9fafcdc3baa59d07f00006d5e1e6837524821f5bdd2064b91"
+  },
+  {
+    "path": "public/assets/characters/major_v1.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "092b30732f0c8a86b935d3e48c5b8db39c6f8fb9e209d8790d020fca8dd7e6fc"
+  },
+  {
+    "path": "public/assets/characters/major_v2.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "6de6ef92035d2c35c93e52ef5528f7c40e7ea4bd47cf5b7ed88826bf36abd204"
+  },
+  {
+    "path": "public/assets/characters/major_v3.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "bb1934ba44780132820f555b1334483b559d0aeb9d7e209b4f32fa42291acfec"
+  },
+  {
+    "path": "public/assets/characters/maxine.json",
+    "kind": "character_atlas",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "56ec433c93cf01a10ae49df4a3de07990e9ee066647c0c780e657e979cb7751b"
+  },
+  {
+    "path": "public/assets/characters/maxine.png",
+    "kind": "character",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "621f0eea86698923d1b7307522542f9be26544657dab168981b90b5115cd2c4e"
+  },
+  {
+    "path": "public/assets/characters/maxine_v1.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "a60a5bb6473b00ce0a104c23d092fac48b5fc14f9173465781ca541540f773e5"
+  },
+  {
+    "path": "public/assets/characters/maxine_v2.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "1285e5b35f47d9dc8a9a9799cf33a387eecc02fc9ad3e31d71e7746b390b2123"
+  },
+  {
+    "path": "public/assets/characters/maxine_v3.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "ad816ab8972977e6e3fe6be4a6809c7c4e7da62fcf8c634d64862a21b1dc8168"
+  },
+  {
+    "path": "public/assets/characters/ohno.json",
+    "kind": "character_atlas",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "f71c60435060beacea454cb9a4e7ec8b607ae1a2e4f08bf337b0ff67afd6136b"
+  },
+  {
+    "path": "public/assets/characters/ohno.png",
+    "kind": "character",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "d2e426ca4b3d41409bc8e4efd84f0c8f03d40b1793f2e78e91d65e1dfdafcfab"
+  },
+  {
+    "path": "public/assets/characters/ohno_v1.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "bc220864ba741573847451655d194c47acf115b24d5aee7858d033d82a564059"
+  },
+  {
+    "path": "public/assets/characters/ohno_v2.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "edc7b374369b9ef34e044028a8eab044cde8a93d612fd939b00e25d90dae782f"
+  },
+  {
+    "path": "public/assets/characters/ohno_v3.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "40710560a0933b7cd27d34153c78819a1e1a47c658605db55f52ccd2723f563c"
+  },
+  {
+    "path": "public/assets/characters/riley.json",
+    "kind": "character_atlas",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "bf8d40fd3452624389903c5ae97690d3b2dfab912868f5cde635443177f2310a"
+  },
+  {
+    "path": "public/assets/characters/riley.png",
+    "kind": "character",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "a5c890122af2b675c0c4cd8b442c201a0e1256ad8f26be98dda6d013295e11e5"
+  },
+  {
+    "path": "public/assets/characters/riley_v1.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "6318b4bf9d54bb25a462ec69ca4097184667cd3b4954400a2700d0f7101098d9"
+  },
+  {
+    "path": "public/assets/characters/riley_v2.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "e2f0d0e69104f3d6622849453b8fd1d149491ab2134801dafc38bde62e65d9b3"
+  },
+  {
+    "path": "public/assets/characters/riley_v3.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "96c87a88e54817df45966e0e2eb30261640a17a59bc7e7a9d55ec2427d180eb7"
+  },
+  {
+    "path": "public/assets/characters/robochop.json",
+    "kind": "character_atlas",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "c6e93b54b5d38e8d47399e5cadcd4d6eade75def795de1e7774b0d8c98f25908"
+  },
+  {
+    "path": "public/assets/characters/robochop.png",
+    "kind": "character",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "94939d32b73cd6f728d4484337b94502b16fe6874a2954471ff8175f05115bf2"
+  },
+  {
+    "path": "public/assets/characters/robochop_v1.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "8ef915082e11570c06ec4fb6ec19991b8845d25dbfeab8eee9a8467ac30657ec"
+  },
+  {
+    "path": "public/assets/characters/robochop_v2.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "4934d4410c739265c5efa3f18686482ef347840ed076119eb8b7fa1b2fb700ff"
+  },
+  {
+    "path": "public/assets/characters/robochop_v3.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "84e8a8d385c8f285cc43d0c2defecaebcc692c266049b30d48b2bd5239f0c248"
+  },
+  {
+    "path": "public/assets/characters/shhnobi.json",
+    "kind": "character_atlas",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "61d00aae62511342afe4cf28f1df763b396e624ac4ce8567f345a4f87f4f88a5"
+  },
+  {
+    "path": "public/assets/characters/shhnobi.png",
+    "kind": "character",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "d211cced8c258032baa2d41f3c6c1669f75daeffda48a1378974510098e0ca6d"
+  },
+  {
+    "path": "public/assets/characters/shhnobi_v1.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "2b0a9365b49266b54ca6efe46ca7ec590a30e3e1a84dcf29758dc5bf6bce1020"
+  },
+  {
+    "path": "public/assets/characters/shhnobi_v2.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "a26a1b248dac7911c007c682f3eb313126cfda4723bd3b64bb39ee0469a39d6d"
+  },
+  {
+    "path": "public/assets/characters/shhnobi_v3.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "990fc628420e42520b20a25b27855eaebf9c887611e3527098a7ac7cda3e41e9"
+  },
+  {
+    "path": "public/assets/characters/wolfgang.json",
+    "kind": "character_atlas",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "334dfa1c005c74bd665cd23b8c7d14c1485df9660b4cd6d61ce18c80f9576a23"
+  },
+  {
+    "path": "public/assets/characters/wolfgang.png",
+    "kind": "character",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "eadf3bfd4bf8989646856f524d7e32a7faca3ccca2abc1fe9aaf59741d5180ed"
+  },
+  {
+    "path": "public/assets/characters/wolfgang_v1.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "63ca10042ba0184b4be1e88df4f0173160fb55b5ccac567bdf7b3eb3aca13b14"
+  },
+  {
+    "path": "public/assets/characters/wolfgang_v2.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "50ee27b045a0f226542b46ed1d05248d6e4fb80bb99ac3feacc3b2b5d59acce8"
+  },
+  {
+    "path": "public/assets/characters/wolfgang_v3.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "4719c1f2fad92459c7e0289f29274f0f2a2a254f412a723ec855ea943175f500"
+  },
+  {
+    "path": "public/assets/characters/wuhoo.json",
+    "kind": "character_atlas",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "5357f9d9ae31513fc6f0eb0707d26c35f90f472506d0e5fd35871108d77cd3c9"
+  },
+  {
+    "path": "public/assets/characters/wuhoo.png",
+    "kind": "character",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "d6ffe2a3d222eeef0ce6cadbfd71e40b50aa4499ec51c7e72af68f6fd53545e7"
+  },
+  {
+    "path": "public/assets/characters/wuhoo_v1.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "23f8f303de682c26c9ecb08424c92b0fdd647cfada9e6bd7fa8b9b2b7591a278"
+  },
+  {
+    "path": "public/assets/characters/wuhoo_v2.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "3e22eef3ce52bed2040e902066ab0633ebcfbae725eb40b2450edd12e0fc37f9"
+  },
+  {
+    "path": "public/assets/characters/wuhoo_v3.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "d6c86242c329b1b7b165bb19debf756b92452b1c281adf559685b4627887a195"
+  },
+  {
+    "path": "public/assets/characters/yeti.json",
+    "kind": "character_atlas",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "0f6cce0bff4196f22f234edad881722d02fc57e0a959c8fdff46d603971b43c5"
+  },
+  {
+    "path": "public/assets/characters/yeti.png",
+    "kind": "character",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "1b1afd6cb83f761cb49734ef665276712486ce9f7a3961af42ef14dde4a6cbb6"
+  },
+  {
+    "path": "public/assets/characters/yeti_v1.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "dbdfb653c3754b0768f29c6e27aaf318b1e13799217149e28e54639d776a5605"
+  },
+  {
+    "path": "public/assets/characters/yeti_v2.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "a8fdde9198257dc62069dd373e7bac9033e57d9c914b248b633ab3f9a7fc02ad"
+  },
+  {
+    "path": "public/assets/characters/yeti_v3.png",
+    "kind": "character_variant",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "c5040b6e710c15f4ddc3f5d659014b2a7e25e8af5bd80e76241e842680e7cda8"
+  },
+  {
+    "path": "public/assets/icons/bones.png",
+    "kind": "icon",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "93e21ec41eee6bb0769120ee2638354aad9f399b3746494cb2d8b3b2f9af10a9"
+  },
+  {
+    "path": "public/assets/icons/bride.png",
+    "kind": "icon",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "52c1578c5452226502198f15a74ceaecc6426550f88342499b45f060019642ea"
+  },
+  {
+    "path": "public/assets/icons/creditor.png",
+    "kind": "icon",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "0bb1e4663709bddc9b8776c402a8692f8243871fd431b3023a650743eb2d0b03"
+  },
+  {
+    "path": "public/assets/icons/deadfool.png",
+    "kind": "icon",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "ce0562b7bf91ef61a6b6e5f3c6fbe9474e317420dad5b093ea0b6ea1064eca19"
+  },
+  {
+    "path": "public/assets/icons/germinator.png",
+    "kind": "icon",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "274cc6372827f87de14c6c804056e37280a8f479abed84ae7d06f3a5ed6937e8"
+  },
+  {
+    "path": "public/assets/icons/governator.png",
+    "kind": "icon",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "7932b07c573360b5830a9a050d4d27033c553e648179e8ff5ee38ea45275e615"
+  },
+  {
+    "path": "public/assets/icons/gran.png",
+    "kind": "icon",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "b6813d80647c033e5fca6f24c464cd19e9804ebed108081c0c0ab3bda28748fd"
+  },
+  {
+    "path": "public/assets/icons/ian.png",
+    "kind": "icon",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "1c34795c216978cbf7f729cec23bdc07ddd87bbd92f5c84fb821cc436914cda1"
+  },
+  {
+    "path": "public/assets/icons/juan.png",
+    "kind": "icon",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "56cb0f5726a4579f36f69525a43426f45c946f4f16bcffc2495c369cac929d33"
+  },
+  {
+    "path": "public/assets/icons/major.png",
+    "kind": "icon",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "a2afaa693196b46e585dc2a6e10d08cb4c959922bba89008d9aec3a55f72def5"
+  },
+  {
+    "path": "public/assets/icons/maxine.png",
+    "kind": "icon",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "50758a43dc79fc057b8cbfec3c1dd65f5234a63470950ac51afdc5c055dec1c5"
+  },
+  {
+    "path": "public/assets/icons/ohno.png",
+    "kind": "icon",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "707f626ddb57eadacd1ffe880805d4a127595eda42018b5a3791ba3be791287f"
+  },
+  {
+    "path": "public/assets/icons/riley.png",
+    "kind": "icon",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "fcab551606596323c1915629090b528f4bb08323dc7eb140742801090eb33009"
+  },
+  {
+    "path": "public/assets/icons/robochop.png",
+    "kind": "icon",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "2176c6c6efa5c377bb2b5eb09c4879fd6772e190d438e6eac9e11f0ffb28c066"
+  },
+  {
+    "path": "public/assets/icons/shhnobi.png",
+    "kind": "icon",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "1ba966b900061284f366ef340daf545ec79f3984011a32bde7767e4ecc3ce065"
+  },
+  {
+    "path": "public/assets/icons/wolfgang.png",
+    "kind": "icon",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "2fbe699b281f4440d49a158c9c9227914d77d75dd045454188ac71770685ce7d"
+  },
+  {
+    "path": "public/assets/icons/wuhoo.png",
+    "kind": "icon",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "03f064af846bd029ab23a54f2854504ca641de71e454ffa11c2ab3bea3909bcd"
+  },
+  {
+    "path": "public/assets/icons/yeti.png",
+    "kind": "icon",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "1a83b0cb39198642e79d4b79d2eea1daf6a98a3930557e20bca48e02ddbf37dd"
+  },
+  {
+    "path": "public/assets/portraits/bones.png",
+    "kind": "portrait",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "ee4e953ea55b46f59a984c9f47781a9e35257c2975894e240bf20d967f2889b8"
+  },
+  {
+    "path": "public/assets/portraits/bride.png",
+    "kind": "portrait",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "dcf01002c104f1cc389c2265a75ba9482c66cea26606b1f9c94fc81227cc2b01"
+  },
+  {
+    "path": "public/assets/portraits/creditor.png",
+    "kind": "portrait",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "33f35832d656586d947611de87acfa9ee0442a665a37d09332a95798219d7e75"
+  },
+  {
+    "path": "public/assets/portraits/deadfool.png",
+    "kind": "portrait",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "f1fc908c76691b7d537927e6cbef2034e5323b00843626a2f2b0ae812f099cd3"
+  },
+  {
+    "path": "public/assets/portraits/germinator.png",
+    "kind": "portrait",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "5728d84f85c48a14edc6605efcd4a2e8e1c74e54554b629b55cafe20cb7f6ba8"
+  },
+  {
+    "path": "public/assets/portraits/governator.png",
+    "kind": "portrait",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "15c501fb7037d8f552c30aa9f697e11a0abf54e562c58966942a58175260ac5d"
+  },
+  {
+    "path": "public/assets/portraits/gran.png",
+    "kind": "portrait",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "24931ba5e6773cecb3a91a7eb6ee0ff2532d49a2a5a0bfb6654e947984774954"
+  },
+  {
+    "path": "public/assets/portraits/ian.png",
+    "kind": "portrait",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "09bb15bf47c2fdfe63de67a6a3c2f325280c8491b95bef06d6ee03b5394e4bc4"
+  },
+  {
+    "path": "public/assets/portraits/juan.png",
+    "kind": "portrait",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "2e01663d3f3d70760cad5e8e262ac2f90225db5facd340432208039b7d4e4639"
+  },
+  {
+    "path": "public/assets/portraits/major.png",
+    "kind": "portrait",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "4ddabbf580a6bd866db0c53f3c75f3b6acde4928220a60529ccef92611157c0a"
+  },
+  {
+    "path": "public/assets/portraits/maxine.png",
+    "kind": "portrait",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "37111517bff6cbc0d0bbb73b3d09ed28e970948832ba15ee21e7b0108e365e12"
+  },
+  {
+    "path": "public/assets/portraits/ohno.png",
+    "kind": "portrait",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "32f3bd73c6e2b811d1feee8bcdb3d138004f778368d37c15a971e6aa05736380"
+  },
+  {
+    "path": "public/assets/portraits/riley.png",
+    "kind": "portrait",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "db37746499734b066d1f4454a46fc88e450a3f1483b394b38ace97ffe968c00f"
+  },
+  {
+    "path": "public/assets/portraits/robochop.png",
+    "kind": "portrait",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "d19c6e4d8b3e5935537e86effd2806885442681599e95172da0cd0c57d4ff819"
+  },
+  {
+    "path": "public/assets/portraits/shhnobi.png",
+    "kind": "portrait",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "17d13c1cf4a3c1f42755e5fe12b054c965aec3b788c13fd142b02fdd7ddf01ed"
+  },
+  {
+    "path": "public/assets/portraits/wolfgang.png",
+    "kind": "portrait",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "5f2f6a9b297c0b146fab3d5ab562e950f89eb8d8511d8317887dddedebf61a2b"
+  },
+  {
+    "path": "public/assets/portraits/wuhoo.png",
+    "kind": "portrait",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "84ca190088e407da4cb7217c32b19b390dcf191e66f9de01991dca6d4a665fa1"
+  },
+  {
+    "path": "public/assets/portraits/yeti.png",
+    "kind": "portrait",
+    "placeholder": true,
+    "tool": "tools/make_placeholders.py",
+    "created": "2026-12-12",
+    "sha256": "01ec9777086f441ac9ce6249acbd011946d83f58b971de8cdd91314fde8e8b40"
+  }
+]

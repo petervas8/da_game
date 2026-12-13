@@ -1,0 +1,11 @@
+{
+  "mode": "block",
+  "path": "env/temple_wall.png",
+  "output": "games/action-arena/arena_temple_shrine.png",
+  "size": [220, 32],
+  "tile": [220, 22],
+  "top": ["c7dcd0", "92a984", "374e4a"],
+  "joint": 55,
+  "crop": [26, 93, 1856, 278],
+  "gain": 0.72
+}

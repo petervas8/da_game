@@ -1,0 +1,22 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/box_p2.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "path": "props/maze-mayhem/boxes.png",
+  "chroma": "magenta",
+  "size": [
+    48,
+    48
+  ],
+  "boxes": [
+    [
+      651,
+      75,
+      1161,
+      607
+    ]
+  ],
+  "remap": {
+    "4d65b4": "4d9be6"
+  }
+}

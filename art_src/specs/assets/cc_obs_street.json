@@ -1,0 +1,86 @@
+{
+  "mode": "sprite",
+  "output": "games/chaos-crew/obs_street.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "rows": [
+    {
+      "path": "props/chaos-crew/rooftop.png",
+      "chroma": "magenta",
+      "size": [24, 36],
+      "names": [
+        "obs_hydrant"
+      ],
+      "boxes": [
+        [1094, 574, 1412, 966]
+      ]
+    },
+    {
+      "path": "props/chaos-crew/floats.png",
+      "chroma": "green",
+      "size": [112, 84],
+      "names": [
+        "obs_float_a_0",
+        "obs_float_a_1"
+      ],
+      "boxes": [
+        [172, 8, 664, 364],
+        [776, 8, 1268, 364]
+      ],
+      "hold": [0, 0, 112, 62]
+    },
+    {
+      "path": "props/chaos-crew/floats.png",
+      "chroma": "green",
+      "size": [112, 84],
+      "names": [
+        "obs_float_b_0",
+        "obs_float_b_1"
+      ],
+      "boxes": [
+        [168, 366, 663, 701],
+        [772, 366, 1267, 701]
+      ],
+      "hold": [0, 0, 112, 62]
+    },
+    {
+      "path": "props/chaos-crew/floats.png",
+      "chroma": "green",
+      "size": [112, 84],
+      "names": [
+        "obs_float_c_0",
+        "obs_float_c_1"
+      ],
+      "boxes": [
+        [155, 715, 676, 1055],
+        [759, 715, 1280, 1055]
+      ],
+      "hold": [0, 0, 112, 62]
+    },
+    {
+      "path": "props/chaos-crew/lane.png",
+      "chroma": "green",
+      "size": [112, 8],
+      "names": [
+        "lane_marker"
+      ],
+      "boxes": [
+        [65, 140, 2104, 241]
+      ],
+      "outline": false
+    },
+    {
+      "path": "props/chaos-crew/lane.png",
+      "chroma": "green",
+      "size": [16, 12],
+      "names": [
+        "lane_arrow_0",
+        "lane_arrow_1"
+      ],
+      "boxes": [
+        [660, 334, 978, 650],
+        [1194, 334, 1510, 650]
+      ],
+      "outline": false
+    }
+  ]
+}

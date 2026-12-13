@@ -1,0 +1,394 @@
+{
+  "mode": "sprite",
+  "output": "games/trigger-frenzy/targets.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "rows": [
+    {
+      "path": "props/trigger-frenzy/disc_drone_code.png",
+      "size": [26, 34],
+      "boxes": [
+        [0, 0, 26, 34],
+        [26, 0, 52, 34],
+        [52, 0, 78, 34],
+        [78, 0, 104, 34],
+        [104, 0, 130, 34],
+        [130, 0, 156, 34],
+        [156, 0, 182, 34],
+        [182, 0, 208, 34],
+        [208, 0, 234, 34],
+        [234, 0, 260, 34]
+      ],
+      "names": [
+        "disc_red_f_up",
+        "disc_red_f_hit_0",
+        "disc_red_f_hit_1",
+        "disc_red_f_turn",
+        "disc_red_f_back",
+        "disc_blue_f_up",
+        "disc_blue_f_hit_0",
+        "disc_blue_f_hit_1",
+        "disc_blue_f_turn",
+        "disc_blue_f_back"
+      ],
+      "outline": false
+    },
+    {
+      "path": "props/trigger-frenzy/disc_drone_code.png",
+      "size": [26, 34],
+      "boxes": [
+        [0, 34, 26, 68],
+        [26, 34, 52, 68],
+        [52, 34, 78, 68],
+        [78, 34, 104, 68],
+        [104, 34, 130, 68]
+      ],
+      "names": [
+        "disc_green_f_up",
+        "disc_green_f_hit_0",
+        "disc_green_f_hit_1",
+        "disc_green_f_turn",
+        "disc_green_f_back"
+      ],
+      "outline": false
+    },
+    {
+      "path": "props/trigger-frenzy/disc_drone_code.png",
+      "size": [30, 38],
+      "boxes": [
+        [0, 68, 30, 106],
+        [30, 68, 60, 106],
+        [60, 68, 90, 106],
+        [90, 68, 120, 106],
+        [120, 68, 150, 106],
+        [150, 68, 180, 106]
+      ],
+      "names": [
+        "disc_gold_f_up",
+        "disc_gold_f_hit_0",
+        "disc_gold_f_hit_1",
+        "disc_gold_f_glint_0",
+        "disc_gold_f_glint_1",
+        "disc_gold_f_glint_2"
+      ],
+      "outline": false
+    },
+    {
+      "path": "props/trigger-frenzy/disc_drone_code.png",
+      "size": [36, 48],
+      "boxes": [
+        [0, 106, 36, 154],
+        [36, 106, 72, 154],
+        [72, 106, 108, 154],
+        [108, 106, 144, 154],
+        [144, 106, 180, 154],
+        [180, 106, 216, 154],
+        [216, 106, 252, 154],
+        [252, 106, 288, 154],
+        [288, 106, 324, 154],
+        [324, 106, 360, 154]
+      ],
+      "names": [
+        "disc_red_m_up",
+        "disc_red_m_hit_0",
+        "disc_red_m_hit_1",
+        "disc_red_m_turn",
+        "disc_red_m_back",
+        "disc_blue_m_up",
+        "disc_blue_m_hit_0",
+        "disc_blue_m_hit_1",
+        "disc_blue_m_turn",
+        "disc_blue_m_back"
+      ],
+      "outline": false
+    },
+    {
+      "path": "props/trigger-frenzy/disc_drone_code.png",
+      "size": [36, 48],
+      "boxes": [
+        [0, 154, 36, 202],
+        [36, 154, 72, 202],
+        [72, 154, 108, 202],
+        [108, 154, 144, 202],
+        [144, 154, 180, 202]
+      ],
+      "names": [
+        "disc_green_m_up",
+        "disc_green_m_hit_0",
+        "disc_green_m_hit_1",
+        "disc_green_m_turn",
+        "disc_green_m_back"
+      ],
+      "outline": false
+    },
+    {
+      "path": "props/trigger-frenzy/disc_drone_code.png",
+      "size": [40, 52],
+      "boxes": [
+        [0, 202, 40, 254],
+        [40, 202, 80, 254],
+        [80, 202, 120, 254],
+        [120, 202, 160, 254],
+        [160, 202, 200, 254],
+        [200, 202, 240, 254]
+      ],
+      "names": [
+        "disc_gold_m_up",
+        "disc_gold_m_hit_0",
+        "disc_gold_m_hit_1",
+        "disc_gold_m_glint_0",
+        "disc_gold_m_glint_1",
+        "disc_gold_m_glint_2"
+      ],
+      "outline": false
+    },
+    {
+      "path": "props/trigger-frenzy/disc_drone_code.png",
+      "size": [50, 66],
+      "boxes": [
+        [0, 254, 50, 320],
+        [50, 254, 100, 320],
+        [100, 254, 150, 320],
+        [150, 254, 200, 320],
+        [200, 254, 250, 320],
+        [250, 254, 300, 320],
+        [300, 254, 350, 320],
+        [350, 254, 400, 320],
+        [400, 254, 450, 320],
+        [450, 254, 500, 320]
+      ],
+      "names": [
+        "disc_red_n_up",
+        "disc_red_n_hit_0",
+        "disc_red_n_hit_1",
+        "disc_red_n_turn",
+        "disc_red_n_back",
+        "disc_blue_n_up",
+        "disc_blue_n_hit_0",
+        "disc_blue_n_hit_1",
+        "disc_blue_n_turn",
+        "disc_blue_n_back"
+      ],
+      "outline": false
+    },
+    {
+      "path": "props/trigger-frenzy/disc_drone_code.png",
+      "size": [50, 66],
+      "boxes": [
+        [0, 320, 50, 386],
+        [50, 320, 100, 386],
+        [100, 320, 150, 386],
+        [150, 320, 200, 386],
+        [200, 320, 250, 386]
+      ],
+      "names": [
+        "disc_green_n_up",
+        "disc_green_n_hit_0",
+        "disc_green_n_hit_1",
+        "disc_green_n_turn",
+        "disc_green_n_back"
+      ],
+      "outline": false
+    },
+    {
+      "path": "props/trigger-frenzy/disc_drone_code.png",
+      "size": [54, 70],
+      "boxes": [
+        [0, 386, 54, 456],
+        [54, 386, 108, 456],
+        [108, 386, 162, 456],
+        [162, 386, 216, 456],
+        [216, 386, 270, 456],
+        [270, 386, 324, 456]
+      ],
+      "names": [
+        "disc_gold_n_up",
+        "disc_gold_n_hit_0",
+        "disc_gold_n_hit_1",
+        "disc_gold_n_glint_0",
+        "disc_gold_n_glint_1",
+        "disc_gold_n_glint_2"
+      ],
+      "outline": false
+    },
+    {
+      "path": "props/trigger-frenzy/disc_drone_code.png",
+      "size": [32, 32],
+      "boxes": [
+        [0, 456, 32, 488],
+        [32, 456, 64, 488],
+        [64, 456, 96, 488],
+        [96, 456, 128, 488],
+        [128, 456, 160, 488],
+        [160, 456, 192, 488]
+      ],
+      "names": [
+        "drone_clay_fly_0",
+        "drone_clay_fly_1",
+        "drone_clay_fly_2",
+        "drone_clay_fly_3",
+        "drone_clay_break_0",
+        "drone_clay_break_1"
+      ],
+      "outline": false
+    },
+    {
+      "path": "props/trigger-frenzy/critters.png",
+      "chroma": "green",
+      "size": [26, 30],
+      "boxes": [
+        [68, 37, 338, 332],
+        [423, 37, 693, 332],
+        [756, 37, 1026, 332],
+        [1101, 37, 1371, 332]
+      ],
+      "names": [
+        "critter_duck_f_up_0",
+        "critter_duck_f_up_1",
+        "critter_duck_f_hit_0",
+        "critter_duck_f_hit_1"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/critters.png",
+      "chroma": "green",
+      "size": [26, 32],
+      "boxes": [
+        [54, 366, 349, 683],
+        [397, 366, 692, 683],
+        [748, 367, 1043, 684],
+        [1093, 367, 1388, 684]
+      ],
+      "names": [
+        "critter_robot_f_up_0",
+        "critter_robot_f_up_1",
+        "critter_robot_f_hit_0",
+        "critter_robot_f_hit_1"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/critters.png",
+      "chroma": "green",
+      "size": [26, 30],
+      "boxes": [
+        [48, 708, 356, 1043],
+        [391, 708, 699, 1043],
+        [730, 708, 1038, 1043],
+        [1083, 710, 1391, 1045],
+        [1057, 688, 1417, 1045]
+      ],
+      "names": [
+        "critter_pinata_f_up_0",
+        "critter_pinata_f_up_1",
+        "critter_pinata_f_hit_0",
+        "critter_pinata_f_hit_1",
+        "critter_pinata_f_hit_2"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/critters.png",
+      "chroma": "green",
+      "size": [36, 40],
+      "boxes": [
+        [68, 37, 338, 332],
+        [423, 37, 693, 332],
+        [756, 37, 1026, 332],
+        [1101, 37, 1371, 332]
+      ],
+      "names": [
+        "critter_duck_m_up_0",
+        "critter_duck_m_up_1",
+        "critter_duck_m_hit_0",
+        "critter_duck_m_hit_1"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/critters.png",
+      "chroma": "green",
+      "size": [36, 44],
+      "boxes": [
+        [54, 366, 349, 683],
+        [397, 366, 692, 683],
+        [748, 367, 1043, 684],
+        [1093, 367, 1388, 684]
+      ],
+      "names": [
+        "critter_robot_m_up_0",
+        "critter_robot_m_up_1",
+        "critter_robot_m_hit_0",
+        "critter_robot_m_hit_1"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/critters.png",
+      "chroma": "green",
+      "size": [36, 40],
+      "boxes": [
+        [48, 708, 356, 1043],
+        [391, 708, 699, 1043],
+        [730, 708, 1038, 1043],
+        [1083, 710, 1391, 1045],
+        [1057, 688, 1417, 1045]
+      ],
+      "names": [
+        "critter_pinata_m_up_0",
+        "critter_pinata_m_up_1",
+        "critter_pinata_m_hit_0",
+        "critter_pinata_m_hit_1",
+        "critter_pinata_m_hit_2"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/critters.png",
+      "chroma": "green",
+      "size": [50, 56],
+      "boxes": [
+        [68, 37, 338, 332],
+        [423, 37, 693, 332],
+        [756, 37, 1026, 332],
+        [1101, 37, 1371, 332]
+      ],
+      "names": [
+        "critter_duck_n_up_0",
+        "critter_duck_n_up_1",
+        "critter_duck_n_hit_0",
+        "critter_duck_n_hit_1"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/critters.png",
+      "chroma": "green",
+      "size": [50, 60],
+      "boxes": [
+        [54, 366, 349, 683],
+        [397, 366, 692, 683],
+        [748, 367, 1043, 684],
+        [1093, 367, 1388, 684]
+      ],
+      "names": [
+        "critter_robot_n_up_0",
+        "critter_robot_n_up_1",
+        "critter_robot_n_hit_0",
+        "critter_robot_n_hit_1"
+      ]
+    },
+    {
+      "path": "props/trigger-frenzy/critters.png",
+      "chroma": "green",
+      "size": [50, 56],
+      "boxes": [
+        [48, 708, 356, 1043],
+        [391, 708, 699, 1043],
+        [730, 708, 1038, 1043],
+        [1083, 710, 1391, 1045],
+        [1057, 688, 1417, 1045]
+      ],
+      "names": [
+        "critter_pinata_n_up_0",
+        "critter_pinata_n_up_1",
+        "critter_pinata_n_hit_0",
+        "critter_pinata_n_hit_1",
+        "critter_pinata_n_hit_2"
+      ]
+    }
+  ]
+}

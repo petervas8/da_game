@@ -1,0 +1,11 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/poof.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "path": "props/maze-mayhem/poof.png",
+  "chroma": "green",
+  "size": [
+    64,
+    64
+  ]
+}

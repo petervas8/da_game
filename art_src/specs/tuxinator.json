@@ -1,0 +1,80 @@
+{
+  "chroma": "green",
+  "sheets": {
+    "move": {"path": "characters/tuxinator_move.png"},
+    "fight": {"path": "characters/tuxinator_fight.png"},
+    "extra": {"path": "characters/tuxinator_extra.png"}
+  },
+  "portrait": {"path": "portraits/tuxinator.png", "head": [42, 4, 118]},
+  "frames": {
+    "run_0": ["move", 0],
+    "run_1": ["move", 1],
+    "run_2": ["move", 2],
+    "run_3": ["move", 3],
+    "idle_0": ["move", 4],
+    "jump_0": ["move", 5],
+    "attack_0": ["fight", 0],
+    "attack_1": ["fight", 1],
+    "fall_0": ["fight", 2],
+    "hurt_0": ["fight", 3],
+    "guard_0": ["fight", 4],
+    "ko_0": ["fight", 5],
+    "special_0": ["extra", 0],
+    "special_1": ["extra", 1],
+    "action_0": ["extra", 2],
+    "victory_0": ["extra", 3],
+    "victory_1": ["extra", 4],
+    "idle_1": ["move", 4]
+  },
+  "nudges": {
+    "run_1": [3, 0],
+    "run_3": [3, 0],
+    "attack_0": [-4, 0],
+    "attack_1": [8, 0],
+    "victory_1": [-3, 0],
+    "hurt_0": [-4, 0],
+    "action_0": [7, 0],
+    "guard_0": [-1, 0]
+  },
+  "swatches": {
+    "090516": "2e222f",
+    "271c36": "3e3546",
+    "413454": "484a77",
+    "726184": "7f708a",
+    "fff4e7": "ffffff",
+    "c6b1c6": "c7dcd0",
+    "8d98c4": "9babb2",
+    "515c87": "4d65b4",
+    "7c3825": "9e4539",
+    "ffc92a": "f9c22b",
+    "ff9803": "f79617",
+    "dc6200": "cd683d",
+    "f4243a": "e83b3b",
+    "970821": "ae2334"
+  },
+  "variants": [
+    {"e83b3b": "30e1b9", "ae2334": "0b8a8f", "9e4539": "0b5e65"},
+    {"e83b3b": "f9c22b", "ae2334": "f79617", "9e4539": "cd683d"},
+    {"e83b3b": "a884f3", "ae2334": "905ea9", "9e4539": "6b3e75"}
+  ],
+  "reuse": {
+    "run_1": [["run_0", [22, 30, 74, 47], [22, 31]]],
+    "run_2": [["run_0", [22, 30, 74, 47], [22, 30]]],
+    "run_3": [["run_0", [22, 30, 74, 47], [22, 31]]],
+    "victory_1": [["victory_0", [16, 68, 80, 89], [16, 68]]]
+  },
+  "costume": [[0, 0, 96, 56, "e83b3b", "ae2334"], [0, 55, 96, 74, "9e4539"]],
+  "regions": {
+    "fall_0": [[0, 0, 96, 46, "e83b3b", "ae2334"], [0, 55, 96, 74, "9e4539"]],
+    "hurt_0": [[0, 0, 40, 58, "e83b3b", "ae2334"], [0, 55, 96, 74, "9e4539"]],
+    "special_1": [[0, 0, 96, 41, "e83b3b", "ae2334"], [0, 55, 96, 74, "9e4539"]],
+    "action_0": [[0, 0, 96, 48, "e83b3b", "ae2334"], [0, 55, 96, 74, "9e4539"]]
+  },
+  "cleanup": {"idle_0": [[55, 46, 8, "2e222f"]], "run_0": [[57, 47, 10, "2e222f"]]},
+  "depth": {
+    "run_0": [[16, 72, 37, 88], {"f79617": "cd683d", "f9c22b": "f79617", "cd683d": "9e4539"}],
+    "run_1": [[51, 68, 70, 88], {"f79617": "cd683d", "f9c22b": "f79617", "cd683d": "9e4539"}],
+    "run_2": [[55, 71, 79, 88], {"f79617": "cd683d", "f9c22b": "f79617", "cd683d": "9e4539"}],
+    "run_3": [[30, 80, 51, 88], {"f79617": "cd683d", "f9c22b": "f79617", "cd683d": "9e4539"}]
+  }
+}

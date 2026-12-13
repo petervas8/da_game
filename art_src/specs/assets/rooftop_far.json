@@ -1,0 +1,11 @@
+{
+  "mode": "backdrop",
+  "smooth": true,
+  "path": "env/rooftop_far.png",
+  "output": "env/rooftop/far.png",
+  "size": [960, 540],
+  "depth": "far",
+  "levels": [55, 159],
+  "ramp": ["323353", "484a77", "625565", "7f708a"],
+  "warm": ["323353", "484a77", "625565", "966c6c"]
+}

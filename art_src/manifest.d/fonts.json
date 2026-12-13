@@ -1,0 +1,146 @@
+[
+  {
+    "path": "public/assets/fonts/display.png",
+    "kind": "font",
+    "source": "Jersey 15 5.3.1 (@fontsource/jersey-15), integer scale x2, own pixel glyphs for arrows/heart/star",
+    "license": "OFL-1.1",
+    "tool": "tools/build_fonts.py",
+    "created": "2026-12-12",
+    "sha256": "df3c5d7f7424b7d494052e806f1d4b11d6637970ad8f848fe047fae78261422a"
+  },
+  {
+    "path": "public/assets/fonts/display.xml",
+    "kind": "font",
+    "source": "Jersey 15 5.3.1 (@fontsource/jersey-15), integer scale x2, own pixel glyphs for arrows/heart/star",
+    "license": "OFL-1.1",
+    "tool": "tools/build_fonts.py",
+    "created": "2026-12-12",
+    "sha256": "33d6e1e2c9119f9468ef3c55e33fa5d1182d083639f5aae8ac11959aeb6a7a91"
+  },
+  {
+    "path": "public/assets/fonts/display_o.png",
+    "kind": "font",
+    "source": "Jersey 15 5.3.1 (@fontsource/jersey-15), integer scale x2, own pixel glyphs for arrows/heart/star, baked with 1-bit ink outline and drop shadow",
+    "license": "OFL-1.1",
+    "tool": "tools/build_fonts.py",
+    "created": "2026-12-12",
+    "sha256": "afa2ecd80ad12f839045f90809075bc2add183393c15b3f2c15ea82ec61df78f"
+  },
+  {
+    "path": "public/assets/fonts/display_o.xml",
+    "kind": "font",
+    "source": "Jersey 15 5.3.1 (@fontsource/jersey-15), integer scale x2, own pixel glyphs for arrows/heart/star, baked with 1-bit ink outline and drop shadow",
+    "license": "OFL-1.1",
+    "tool": "tools/build_fonts.py",
+    "created": "2026-12-12",
+    "sha256": "a7a07e11b102a78b6c6b28a4c39b81219faa2fb0a1ffbe028956a08c44b6bfd6"
+  },
+  {
+    "path": "public/assets/fonts/title.png",
+    "kind": "font",
+    "source": "Jersey 15 5.3.1 (@fontsource/jersey-15), integer scale x1, own pixel glyphs for arrows/heart/star",
+    "license": "OFL-1.1",
+    "tool": "tools/build_fonts.py",
+    "created": "2026-12-12",
+    "sha256": "5ce383c1a826ff9acfa54b8a64e570d9b8251cfab04b4d9115a150f583297c57"
+  },
+  {
+    "path": "public/assets/fonts/title.xml",
+    "kind": "font",
+    "source": "Jersey 15 5.3.1 (@fontsource/jersey-15), integer scale x1, own pixel glyphs for arrows/heart/star",
+    "license": "OFL-1.1",
+    "tool": "tools/build_fonts.py",
+    "created": "2026-12-12",
+    "sha256": "e3b1cc041f5039da360e1147dd520b415c6098fd56d59eea0ffe51c3d32b627f"
+  },
+  {
+    "path": "public/assets/fonts/title_o.png",
+    "kind": "font",
+    "source": "Jersey 15 5.3.1 (@fontsource/jersey-15), integer scale x1, own pixel glyphs for arrows/heart/star, baked with 1-bit ink outline and drop shadow",
+    "license": "OFL-1.1",
+    "tool": "tools/build_fonts.py",
+    "created": "2026-12-12",
+    "sha256": "f3781045d95e83a8dbbcb08154df5e39f19fd1792d69a148039fd478137eb228"
+  },
+  {
+    "path": "public/assets/fonts/title_o.xml",
+    "kind": "font",
+    "source": "Jersey 15 5.3.1 (@fontsource/jersey-15), integer scale x1, own pixel glyphs for arrows/heart/star, baked with 1-bit ink outline and drop shadow",
+    "license": "OFL-1.1",
+    "tool": "tools/build_fonts.py",
+    "created": "2026-12-12",
+    "sha256": "9bce049fe014c8cbd52ebb1fee09c64c3f71a5fa032ded0e373dbf197b6be4f7"
+  },
+  {
+    "path": "public/assets/fonts/body.png",
+    "kind": "font",
+    "source": "Jersey 10 5.3.1 (@fontsource/jersey-10), integer scale x1, own pixel glyphs for arrows/heart/star",
+    "license": "OFL-1.1",
+    "tool": "tools/build_fonts.py",
+    "created": "2026-12-12",
+    "sha256": "db939193b1a2ae33b0d5acb02570aff65ddcc9aa1dbc8d9aa7496e928bb94a97"
+  },
+  {
+    "path": "public/assets/fonts/body.xml",
+    "kind": "font",
+    "source": "Jersey 10 5.3.1 (@fontsource/jersey-10), integer scale x1, own pixel glyphs for arrows/heart/star",
+    "license": "OFL-1.1",
+    "tool": "tools/build_fonts.py",
+    "created": "2026-12-12",
+    "sha256": "19bfb8cc22525a0095c9e596746278eb89337cd6ba636e82a3a7b4eea338e7d6"
+  },
+  {
+    "path": "public/assets/fonts/body_o.png",
+    "kind": "font",
+    "source": "Jersey 10 5.3.1 (@fontsource/jersey-10), integer scale x1, own pixel glyphs for arrows/heart/star, baked with 1-bit ink outline and drop shadow",
+    "license": "OFL-1.1",
+    "tool": "tools/build_fonts.py",
+    "created": "2026-12-12",
+    "sha256": "ecc20189aa3c5be036f9a240d1c7eee39300dbd9f2cb2d70e521545e9df5eb40"
+  },
+  {
+    "path": "public/assets/fonts/body_o.xml",
+    "kind": "font",
+    "source": "Jersey 10 5.3.1 (@fontsource/jersey-10), integer scale x1, own pixel glyphs for arrows/heart/star, baked with 1-bit ink outline and drop shadow",
+    "license": "OFL-1.1",
+    "tool": "tools/build_fonts.py",
+    "created": "2026-12-12",
+    "sha256": "ddc9452d8c9d5809feb1566333c0ce5d45baa1542c5aaa996fee5c261f118e80"
+  },
+  {
+    "path": "public/assets/fonts/small.png",
+    "kind": "font",
+    "source": "Micro 5 5.3.1 (@fontsource/micro-5), integer scale x1, own pixel glyphs for arrows/heart/star",
+    "license": "OFL-1.1",
+    "tool": "tools/build_fonts.py",
+    "created": "2026-12-12",
+    "sha256": "2f352cb6d54fa87c11ea7615563e86b666b3689d261dc917b2a905587fff9aee"
+  },
+  {
+    "path": "public/assets/fonts/small.xml",
+    "kind": "font",
+    "source": "Micro 5 5.3.1 (@fontsource/micro-5), integer scale x1, own pixel glyphs for arrows/heart/star",
+    "license": "OFL-1.1",
+    "tool": "tools/build_fonts.py",
+    "created": "2026-12-12",
+    "sha256": "9bf2068cb3967b8bf7b716b8a8cd848cc5bf5a951d2e4ae883e0a4cb491c99c6"
+  },
+  {
+    "path": "public/assets/fonts/small_o.png",
+    "kind": "font",
+    "source": "Micro 5 5.3.1 (@fontsource/micro-5), integer scale x1, own pixel glyphs for arrows/heart/star, baked with 1-bit ink outline and drop shadow",
+    "license": "OFL-1.1",
+    "tool": "tools/build_fonts.py",
+    "created": "2026-12-12",
+    "sha256": "4720b759537a5baa344bd9cdcbdcfe578a1b68c25a93662fec81e6db9610cc0a"
+  },
+  {
+    "path": "public/assets/fonts/small_o.xml",
+    "kind": "font",
+    "source": "Micro 5 5.3.1 (@fontsource/micro-5), integer scale x1, own pixel glyphs for arrows/heart/star, baked with 1-bit ink outline and drop shadow",
+    "license": "OFL-1.1",
+    "tool": "tools/build_fonts.py",
+    "created": "2026-12-12",
+    "sha256": "833030ee4bf8e21f639812a0727a87e1fcb0643c7dfd3d18dc2952d9d8c51f2d"
+  }
+]

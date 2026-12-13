@@ -1,0 +1,77 @@
+{
+  "mode": "sprite",
+  "output": "games/bomb-squad/tiles_ice_station.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "rows": [
+    {
+      "path": "props/bomb-squad/fixed_code.png",
+      "outline": false,
+      "size": [48, 48],
+      "boxes": [
+        [0, 96, 48, 144],
+        [48, 96, 96, 144],
+        [96, 96, 144, 144],
+        [144, 96, 192, 144],
+        [192, 96, 240, 144],
+        [240, 96, 288, 144]
+      ],
+      "names": [
+        "floor_a",
+        "floor_b",
+        "floor_c",
+        "floor_spawn",
+        "ice_a",
+        "ice_b"
+      ]
+    },
+    {
+      "path": "props/bomb-squad/walls.png",
+      "chroma": "magenta",
+      "size": [48, 48],
+      "boxes": [
+        [950, 59, 1268, 392],
+        [950, 499, 1268, 833]
+      ],
+      "names": [
+        "wall_border",
+        "pillar"
+      ],
+      "remap": {
+        "f9c22b": "9babb2",
+        "fbb954": "9babb2",
+        "fbff86": "c7dcd0",
+        "f79617": "7f708a",
+        "a884f3": "7f708a",
+        "fca790": "9babb2"
+      }
+    },
+    {
+      "path": "props/bomb-squad/crates.png",
+      "chroma": "magenta",
+      "size": [48, 48],
+      "remap": {
+        "fb6b1d": "e6904e",
+        "ea4f36": "cd683d",
+        "b33831": "9e4539",
+        "ae2334": "7a3045",
+        "d5e04b": "fbb954",
+        "f79617": "fbb954",
+        "eaaded": "c7dcd0"
+      },
+      "boxes": [
+        [69, 537, 287, 737],
+        [359, 537, 580, 737],
+        [624, 537, 907, 737],
+        [925, 537, 1225, 737],
+        [1215, 512, 1525, 737]
+      ],
+      "names": [
+        "crate",
+        "crate_burn_0",
+        "crate_burn_1",
+        "crate_burn_2",
+        "crate_burn_3"
+      ]
+    }
+  ]
+}

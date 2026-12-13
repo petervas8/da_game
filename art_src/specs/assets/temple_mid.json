@@ -1,0 +1,13 @@
+{
+  "mode": "backdrop",
+  "path": "env/temple_mid.png",
+  "output": "env/temple/mid.png",
+  "size": [960, 540],
+  "depth": "mid",
+  "chroma": "magenta",
+  "levels": [0, 230],
+  "ramp": ["2e222f", "323353", "374e4a", "547e64", "7f708a"],
+  "warm": ["3e3546", "374e4a", "547e64", "694f62", "966c6c"],
+  "threshold": 95,
+  "crop": [60, 160, 1599, 948]
+}

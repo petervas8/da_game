@@ -1,0 +1,11 @@
+{
+  "mode": "block",
+  "path": "env/server_wall.png",
+  "output": "games/action-arena/arena_server_floor.png",
+  "size": [840, 150],
+  "tile": [420, 143],
+  "top": ["8ff8e2", "0b8a8f", "323353"],
+  "joint": 105,
+  "crop": [0, 0, 2172, 724],
+  "gain": 0.7
+}

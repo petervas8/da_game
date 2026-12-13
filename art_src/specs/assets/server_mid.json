@@ -1,0 +1,11 @@
+{
+  "mode": "backdrop",
+  "path": "env/server_mid.png",
+  "output": "env/server/mid.png",
+  "size": [960, 540],
+  "depth": "mid",
+  "chroma": "green",
+  "levels": [0, 200],
+  "ramp": ["2e222f", "323353", "484a77", "625565", "0b5e65"],
+  "crop": [93, 0, 1566, 948]
+}

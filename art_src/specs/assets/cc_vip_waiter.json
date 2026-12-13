@@ -1,0 +1,11 @@
+{
+  "mode": "sprite",
+  "output": "games/chaos-crew/vip_waiter.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "path": "props/chaos-crew/vip.png",
+  "size": [64, 64],
+  "chroma": "green",
+  "boxes": [
+    [31, 153, 432, 570]
+  ]
+}

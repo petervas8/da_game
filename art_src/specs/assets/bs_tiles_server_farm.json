@@ -1,0 +1,81 @@
+{
+  "mode": "sprite",
+  "output": "games/bomb-squad/tiles_server_farm.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "rows": [
+    {
+      "path": "props/bomb-squad/fixed_code.png",
+      "outline": false,
+      "size": [48, 48],
+      "boxes": [
+        [0, 48, 48, 96],
+        [48, 48, 96, 96],
+        [96, 48, 144, 96],
+        [144, 48, 192, 96],
+        [192, 48, 240, 96],
+        [240, 48, 288, 96],
+        [288, 48, 336, 96],
+        [336, 48, 384, 96]
+      ],
+      "names": [
+        "floor_a",
+        "floor_b",
+        "floor_c",
+        "floor_spawn",
+        "pad_0",
+        "pad_1",
+        "pad_2",
+        "pad_3"
+      ]
+    },
+    {
+      "path": "props/bomb-squad/walls.png",
+      "chroma": "magenta",
+      "size": [48, 48],
+      "boxes": [
+        [506, 59, 824, 392],
+        [506, 499, 824, 833]
+      ],
+      "names": [
+        "wall_border",
+        "pillar"
+      ],
+      "remap": {
+        "f9c22b": "9babb2",
+        "fbb954": "9babb2",
+        "fbff86": "c7dcd0",
+        "f79617": "7f708a",
+        "a884f3": "7f708a",
+        "fca790": "9babb2"
+      }
+    },
+    {
+      "path": "props/bomb-squad/crates.png",
+      "chroma": "magenta",
+      "size": [48, 48],
+      "remap": {
+        "fb6b1d": "e6904e",
+        "ea4f36": "cd683d",
+        "b33831": "9e4539",
+        "ae2334": "7a3045",
+        "d5e04b": "fbb954",
+        "f79617": "fbb954",
+        "eaaded": "c7dcd0"
+      },
+      "boxes": [
+        [69, 310, 287, 495],
+        [359, 310, 580, 495],
+        [624, 310, 907, 495],
+        [925, 310, 1225, 495],
+        [1215, 285, 1525, 495]
+      ],
+      "names": [
+        "crate",
+        "crate_burn_0",
+        "crate_burn_1",
+        "crate_burn_2",
+        "crate_burn_3"
+      ]
+    }
+  ]
+}

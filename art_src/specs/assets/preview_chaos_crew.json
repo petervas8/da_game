@@ -1,0 +1,19 @@
+{
+  "mode": "sprite",
+  "output": "ui/preview_chaos_crew.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "path": "props/chaos-crew/preview.png",
+  "size": [
+    480,
+    270
+  ],
+  "outline": false,
+  "boxes": [
+    [
+      0,
+      0,
+      1672,
+      941
+    ]
+  ]
+}

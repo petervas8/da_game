@@ -1,0 +1,4168 @@
+{
+  "version": 1,
+  "speakers": {
+    "mcpain": {
+      "name": "John McPain",
+      "voiceCandidates": [
+        "Algenib",
+        "Zubenelgenubi",
+        "Umbriel"
+      ],
+      "style": "Tired, dry New York wisecracker. Medium-low pitch, unhurried, sighing, deadpan sarcasm, worst day ever.",
+      "post": {
+        "pitchSemitones": -1,
+        "tempo": 1.0,
+        "effect": "none"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "Fine. I'm up."
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "Wake me when it's over."
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "Has anyone seen my shoes?"
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "Of course it's me again."
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "I was supposed to be on vacation."
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "Just another worst day ever."
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Take that."
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Outta my way!"
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Ow, my knuckles!"
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "Duct tape fixes everything."
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Into the vents. Again."
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "Office chair express, coming through!"
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "Ow! Right on the toes!"
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "Yep. That's about right."
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "Whoa! Watch the feet!"
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Missed me. Barely."
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "Go lie down. I'm jealous."
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "Nap time. Lucky you."
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "I won? Great. Can I sleep now?"
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "Somebody owes me new socks."
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "Yay. Woo. I'm going home."
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "Yeah. That tracks."
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "Worst day. Still going."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "Ooh. Is that coffee?"
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "Finally, something goes right."
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "You call that a bad day?"
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "I've been hit by worse. Today."
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Heh. <chuckle> Figures.",
+          "style": "short, tired chuckle"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> Hnf!",
+          "style": "effortful"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<groan> Ugh, my back.",
+          "style": "aching"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<shout> Here goes nothing!",
+          "style": "reluctant but loud"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> Oh, come on!",
+          "style": "startled, exasperated"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "Hey! <laugh> It actually worked!",
+          "style": "genuinely surprised joy"
+        }
+      ]
+    },
+    "governator": {
+      "name": "Jungle Governator",
+      "voiceCandidates": [
+        "Alnilam",
+        "Orus",
+        "Gacrux"
+      ],
+      "style": "Booming, slow and proud, thick Central-European accent. Low pitch, every word a campaign speech.",
+      "post": {
+        "pitchSemitones": -1,
+        "tempo": 0.95,
+        "effect": "none"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "I accept the nomination!"
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "Vote for muscles."
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "The people have chosen. Me."
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "Ladies and gentlemen. And mud."
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "My campaign promise: pain."
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "This jungle needs a strong leader."
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Veto!"
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Motion denied!"
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Order!"
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "The Veto is spinning up!"
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Filibuster time!"
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "Into the mud. Like politics."
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "Ow! A scandal!"
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "That is unconstitutional!"
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "You missed. Like my opponents."
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Too slow, like paperwork."
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "Your term is over."
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "You are impeached!"
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "A landslide victory!"
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "Thank you, thank you. More mud!"
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "Four more rounds!"
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "I demand a recount!"
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "I will run again. Slowly."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "A campaign donation!"
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "For the people. Mostly me."
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "Your muscles need a stimulus package."
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "Is that your best? Sad budget."
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Ha. Ha. <laugh> HA!",
+          "style": "slow, booming belly laugh"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> Hnnngh!",
+          "style": "heavy lifting"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<grr> Mud in my eye!",
+          "style": "annoyed"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<shout> For the jungle!",
+          "style": "huge rally shout"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> A recount?!",
+          "style": "shocked"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<cheer> Victory for the people!",
+          "style": "victory speech"
+        }
+      ]
+    },
+    "bride": {
+      "name": "Runaway Bride",
+      "voiceCandidates": [
+        "Erinome",
+        "Kore",
+        "Autonoe"
+      ],
+      "style": "Posh, crisp English, furious but polite, one bad second away from screaming. Medium pitch, clipped.",
+      "post": {
+        "pitchSemitones": 0,
+        "tempo": 1.0,
+        "effect": "none"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "Not today, darling."
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "Somebody hold my veil."
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "The wedding is OFF."
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "I paid for this venue!"
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "Who invited all of you?"
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "Right. Let's get this ruined."
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Hands off!"
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Rude!"
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Shoo!"
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "Bouquet toss! Catch, darling!"
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Something borrowed!"
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "Time to cut the cake!"
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "My dress! It was rented!"
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "Ow! That's coming out of your gift!"
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "Not the hair, darling!"
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "How dare you almost!"
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "You're uninvited."
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "Back to the reception, darling."
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "Best day of my life. Finally."
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "I said yes. To winning."
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "Thank you all for coming. Now leave."
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "This is worse than the rehearsal."
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "I want my deposit back."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "Ooh, a gift! Lovely."
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "Finally, a registry item."
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "Was that your best, darling? Adorable."
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "I've survived worse in-laws."
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Ha! <laugh> Oh, darling, no.",
+          "style": "mocking, posh laugh"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> Unhand me!",
+          "style": "struggling"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<argh> My veil!",
+          "style": "furious"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<shriek> Here comes the bride!",
+          "style": "furious war shriek"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> Oh, you did NOT.",
+          "style": "scandalised"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<cheer> Cake for everyone!",
+          "style": "manic joy"
+        }
+      ]
+    },
+    "deadfool": {
+      "name": "DeadFool",
+      "voiceCandidates": [
+        "Puck",
+        "Sadachbia",
+        "Laomedeia"
+      ],
+      "style": "Fast, smug, cheeky, talking to the audience. Bright, playful, quick pace, grinning.",
+      "post": {
+        "pitchSemitones": 0,
+        "tempo": 1.05,
+        "effect": "none"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "Pick me! Everyone else is boring."
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "Oh hi! Yes, you, with the controller."
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "Great choice. Very sophisticated."
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "Is this thing recording?"
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "Previously, on DeadFool..."
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "Welcome to my game. Others are also here."
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Bonk!"
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Squeak!"
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Boop!"
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "Rubber chicken! Comes back, like me."
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Banana! Classic."
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "Plot armor, baby!"
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "Ow! I felt that in my sequel."
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "Hey! I'm the main character!"
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "Missed! The writers love me."
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Ooh, so close. Do it again."
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "And scene!"
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "Cut! That's a wrap on you."
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "Roll credits! Stay for the bonus scene."
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "Thank you, I'll be here all week."
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "Was there ever any doubt? Yes."
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "I meant to do that. For comedy."
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "This is a twist. A bad one."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "Loot! Shiny loot!"
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "Oh, a power-up. Very on the nose."
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "Hey, folks, watch this one fail."
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "Is it hot in here, or am I winning?"
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Heh heh! <giggle> Classic me.",
+          "style": "smug giggle"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> Ow, ow, ow!",
+          "style": "comic pain"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<groan> Not the face!",
+          "style": "whiny"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<shout> Confetti time!",
+          "style": "gleeful"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> Plot twist!",
+          "style": "mock-shocked"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<cheer> Wooo! Merch sales!",
+          "style": "over-the-top"
+        }
+      ]
+    },
+    "tuxinator": {
+      "name": "Tuxinator",
+      "voiceCandidates": [
+        "Charon",
+        "Schedar",
+        "Orus"
+      ],
+      "style": "Very deep, calm, confident and unhurried. Low pitch, dry, every word a command.",
+      "post": {
+        "pitchSemitones": -3,
+        "tempo": 0.97,
+        "effect": "none"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "Access granted."
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "I use Arch, by the way."
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "Booting up. Fully."
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "Time to upgrade your kernel."
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "Root privileges loaded."
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "All systems open source."
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Permission denied!"
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Kill dash nine!"
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Control C!"
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "Sudo punch!"
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Kernel panic!"
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "Root access acquired."
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "Segmentation fault!"
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "Minor bug. Patching."
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "Missed. Your aim needs a patch."
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Exception handled."
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "Your process has been terminated!"
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "Uninstalling you."
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "Compiled successfully."
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "Uptime: forever."
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "Free as in freedom. And winning."
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "I don't crash. I reboot."
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "Rolling back to last stable version."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "Package installed."
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "Fish. Excellent dependency."
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "Have you tried turning yourself off?"
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "Your code has no comments."
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Heh heh. <chuckle> Command not found.",
+          "style": "deep, dry chuckle"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> Hnn.",
+          "style": "short, low"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<grunt> Recompiling.",
+          "style": "strained"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<shout> Pushing to production!",
+          "style": "deep, powerful"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> Unexpected token!",
+          "style": "deep, startled"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<cheer> Build passed!",
+          "style": "calm pride"
+        }
+      ]
+    },
+    "wolfgang": {
+      "name": "Lone Wolfgang",
+      "voiceCandidates": [
+        "Gacrux",
+        "Sadaltager",
+        "Rasalgethi"
+      ],
+      "style": "Grand, theatrical maestro, rolling every R. Rich, low-medium pitch, dramatic pauses, enormous ego.",
+      "post": {
+        "pitchSemitones": 0,
+        "tempo": 1.0,
+        "effect": "none"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "The maestro has arrived!"
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "Prepare for a ravishing performance."
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "One man. One orchestra. No rehearsal."
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "Tonight's program: your defeat, in C minor."
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "Silence, please. The concert begins."
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "I composed this battle myself."
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Forte!"
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Staccato!"
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Brrravo!"
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "Explosive Sonata!"
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Allegro! Allegro!"
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "Encore! Tick, tock, boom!"
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "Philistine!"
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "Ow! You struck a wrong note!"
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "Off-key! You missed!"
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Ha! Not even in tempo."
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "Your solo is over."
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "Exit, stage left!"
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "Brrravo! Brrravo! Thank you!"
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "Flowers may be thrown now."
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "A masterpiece. As usual."
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "The critics were cruel tonight."
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "Cancel the tour."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "Ah, a new instrument!"
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "The audience sends gifts!"
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "Your rhythm is a tragedy."
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "You fight like a kazoo."
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Ah-ha-ha! <laugh> Magnifico!",
+          "style": "grand, theatrical laugh"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> Fortissimo!",
+          "style": "straining"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<argh> My wig!",
+          "style": "outraged"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<shout> Crrrescendo!",
+          "style": "soaring"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> A wrong note?!",
+          "style": "horrified"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<cheer> Standing ovation!",
+          "style": "triumphant"
+        }
+      ]
+    },
+    "wuhoo": {
+      "name": "Master Wu-Hoo",
+      "voiceCandidates": [
+        "Sadachbia",
+        "Achird",
+        "Leda"
+      ],
+      "style": "Very old, tiny, cheerful martial-arts master. Higher pitch, giggly, bouncy, then sudden loud shouts.",
+      "post": {
+        "pitchSemitones": 2,
+        "tempo": 1.05,
+        "effect": "small"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "Hee hee! Party time!"
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "Old, small, very dangerous!"
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "Master Wu-Hoo is ready! Snacks?"
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "Patience, students. Then... WU-HOO!"
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "I am very old. Very bouncy."
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "Today's lesson: ouch."
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Hi-yah!"
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Wu!"
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Hoo!"
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "Chi-Yah!"
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Hundred slaps! Count them!"
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "Beard whirl! Hee hee!"
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "Oh! My old bones!"
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "Ouch! Respect your elders!"
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "Too slow! Hee hee!"
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Wise man ducks!"
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "Lesson over! Take a nap!"
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "Class dismissed!"
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "WU-HOO! Party time!"
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "Small man, big win! Hee hee!"
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "Cake! Who brought cake?"
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "Hmm. Good lesson. For me."
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "Time for nap anyway."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "Ooh! Shiny! Mine!"
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "A present! For me?"
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "Your kung fu is very decaf."
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "Even my beard is faster."
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Hee hee hee! <giggle>",
+          "style": "high, delighted giggle"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> Hee-yup!",
+          "style": "tiny effort"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<grunt> Hnng, my knees!",
+          "style": "creaky"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<shout> WU-HOOOO!",
+          "style": "sudden, huge shout"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> Ooh! Surprise party?",
+          "style": "delighted"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<cheer> Wu-hoo! Wu-hoo!",
+          "style": "bouncing with joy"
+        }
+      ]
+    },
+    "germinator": {
+      "name": "The Germinator",
+      "voiceCandidates": [
+        "Schedar",
+        "Iapetus",
+        "Charon"
+      ],
+      "style": "Flat, polite, monotone machine. Even pitch, precise, calm, like a cleaning robot's announcement.",
+      "post": {
+        "pitchSemitones": -1,
+        "tempo": 1.0,
+        "effect": "robot"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "Germinator online. Please wash your hands."
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "Cleanliness protocol engaged."
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "Hello. You are all very dirty."
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "Scanning arena. Contamination: extreme."
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "Please remain still while I disinfect you."
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "I came from the future. It is spotless."
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Scrub."
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Sanitize."
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Rinse."
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "Sanitizer spray. Hold your breath."
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Caution. Wet floor."
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "Quarantine bubble activated."
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "Contamination detected."
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "Ouch. You have sticky hands."
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "Near contact. Disgusting."
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Evasion successful. Germs avoided."
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "Target sanitized. Thank you."
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "Ninety-nine point nine percent eliminated."
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "Arena sterilized. Have a clean day."
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "Mission complete. Mopping up."
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "Victory. Now everyone gargle."
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "System error. Too many germs."
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "I require a hot rinse cycle."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "Fresh soap acquired."
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "Item sanitized. Collecting."
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "Did you wash behind your ears?"
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "Your germs have germs."
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Ha. Ha. <chuckle> That was hygienic.",
+          "style": "flat, mechanical laugh"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> Spill detected.",
+          "style": "flat strain"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<grunt> Unit damaged.",
+          "style": "flat"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<shout> Initiating deep clean!",
+          "style": "loud but still flat"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> Unwashed hands detected!",
+          "style": "alarmed machine"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<cheer> Sparkling clean!",
+          "style": "polite enthusiasm"
+        }
+      ]
+    },
+    "riley": {
+      "name": "Ripsaw Riley",
+      "voiceCandidates": [
+        "Pulcherrima",
+        "Kore",
+        "Algenib"
+      ],
+      "style": "Gruff, practical, working-class mechanic. Medium-low pitch, blunt, unimpressed, a bit tired.",
+      "post": {
+        "pitchSemitones": 0,
+        "tempo": 1.0,
+        "effect": "none"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "Fine. I'll fix this too."
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "Riley. Mechanic. Not a hero."
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "Hand me a wrench."
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "Who broke the ship this time?"
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "Let's clock in."
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "Twelve-hour shift. Let's go."
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Move!"
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Lifting!"
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Wrench time!"
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "Forklift! Up you go!"
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Blowtorch. Stand back."
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "Airlock's opening. Hold on to something."
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "Ow! That's a safety violation!"
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "That's going in my report."
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "Close one. Too close."
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Nope. Not today, space bug."
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "And you're scrap."
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "Filed under: broken."
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "Job done. Overtime, please."
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "Fixed it. Again."
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "Somebody clean this up. Not me."
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "Ugh. Needs a new part."
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "I'm putting in for a transfer."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "Spare parts! Nice."
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "Ooh, duct tape. Wait, wrong hero."
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "My loader hits harder than you."
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "You call that maintenance?"
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Hah! <laugh> Rookie.",
+          "style": "short, gruff laugh"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> Heavy!",
+          "style": "lifting"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<grunt> Stuck again.",
+          "style": "annoyed effort"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<shout> Clock's ticking, let's go!",
+          "style": "gruff shout"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> What's that noise in the vents?",
+          "style": "wary"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<cheer> Shift's over!",
+          "style": "relieved"
+        }
+      ]
+    },
+    "bones": {
+      "name": "Montana Bones",
+      "voiceCandidates": [
+        "Rasalgethi",
+        "Sadaltager",
+        "Gacrux"
+      ],
+      "style": "Old-school British professor, rattly and dusty. Medium pitch, brisk, enthusiastic, slightly creaky.",
+      "post": {
+        "pitchSemitones": 0,
+        "tempo": 1.0,
+        "effect": "none"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "Class is in session."
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "Professor Bones, at your service."
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "Right. Mind the traps, everyone."
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "Today's lecture: surviving. Take notes."
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "Ah, a ruin! Splendid!"
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "Don't touch anything. It's cursed."
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Crack!"
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Tally-ho!"
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Have at you!"
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "Whip crack!"
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Boulder! Run, students!"
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "I've got a bone to pick!"
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "Ow! My tibia!"
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "Careful, I'm a priceless artifact!"
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "Missed me by a femur."
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Ha! Too old to hit."
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "Fascinating. You're fossilized."
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "File that under extinct."
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "A-plus for me!"
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "History will remember this. I'll see to it."
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "Rattling good show!"
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "Oh dear. I've fallen apart."
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "Pop quiz failed."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "A relic! Into the satchel."
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "Ooh, ancient and shiny."
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "No body, and I'm still winning."
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "Do your homework, student."
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Heh heh heh! <laugh> Rattling!",
+          "style": "dry, rattly laugh"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> My spine!",
+          "style": "creaky effort"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<grunt> Creak!",
+          "style": "stiff"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<shout> For science and history!",
+          "style": "rousing"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> Good heavens, a trap!",
+          "style": "startled"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<cheer> Eureka!",
+          "style": "scholarly joy"
+        }
+      ]
+    },
+    "ohno": {
+      "name": "Agent Double-Oh-No",
+      "voiceCandidates": [
+        "Algieba",
+        "Despina",
+        "Iapetus"
+      ],
+      "style": "Smooth, suave British charm that keeps going wrong. Medium-low pitch, velvety, then flustered.",
+      "post": {
+        "pitchSemitones": 0,
+        "tempo": 1.0,
+        "effect": "none"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "Licence to spill, at your service."
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "Charmed. Mind the drink."
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "Agent Double-Oh-No, reporting. Oops."
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "Mission briefing: don't spill anything."
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "I have a gadget for this. Somewhere."
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "Smooth entrance... ow, doorframe."
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Pardon!"
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Oops!"
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Terribly sorry!"
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "Exploding pen! Don't click it!"
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Ejector seat! Wrong button!"
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "Oil slick. Mind your step."
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "Oh no. Not the jacket!"
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "Ah. That was my good side."
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "Smoothly dodged. Mostly."
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Oh no, oh no... oh, missed."
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "Consider yourself debriefed."
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "Mission accomplished. Accidentally."
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "As planned. Roughly."
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "Another flawless mission. Ignore the fire."
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "Charming, wasn't I?"
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "Oh no. Oh no no no."
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "Headquarters will be furious."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "Ah, a new gadget!"
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "Ooh, what does this button do?"
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "Your tie is crooked. Mine is on fire."
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "Try being smooth. It's hard."
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Ha ha! <chuckle> How embarrassing.",
+          "style": "awkward, suave chuckle"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> Bother.",
+          "style": "polite effort"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<groan> Oh, my cufflinks.",
+          "style": "pained"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<shout> For crown, country, and dry cleaning!",
+          "style": "gallant"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> Oh no!",
+          "style": "flustered"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<cheer> Smashing! Simply smashing!",
+          "style": "delighted"
+        }
+      ]
+    },
+    "maxine": {
+      "name": "Mad Maxine",
+      "voiceCandidates": [
+        "Laomedeia",
+        "Fenrir",
+        "Zephyr"
+      ],
+      "style": "Loud, rough, laughing Australian road warrior. Raspy, fast, big grin, always half shouting.",
+      "post": {
+        "pitchSemitones": 0,
+        "tempo": 1.0,
+        "effect": "none"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "Let's get loud!"
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "Fuel's full, mate! Let's ride!"
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "Maxine's here! Hide the spare parts!"
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "Scrapyard rules, mates! There are none!"
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "Smell that? Petrol and victory!"
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "Who wants a lift? Kidding! Out of my way!"
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Oi!"
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Wham!"
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Get wrenched!"
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "Road rage!"
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Nitro! Hold on to your eyebrows!"
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "Hubcap incoming!"
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "Oi! That's me good leg!"
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "Ha! That tickled! Ow."
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "Missed me, mate!"
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Ha! Too fast!"
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "Scrapped!"
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "Off to the junkyard!"
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "Ha ha! Burnout lap!"
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "Queen of the scrapyard!"
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "Somebody fetch me a trophy. And a hose."
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "Ran out of fuel, didn't I?"
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "Ah, bent me wrench."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "Ooh! Shiny junk!"
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "That's going on the car!"
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "Is that your top speed? Cute!"
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "My nan's ute is faster!"
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Ha ha ha! <laughter> Brilliant!",
+          "style": "big raspy laugh"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> Oof!",
+          "style": "rough"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<grr> Stupid gearbox!",
+          "style": "frustrated"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<shout> Full throttle!",
+          "style": "wild"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> Strewth!",
+          "style": "startled"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<cheer> Wahoo! Ripper!",
+          "style": "loud joy"
+        }
+      ]
+    },
+    "juan": {
+      "name": "The Chosen Juan",
+      "voiceCandidates": [
+        "Enceladus",
+        "Achernar",
+        "Algieba"
+      ],
+      "style": "Calm, mystical, soft Spanish accent. Medium-low, slow, breathy, gentle, serene.",
+      "post": {
+        "pitchSemitones": 0,
+        "tempo": 0.97,
+        "effect": "none"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "Maybe I am the one."
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "The code chose me. Probably."
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "Hola. I have seen this choice before."
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "Everything is code, amigo."
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "I dreamed this match. I won. Maybe."
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "Breathe. See the numbers."
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Glitch."
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Lag."
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Skip."
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "Glitch shot."
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Deja vu, amigo."
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "I lean back. Gently."
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "Ay! A bug in the code."
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "That... was not in the prophecy."
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "I saw it coming. Slowly."
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Too slow, amigo. Lag."
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "Disconnected."
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "Your signal is lost, amigo."
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "It was written. In code."
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "I am the one. Today."
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "Gracias. The prophecy was correct."
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "Perhaps I am not the one."
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "Restarting the simulation."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "Ah, a download."
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "The universe provides."
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "Your moves have lag, amigo."
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "Have you tried believing?"
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Heh. <chuckle> Interesting.",
+          "style": "soft, knowing chuckle"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> Buffering.",
+          "style": "soft strain"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<grunt> Ay.",
+          "style": "quiet"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<shout> Wake up!",
+          "style": "calm voice suddenly loud"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> This... I did not foresee.",
+          "style": "hushed"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<cheer> Ole! Upload complete!",
+          "style": "warm"
+        }
+      ]
+    },
+    "yeti": {
+      "name": "Baba Yeti",
+      "voiceCandidates": [
+        "Orus",
+        "Algenib",
+        "Alnilam"
+      ],
+      "style": "Quiet, very deep, slow, few words, Slavic accent. Low pitch, calm, flat, menacing but gentle.",
+      "post": {
+        "pitchSemitones": -3,
+        "tempo": 0.92,
+        "effect": "none"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "Yes."
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "I have contract."
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "Puppy is safe. We go."
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "I am here for work."
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "Nothing personal. Is job."
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "Quiet. I am working."
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Hm."
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Snow."
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Done."
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "Snowball contract."
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Avalanche."
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "Cold stare."
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "Hm. This is rude."
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "You hit my suit."
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "No."
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Close. Not close enough."
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "Contract complete."
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "Paperwork done."
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "Job finished. Now, puppy time."
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "I said I would win. I win."
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "Good. Now I nap in snow."
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "Hm. Bad day at office."
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "Puppy will be disappointed."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "Useful."
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "I take this."
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "You are very small. Like snowflake."
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "Shh. Puppy is sleeping."
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Heh. <chuckle> Funny.",
+          "style": "one deep, slow chuckle"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> Hm.",
+          "style": "deep, low"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<growl> Grr.",
+          "style": "deep growl"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<growl> I am coming.",
+          "style": "deep, rising growl"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> Who touched puppy?",
+          "style": "deep, alarmed"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<cheer> Yes. Good.",
+          "style": "deep, quietly pleased"
+        }
+      ]
+    },
+    "robochop": {
+      "name": "RoboChop",
+      "voiceCandidates": [
+        "Iapetus",
+        "Kore",
+        "Alnilam"
+      ],
+      "style": "Clipped, official, robotic police unit. Medium pitch, precise, short pauses between words, no emotion.",
+      "post": {
+        "pitchSemitones": 0,
+        "tempo": 1.0,
+        "effect": "radio"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "Unit RoboChop. Reporting for duty."
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "Law and karate. Engaged."
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "Badge scanned. Fists ready."
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "You have the right to remain chopped."
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "Citizens, please stand back."
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "This area is under karate law."
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Chop!"
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Halt!"
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Hi-yah, citizen!"
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "Taser dart. Comply."
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Board breaker!"
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "Riot wall deployed."
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "Assault on an officer. Noted."
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "Armor integrity: dropping."
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "Threat evaded."
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Warning shot. Noted."
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "Suspect apprehended."
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "Case closed."
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "Justice served. Extra crispy."
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "Report filed. Victory confirmed."
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "Peace restored. Karate complete."
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "Requesting backup."
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "Officer down. Paperwork pending."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "Evidence collected."
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "Upgrade approved."
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "Your form is illegal."
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "That move requires a permit."
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Ha. Ha. Ha. <laugh> Laughter approved.",
+          "style": "mechanical laugh"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> Servo jam.",
+          "style": "strained"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<grunt> Hnng.",
+          "style": "short"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<shout> Freeze, in the name of karate!",
+          "style": "commanding"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> Unauthorized surprise!",
+          "style": "alarmed"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<cheer> Justice! Hooray!",
+          "style": "official celebration"
+        }
+      ]
+    },
+    "ian": {
+      "name": "Ian the Barber-ian",
+      "voiceCandidates": [
+        "Sulafat",
+        "Gacrux",
+        "Achird"
+      ],
+      "style": "Huge, warm, cheerful Scottish barbarian barber. Low pitch, booming, friendly, proud of his work.",
+      "post": {
+        "pitchSemitones": -1,
+        "tempo": 1.0,
+        "effect": "none"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "Who's next for a trim?"
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "Ian's open for business!"
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "Sit down, I'll take a wee bit off."
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "Lovely day for a haircut!"
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "I see split ends everywhere!"
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "Right, lads and lasses. Who's first?"
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Snip!"
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Trim!"
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Off the top!"
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "The big snip!"
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Blow dry! Hold onto your wig!"
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "Close shave, coming through!"
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "Ow! Mind the beard!"
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "Och! Not the hair!"
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "Ooh! Nearly parted my hair!"
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Whoa! Nearly trimmed my ears!"
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "Looking sharp! Now lie down."
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "There. Short back and sides."
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "Another masterpiece! Tips appreciated!"
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "Everyone gets a free trim!"
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "Who looks fabulous? Me!"
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "Ach, a bad hair day."
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "Well. I'll sweep up."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "Ooh! A fresh comb!"
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "Lovely, that's going in the kit!"
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "That fringe needs urgent help!"
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "Your hair is a crime scene."
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Ha ha ha! <laughter> Grand!",
+          "style": "big warm laugh"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> Heave!",
+          "style": "mighty effort"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<grunt> Och!",
+          "style": "surprised effort"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<shout> Snip snip, here I come!",
+          "style": "booming"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> Is that a mullet?!",
+          "style": "delighted shock"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<cheer> Haircuts for everyone!",
+          "style": "joyful"
+        }
+      ]
+    },
+    "shhnobi": {
+      "name": "Shhnobi",
+      "voiceCandidates": [
+        "Achernar",
+        "Enceladus",
+        "Vindemiatrix"
+      ],
+      "style": "Fierce, strict whisper, like a librarian who will end you. Sharp consonants, controlled, quiet but intense.",
+      "post": {
+        "pitchSemitones": 0,
+        "tempo": 1.0,
+        "effect": "none"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "Shhh. I'm ready."
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "Silence. Is. Golden."
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "Library card, please."
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "This arena has a quiet policy."
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "No talking. No running. Except me."
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "Late fees will be collected."
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Shh!"
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Hush!"
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Quiet!"
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "Bookmarks."
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Silent step."
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "SHHH!",
+          "style": "a sharp, piercing, long shush"
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "Ow! Inside voices!"
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "You bent my spine."
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "Missed. Quietly."
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Too loud to hit me."
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "Overdue. Returned."
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "Your story ends here."
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "The end. Shhh."
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "Quiet victory. As it should be."
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "Now, everyone. Read a book."
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "That was... loud."
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "I need a quiet corner."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "A new release!"
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "Ooh. First edition."
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "Your fighting is overdue."
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "Use your inside voice."
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Hm hm. <snicker> Shh. That was funny.",
+          "style": "stifled whisper laugh"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> Hm!",
+          "style": "quiet effort"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<tsk> Tsk!",
+          "style": "disapproving"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<whispers> Silence... is... coming.",
+          "style": "intense whisper"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> Who dog-eared this page?!",
+          "style": "whispered outrage"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<whispers> Yay. Quietly, yay.",
+          "style": "whispered joy"
+        }
+      ]
+    },
+    "gran": {
+      "name": "Gran Hellsing",
+      "voiceCandidates": [
+        "Vindemiatrix",
+        "Sulafat",
+        "Achernar"
+      ],
+      "style": "Sweet, warm old grandmother, slightly frail and cosy. Medium-high pitch, kind, with sudden low menace.",
+      "post": {
+        "pitchSemitones": 1,
+        "tempo": 1.0,
+        "effect": "none"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "Oh, how lovely! Is it my turn?"
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "Gran's here, dearies."
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "Did everyone eat? Good. Now we fight.",
+          "style": "sweet, then low menace on the last three words"
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "I packed snacks. And garlic."
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "Mind your manners, dearies."
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "Oh, I do love a monster hunt."
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Naughty!"
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Take that, dear!"
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Manners!"
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "Knitting needles, sweetie!"
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Garlic bomb! Phew!"
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "Into the handbag you go!",
+          "style": "sudden low menace"
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "Oof! My hip!"
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "You'll be grounded for that!"
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "Missed Granny! Shame."
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Too slow, sweetheart."
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "Night-night, dearie."
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "Nap time. Granny says so.",
+          "style": "sweet but cold"
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "Who wants cookies? Winners only."
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "Granny always wins, dear."
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "Now, give Gran a hug."
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "Oh, my knitting's all tangled."
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "Well, I'll put the kettle on."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "Ooh, a little treat!"
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "That's going in the handbag."
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "You look peaky, dear. Have some garlic."
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "Don't make Granny come over there.",
+          "style": "sudden low menace"
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Hee hee! <cackle> Oh, dear me.",
+          "style": "sweet giggle turning into a cackle"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> Oof, my back.",
+          "style": "frail effort"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<groan> These slippers!",
+          "style": "grumbly"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<growl> Granny's ANGRY now!",
+          "style": "sudden deep menace"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> Oh, my goodness!",
+          "style": "sweet shock"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<cheer> Bingo!",
+          "style": "delighted"
+        }
+      ]
+    },
+    "creditor": {
+      "name": "The Creditor",
+      "voiceCandidates": [
+        "Sadaltager",
+        "Charon",
+        "Schedar"
+      ],
+      "style": "Cold, clipped, corporate debt collector. Low pitch, precise, emotionless, slight hiss on S sounds.",
+      "post": {
+        "pitchSemitones": -2,
+        "tempo": 1.0,
+        "effect": "monster"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "Your account is overdue."
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "The Creditor will see you now."
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "Let's discuss your balance."
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "I am here to collect."
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "All debts must be paid. In points."
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "Please have your trophies ready."
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "Collected."
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "Payment."
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "Debit!"
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "Stapler cannon. Sign here."
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Repo net. Your assets are frozen."
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "Compound interest. It grows."
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "That will cost you."
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "Charging you for damages."
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "Missed payment. Noted."
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Your aim is non-refundable."
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "Account closed."
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "Final notice delivered."
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "Profit secured."
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "Thank you for your business."
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "All accounts settled. Trophy collected."
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "Bankrupt. How embarrassing."
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "I will file an appeal."
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "Asset acquired."
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "Deposited."
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "Your credit score is tragic."
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "Paying in pain? Acceptable."
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "Heh heh. <chuckle> Interest rising.",
+          "style": "cold, low chuckle"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> Click.",
+          "style": "cold effort"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<hiss> Tsss.",
+          "style": "alien hiss"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<growl> Payment is DUE!",
+          "style": "menacing roar"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> A refund?!",
+          "style": "appalled"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<cheer> Quarterly targets met!",
+          "style": "cold satisfaction"
+        }
+      ]
+    },
+    "major": {
+      "name": "Major Malfunction",
+      "voiceCandidates": [
+        "Kore",
+        "Fenrir",
+        "Pulcherrima"
+      ],
+      "style": "Shouting drill sergeant, loud and clipped, with occasional stutters and glitches. Medium pitch, barking every word.",
+      "post": {
+        "pitchSemitones": 0,
+        "tempo": 1.0,
+        "effect": "none"
+      },
+      "lines": [
+        {
+          "id": "select_1",
+          "event": "select",
+          "text": "Fall in, recruits!"
+        },
+        {
+          "id": "select_2",
+          "event": "select",
+          "text": "Major Ma-ma-malfunction, reporting!"
+        },
+        {
+          "id": "select_3",
+          "event": "select",
+          "text": "Atten-SHUN! Arm, stop twitching!"
+        },
+        {
+          "id": "intro_1",
+          "event": "intro",
+          "text": "Listen up! Today we win!"
+        },
+        {
+          "id": "intro_2",
+          "event": "intro",
+          "text": "This is NOT a drill! It's a game!"
+        },
+        {
+          "id": "intro_3",
+          "event": "intro",
+          "text": "I want sweat! I want hustle! I want snacks!"
+        },
+        {
+          "id": "attack_1",
+          "event": "attack",
+          "text": "HUT!"
+        },
+        {
+          "id": "attack_2",
+          "event": "attack",
+          "text": "MOVE IT!"
+        },
+        {
+          "id": "attack_3",
+          "event": "attack",
+          "text": "PUNCH!"
+        },
+        {
+          "id": "special_1",
+          "event": "special",
+          "text": "GIVE ME TWENTY!"
+        },
+        {
+          "id": "special_2",
+          "event": "special",
+          "text": "Rocket fist! Come back!"
+        },
+        {
+          "id": "special_3",
+          "event": "special",
+          "text": "Field strip! Hit the deck!"
+        },
+        {
+          "id": "hurt_1",
+          "event": "hurt",
+          "text": "OW! Who authorized that?!"
+        },
+        {
+          "id": "hurt_2",
+          "event": "hurt",
+          "text": "Arm! Reboot! Reboot!"
+        },
+        {
+          "id": "nearmiss_1",
+          "event": "nearmiss",
+          "text": "Missed me, private!"
+        },
+        {
+          "id": "nearmiss_2",
+          "event": "nearmiss",
+          "text": "Too slow! Drop and give me ten!"
+        },
+        {
+          "id": "ko_1",
+          "event": "ko",
+          "text": "Dismissed!"
+        },
+        {
+          "id": "ko_2",
+          "event": "ko",
+          "text": "Down for the count, soldier!"
+        },
+        {
+          "id": "victory_1",
+          "event": "victory",
+          "text": "Mission accomplished! At ease!"
+        },
+        {
+          "id": "victory_2",
+          "event": "victory",
+          "text": "Medal! Pin it on me! Gently!"
+        },
+        {
+          "id": "victory_3",
+          "event": "victory",
+          "text": "Outstanding! Mostly me!"
+        },
+        {
+          "id": "defeat_1",
+          "event": "defeat",
+          "text": "Retreat! Strategically!"
+        },
+        {
+          "id": "defeat_2",
+          "event": "defeat",
+          "text": "This arm is... malfunctioning...",
+          "style": "slowing down like a dying battery"
+        },
+        {
+          "id": "pickup_1",
+          "event": "pickup",
+          "text": "Supplies! Outstanding!"
+        },
+        {
+          "id": "pickup_2",
+          "event": "pickup",
+          "text": "Requisition approved!"
+        },
+        {
+          "id": "taunt_1",
+          "event": "taunt",
+          "text": "You call that a push-up?!"
+        },
+        {
+          "id": "taunt_2",
+          "event": "taunt",
+          "text": "My toaster fights better than you!"
+        },
+        {
+          "id": "laugh_1",
+          "event": "laugh",
+          "text": "HA! HA! <laugh> HA!",
+          "style": "barked laugh"
+        },
+        {
+          "id": "grunt_1",
+          "event": "grunt",
+          "text": "<grunt> HUP!",
+          "style": "sharp effort"
+        },
+        {
+          "id": "grunt_2",
+          "event": "grunt",
+          "text": "<grunt> Bzzt! Arm!",
+          "style": "glitchy"
+        },
+        {
+          "id": "battlecry_1",
+          "event": "battlecry",
+          "text": "<shout> CHARGE! Arm, charge!",
+          "style": "full volume"
+        },
+        {
+          "id": "surprise_1",
+          "event": "surprise",
+          "text": "<gasp> Who moved my whistle?!",
+          "style": "outraged"
+        },
+        {
+          "id": "cheer_1",
+          "event": "cheer",
+          "text": "<cheer> HOO-RAH!",
+          "style": "victory shout"
+        }
+      ]
+    },
+    "announcer": {
+      "name": "Announcer",
+      "voiceCandidates": [
+        "Fenrir",
+        "Puck",
+        "Sadachbia"
+      ],
+      "style": "Energetic, over-the-top arcade ring announcer with a big grin in the voice. Loud, punchy, drawn-out vowels.",
+      "post": {
+        "pitchSemitones": 0,
+        "tempo": 1.0,
+        "effect": "none"
+      },
+      "lines": [
+        {
+          "id": "ready",
+          "event": "ready",
+          "text": "Get ready!"
+        },
+        {
+          "id": "ready_b",
+          "event": "ready",
+          "text": "Heroes, ready?"
+        },
+        {
+          "id": "three",
+          "event": "three",
+          "text": "Three!"
+        },
+        {
+          "id": "two",
+          "event": "two",
+          "text": "Two!"
+        },
+        {
+          "id": "one",
+          "event": "one",
+          "text": "One!"
+        },
+        {
+          "id": "go",
+          "event": "go",
+          "text": "GO!"
+        },
+        {
+          "id": "go_b",
+          "event": "go",
+          "text": "Let's GO!"
+        },
+        {
+          "id": "go_c",
+          "event": "go",
+          "text": "Go, go, GO!"
+        },
+        {
+          "id": "finish",
+          "event": "finish",
+          "text": "FINISH!"
+        },
+        {
+          "id": "finish_b",
+          "event": "finish",
+          "text": "And that's the end!"
+        },
+        {
+          "id": "ko",
+          "event": "ko",
+          "text": "K. O.!"
+        },
+        {
+          "id": "ko_b",
+          "event": "ko",
+          "text": "Knockout!"
+        },
+        {
+          "id": "ko_c",
+          "event": "ko",
+          "text": "Lights out!"
+        },
+        {
+          "id": "double_ko",
+          "event": "double_ko",
+          "text": "Double K. O.!"
+        },
+        {
+          "id": "winner",
+          "event": "winner",
+          "text": "We have a winner!"
+        },
+        {
+          "id": "winner_b",
+          "event": "winner",
+          "text": "And the winner is..."
+        },
+        {
+          "id": "draw",
+          "event": "draw",
+          "text": "It's a draw!"
+        },
+        {
+          "id": "draw_b",
+          "event": "draw",
+          "text": "Nobody wins! What a show!"
+        },
+        {
+          "id": "game_over",
+          "event": "game_over",
+          "text": "Game over!"
+        },
+        {
+          "id": "game_over_b",
+          "event": "game_over",
+          "text": "That's the game, folks!"
+        },
+        {
+          "id": "sudden_death",
+          "event": "sudden_death",
+          "text": "Sudden death!"
+        },
+        {
+          "id": "hurry_up",
+          "event": "hurry_up",
+          "text": "Hurry up!"
+        },
+        {
+          "id": "hurry_up_b",
+          "event": "hurry_up",
+          "text": "Time's running out!"
+        },
+        {
+          "id": "new_record",
+          "event": "new_record",
+          "text": "New record!"
+        },
+        {
+          "id": "new_record_b",
+          "event": "new_record",
+          "text": "A brand new record!"
+        },
+        {
+          "id": "perfect",
+          "event": "perfect",
+          "text": "PERFECT!"
+        },
+        {
+          "id": "perfect_b",
+          "event": "perfect",
+          "text": "Not a scratch! Perfect!"
+        },
+        {
+          "id": "round_1",
+          "event": "round_1",
+          "text": "Round one!"
+        },
+        {
+          "id": "round_2",
+          "event": "round_2",
+          "text": "Round two!"
+        },
+        {
+          "id": "round_3",
+          "event": "round_3",
+          "text": "Round three!"
+        },
+        {
+          "id": "round_4",
+          "event": "round_4",
+          "text": "Round four!"
+        },
+        {
+          "id": "round_5",
+          "event": "round_5",
+          "text": "Round five!"
+        },
+        {
+          "id": "final_round",
+          "event": "final_round",
+          "text": "Final round!"
+        },
+        {
+          "id": "player_1_wins",
+          "event": "player_1_wins",
+          "text": "Player one wins!"
+        },
+        {
+          "id": "player_2_wins",
+          "event": "player_2_wins",
+          "text": "Player two wins!"
+        },
+        {
+          "id": "player_3_wins",
+          "event": "player_3_wins",
+          "text": "Player three wins!"
+        },
+        {
+          "id": "player_4_wins",
+          "event": "player_4_wins",
+          "text": "Player four wins!"
+        },
+        {
+          "id": "game_maze-mayhem",
+          "event": "game_maze-mayhem",
+          "text": "Maze Mayhem! Stamp every path!"
+        },
+        {
+          "id": "game_bridge-brawl",
+          "event": "game_bridge-brawl",
+          "text": "Bridge Brawl! Smash your way across!"
+        },
+        {
+          "id": "game_trigger-frenzy",
+          "event": "game_trigger-frenzy",
+          "text": "Trigger Frenzy! Lock and load the paint!"
+        },
+        {
+          "id": "game_chaos-crew",
+          "event": "game_chaos-crew",
+          "text": "Chaos Crew! Get that conga line going!"
+        },
+        {
+          "id": "game_bomb-squad",
+          "event": "game_bomb-squad",
+          "text": "Bomb Squad! Light those fuses!"
+        },
+        {
+          "id": "game_action-arena",
+          "event": "game_action-arena",
+          "text": "Action Arena! Fists up, heroes!"
+        },
+        {
+          "id": "tournament_start",
+          "event": "tournament_start",
+          "text": "Welcome to the Action Arcade Party Tournament!"
+        },
+        {
+          "id": "standings",
+          "event": "standings",
+          "text": "Let's check the standings!"
+        },
+        {
+          "id": "next_up",
+          "event": "next_up",
+          "text": "Next up!"
+        },
+        {
+          "id": "next_up_b",
+          "event": "next_up",
+          "text": "Coming up next!"
+        },
+        {
+          "id": "final_standings",
+          "event": "final_standings",
+          "text": "The final standings!"
+        },
+        {
+          "id": "champion",
+          "event": "champion",
+          "text": "Your champion!"
+        },
+        {
+          "id": "champion_b",
+          "event": "champion",
+          "text": "All hail the champion!"
+        },
+        {
+          "id": "name_mcpain",
+          "event": "name_mcpain",
+          "text": "John... McPAIN!"
+        },
+        {
+          "id": "name_governator",
+          "event": "name_governator",
+          "text": "The Jungle... GOVERNATOR!"
+        },
+        {
+          "id": "name_bride",
+          "event": "name_bride",
+          "text": "The Runaway... BRIDE!"
+        },
+        {
+          "id": "name_deadfool",
+          "event": "name_deadfool",
+          "text": "Dead... FOOL!"
+        },
+        {
+          "id": "name_tuxinator",
+          "event": "name_tuxinator",
+          "text": "The mighty... TUXINATOR!"
+        },
+        {
+          "id": "name_wolfgang",
+          "event": "name_wolfgang",
+          "text": "Lone... WOLFGANG!"
+        },
+        {
+          "id": "name_wuhoo",
+          "event": "name_wuhoo",
+          "text": "Master... WU-HOO!"
+        },
+        {
+          "id": "name_germinator",
+          "event": "name_germinator",
+          "text": "The... GERMINATOR!"
+        },
+        {
+          "id": "name_riley",
+          "event": "name_riley",
+          "text": "Ripsaw... RILEY!"
+        },
+        {
+          "id": "name_bones",
+          "event": "name_bones",
+          "text": "Montana... BONES!"
+        },
+        {
+          "id": "name_ohno",
+          "event": "name_ohno",
+          "text": "Agent... Double-Oh-NO!"
+        },
+        {
+          "id": "name_maxine",
+          "event": "name_maxine",
+          "text": "Mad... MAXINE!"
+        },
+        {
+          "id": "name_juan",
+          "event": "name_juan",
+          "text": "The Chosen... JUAN!"
+        },
+        {
+          "id": "name_yeti",
+          "event": "name_yeti",
+          "text": "Baba... YETI!"
+        },
+        {
+          "id": "name_robochop",
+          "event": "name_robochop",
+          "text": "ROBO... CHOP!"
+        },
+        {
+          "id": "name_ian",
+          "event": "name_ian",
+          "text": "Ian the... BARBER-IAN!"
+        },
+        {
+          "id": "name_shhnobi",
+          "event": "name_shhnobi",
+          "text": "Shhh... NOBI!",
+          "style": "drop to a hushed whisper on \"Shhh\", then explode on \"NOBI\""
+        },
+        {
+          "id": "name_gran",
+          "event": "name_gran",
+          "text": "Gran... HELLSING!"
+        },
+        {
+          "id": "name_creditor",
+          "event": "name_creditor",
+          "text": "The... CREDITOR!"
+        },
+        {
+          "id": "name_major",
+          "event": "name_major",
+          "text": "Major... MALFUNCTION!"
+        },
+        {
+          "id": "hype_1",
+          "event": "hype",
+          "text": "What a move!"
+        },
+        {
+          "id": "hype_2",
+          "event": "hype",
+          "text": "Unbelievable!"
+        },
+        {
+          "id": "hype_3",
+          "event": "hype",
+          "text": "The crowd goes wild!"
+        },
+        {
+          "id": "hype_4",
+          "event": "hype",
+          "text": "Somebody call a stunt double!"
+        },
+        {
+          "id": "hype_5",
+          "event": "hype",
+          "text": "That's gonna leave a mark!"
+        },
+        {
+          "id": "hype_6",
+          "event": "hype",
+          "text": "Explosive!"
+        },
+        {
+          "id": "hype_7",
+          "event": "hype",
+          "text": "Now THAT is action!"
+        },
+        {
+          "id": "hype_8",
+          "event": "hype",
+          "text": "Roll the instant replay!"
+        },
+        {
+          "id": "hype_9",
+          "event": "hype",
+          "text": "Box office gold!"
+        },
+        {
+          "id": "hype_10",
+          "event": "hype",
+          "text": "It's a blockbuster!"
+        }
+      ]
+    }
+  }
+}

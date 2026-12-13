@@ -1,0 +1,13 @@
+{
+  "mode": "backdrop",
+  "path": "env/rooftop_mid.png",
+  "output": "env/rooftop/mid.png",
+  "size": [960, 540],
+  "depth": "mid",
+  "chroma": "green",
+  "levels": [4, 139],
+  "ramp": ["2e222f", "323353", "484a77", "625565", "7f708a"],
+  "warm": ["2e222f", "323353", "694f62", "753c54", "a24b6f"],
+  "crop": [0, 120, 1659, 948],
+  "threshold": 8
+}

@@ -1,0 +1,12 @@
+{
+  "mode": "backdrop",
+  "smooth": true,
+  "path": "env/temple_far.png",
+  "output": "env/temple/far.png",
+  "size": [960, 540],
+  "depth": "far",
+  "levels": [56, 215],
+  "ramp": ["323353", "374e4a", "484a77", "625565", "7f708a"],
+  "warm": ["374e4a", "547e64", "625565", "966c6c", "ab947a"],
+  "threshold": 12
+}

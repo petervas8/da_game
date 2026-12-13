@@ -1,0 +1,10 @@
+{
+  "mode": "backdrop",
+  "path": "env/server_far.png",
+  "output": "env/server/far.png",
+  "size": [960, 540],
+  "depth": "far",
+  "levels": [32, 190],
+  "ramp": ["2e222f", "323353", "484a77", "484a77", "0b5e65", "547e64"],
+  "smooth": true
+}

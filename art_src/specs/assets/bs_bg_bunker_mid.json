@@ -1,0 +1,23 @@
+{
+  "mode": "backdrop",
+  "output": "games/bomb-squad/bg_bunker_mid.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "path": "props/bomb-squad/set_bunker.png",
+  "size": [960, 540],
+  "depth": "mid",
+  "crop": [0, 707, 1115, 1411],
+  "levels": [10, 155],
+  "ramp": [
+    "2e222f",
+    "3e3546",
+    "625565",
+    "7f708a"
+  ],
+  "chroma": "magenta",
+  "warm": [
+    "313638",
+    "4c3e24",
+    "676633",
+    "966c6c"
+  ]
+}

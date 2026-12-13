@@ -1,0 +1,13 @@
+{
+  "mode": "backdrop",
+  "path": "env/menu_far.png",
+  "output": "ui/backdrop_far.png",
+  "size": [960, 540],
+  "depth": "far",
+  "levels": [43, 188],
+  "ramp": ["323353", "484a77", "6b3e75", "905ea9", "7f708a"],
+  "warm": ["484a77", "6b3e75", "753c54", "a24b6f", "966c6c"],
+  "crop": [0, 158, 1659, 948],
+  "threshold": 2,
+  "smooth": true
+}

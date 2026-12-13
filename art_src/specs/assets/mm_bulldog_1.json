@@ -1,0 +1,19 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/bulldog_1.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "path": "props/maze-mayhem/bulldog.png",
+  "chroma": "green",
+  "size": [
+    48,
+    56
+  ],
+  "boxes": [
+    [
+      906,
+      -44,
+      1674,
+      842
+    ]
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "mode": "backdrop",
+  "output": "games/bomb-squad/bg_jungle_camp_mid.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "path": "props/bomb-squad/set_jungle_camp.png",
+  "size": [960, 540],
+  "depth": "mid",
+  "crop": [0, 707, 1115, 1411],
+  "levels": [10, 210],
+  "ramp": [
+    "313638",
+    "374e4a",
+    "547e64",
+    "676633"
+  ],
+  "chroma": "magenta",
+  "warm": [
+    "313638",
+    "3e3546",
+    "694f62",
+    "966c6c"
+  ]
+}

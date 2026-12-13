@@ -1,0 +1,207 @@
+import { describe, expect, it } from 'vitest';
+import { hitstunFor, knockback } from '@/games/action-arena/sim/combat';
+import {
+  COMBO_DECAY_MIN, DI_MAX_DEG, GETUP_TICKS, HITSTUN_CAP, ROLL_INVULN, SHIELD_MAX,
+} from '@/games/action-arena/sim/constants';
+import type { HitDef } from '@/games/action-arena/sim/types';
+import { makeSim, place, step, tap } from './helpers';
+
+const H: HitDef = { damage: 10, kbBase: 30, kbGrowth: 100, angle: 45 };
+
+describe('knockback maths (GAME_DESIGN 6.3)', () => {
+  it('matches kb = (base + growth * % / 100) * 200 / (weight + 100)', () => {
+    expect(knockback(H, 0, 100)).toBeCloseTo(30);
+    expect(knockback(H, 100, 100)).toBeCloseTo(130);
+    expect(knockback(H, 100, 85)).toBeCloseTo(130 * 200 / 185);
+    expect(knockback(H, 100, 118)).toBeCloseTo(130 * 200 / 218);
+  });
+
+  it('grows with percent and shrinks with weight', () => {
+    expect(knockback(H, 120, 100)).toBeGreaterThan(knockback(H, 60, 100));
+    expect(knockback(H, 80, 85)).toBeGreaterThan(knockback(H, 80, 100));
+    expect(knockback(H, 80, 100)).toBeGreaterThan(knockback(H, 80, 118));
+  });
+
+  it('fixed knockback ignores percent', () => {
+    const push: HitDef = { ...H, fixedKb: 20 };
+    expect(knockback(push, 0, 100)).toBe(knockback(push, 300, 100));
+  });
+
+  it(`hit-stun is 0.4 * kb, capped at ${HITSTUN_CAP}, and decays within a combo`, () => {
+    expect(hitstunFor(50, 1, 1)).toBe(20);
+    expect(hitstunFor(500, 1, 1)).toBe(HITSTUN_CAP);
+    expect(hitstunFor(50, 4, 1)).toBeLessThan(hitstunFor(50, 1, 1));
+    expect(hitstunFor(200, 99, 1)).toBe(Math.round(HITSTUN_CAP * COMBO_DECAY_MIN));
+    // the same move a third time in a row collapses its stun so nothing loops forever
+    expect(hitstunFor(50, 3, 3)).toBeLessThan(hitstunFor(50, 3, 2) * 0.5);
+  });
+});
+
+describe('hits in the sim', () => {
+  it('a heavier fighter flies less far from the same hit at the same percent', () => {
+    const dist = (kit: string) => {
+      const { sim, pads } = makeSim({ kits: ['default', kit] });
+      place(sim, 0, 400, 1); place(sim, 1, 440, -1);
+      sim.state.fighters[1].damage = 80;
+      pads[0].hold('x');
+      step(sim, pads, 70);
+      pads[0].release('x');
+      const x0 = sim.state.fighters[1].x;
+      step(sim, pads, 40);
+      return sim.state.fighters[1].x - x0;
+    };
+    const light = dist('deadfool');
+    const mid = dist('mcpain');
+    const heavy = dist('governator');
+    expect(light).toBeGreaterThan(mid);
+    expect(mid).toBeGreaterThan(heavy);
+  });
+
+  it('hit-stop freezes attacker and victim, then knockback starts', () => {
+    const { sim, pads } = makeSim();
+    place(sim, 0, 400, 1); place(sim, 1, 430, -1);
+    let ev = tap(sim, pads, 0, 'x');
+    for (let i = 0; i < 10 && !ev.some((e) => e.type === 'hit'); i++) ev = step(sim, pads);
+    const hit = ev.find((e) => e.type === 'hit')!;
+    expect(hit.type === 'hit' && hit.hitstop).toBeGreaterThanOrEqual(3);
+    const [a, v] = sim.state.fighters;
+    expect(a.hitstop).toBeGreaterThan(0);
+    expect(v.hitstop).toBeGreaterThan(0);
+    expect(v.pend).not.toBeNull();
+    const x = v.x;
+    step(sim, pads, 1);
+    expect(v.x).toBe(x);
+    step(sim, pads, 8);
+    expect(v.pend).toBeNull();
+  });
+
+  it(`directional influence bends the launch by at most ${DI_MAX_DEG} degrees`, () => {
+    const angleWith = (sx: number, sy: number) => {
+      const { sim, pads } = makeSim();
+      place(sim, 0, 400, 1); place(sim, 1, 440, -1);
+      sim.state.fighters[1].damage = 60;
+      pads[0].hold('x');
+      step(sim, pads, 30);
+      pads[0].release('x');
+      pads[1].stick(sx, sy);
+      const v = sim.state.fighters[1];
+      for (let i = 0; i < 40 && !(v.lvx || v.lvy); i++) step(sim, pads);
+      return (Math.atan2(v.lvy, v.lvx) * 180) / Math.PI;
+    };
+    const none = angleWith(0, 0);
+    const up = angleWith(0, -1);
+    const down = angleWith(0, 1);
+    expect(Math.abs(up - none)).toBeGreaterThan(5);
+    expect(Math.abs(up - none)).toBeLessThanOrEqual(DI_MAX_DEG + 0.01);
+    expect(Math.abs(down - none)).toBeLessThanOrEqual(DI_MAX_DEG + 0.01);
+    expect(Math.sign(up - none)).toBe(-Math.sign(down - none));
+  });
+
+  it('combo counter grows while the victim is stunned and the stats keep the longest combo', () => {
+    const { sim, pads } = makeSim();
+    place(sim, 0, 400, 1); place(sim, 1, 430, -1);
+    for (let i = 0; i < 3; i++) { tap(sim, pads, 0, 'x'); step(sim, pads, 5); }
+    step(sim, pads, 20);
+    expect(sim.state.fighters[0].stats.longestCombo).toBeGreaterThanOrEqual(2);
+  });
+
+  it('getting up after a knockdown is invulnerable', () => {
+    const { sim, pads } = makeSim();
+    place(sim, 1, 430, -1);
+    const v = sim.state.fighters[1];
+    v.act = 'knockdown'; v.actT = 0;
+    step(sim, pads, 13);
+    pads[1].stick(0, -1);
+    step(sim, pads, 1);
+    pads[1].clear();
+    expect(v.act).toBe('getup');
+    expect(v.invulnT).toBeGreaterThanOrEqual(GETUP_TICKS - 2);
+  });
+});
+
+describe('shield, shield break and dodges', () => {
+  it('shield blocks a jab, shrinks, and regenerates when dropped', () => {
+    const { sim, pads } = makeSim();
+    place(sim, 0, 400, 1); place(sim, 1, 430, -1);
+    pads[1].hold('b');
+    step(sim, pads, 2);
+    const ev = [...tap(sim, pads, 0, 'x'), ...step(sim, pads, 8)];
+    const v = sim.state.fighters[1];
+    expect(ev.some((e) => e.type === 'shieldHit')).toBe(true);
+    expect(v.damage).toBe(0);
+    expect(v.shieldHp).toBeLessThan(SHIELD_MAX - 4);
+    const low = v.shieldHp;
+    pads[1].clear();
+    step(sim, pads, 60);
+    expect(v.shieldHp).toBeGreaterThan(low + 5);
+  });
+
+  it('a charged Heavy breaks a shield into a long stun', () => {
+    const { sim, pads } = makeSim();
+    place(sim, 0, 400, 1); place(sim, 1, 440, -1);
+    pads[1].hold('b');
+    pads[0].hold('x');
+    step(sim, pads, 20);
+    pads[0].release('x');
+    const ev = step(sim, pads, 30);
+    expect(ev.some((e) => e.type === 'shieldBreak')).toBe(true);
+    expect(sim.state.fighters[1].act).toBe('shieldbreak');
+  });
+
+  it('holding shield until it empties breaks it', () => {
+    const { sim, pads } = makeSim();
+    place(sim, 1, 430, -1);
+    pads[1].hold('b');
+    const ev = step(sim, pads, 600);
+    expect(ev.some((e) => e.type === 'shieldBreak')).toBe(true);
+  });
+
+  it('projectiles die on shields', () => {
+    const { sim, pads } = makeSim();
+    place(sim, 0, 300, 1); place(sim, 1, 480, -1);
+    pads[1].hold('b');
+    const ev = [...tap(sim, pads, 0, 'y'), ...step(sim, pads, 60)];
+    expect(ev.some((e) => e.type === 'entityEnd' && e.reason === 'shield')).toBe(true);
+    expect(sim.state.fighters[1].damage).toBe(0);
+  });
+
+  it('dodge roll has invulnerable frames and moves the fighter', () => {
+    const { sim, pads } = makeSim();
+    place(sim, 1, 430, -1);
+    const v = sim.state.fighters[1];
+    pads[1].hold('b').stick(1, 0);
+    step(sim, pads, 1);
+    expect(v.act).toBe('roll');
+    step(sim, pads, ROLL_INVULN[0] + 1);
+    // a hit during the invulnerable window misses
+    place(sim, 0, v.x - 30, 1);
+    const ev = [...tap(sim, pads, 0, 'x'), ...step(sim, pads, 5)];
+    expect(ev.some((e) => e.type === 'hit' && e.victim === 1)).toBe(false);
+    pads[1].clear();
+    step(sim, pads, 30);
+    expect(v.x).toBeGreaterThan(500);
+  });
+
+  it('air dodge has invulnerable frames', () => {
+    const { sim, pads } = makeSim();
+    place(sim, 1, 430, -1, 300);
+    const v = sim.state.fighters[1];
+    v.grounded = false; v.act = 'air'; v.groundId = -1;
+    tap(sim, pads, 1, 'b');
+    step(sim, pads, 3);
+    place(sim, 0, v.x - 30, 1, v.y);
+    const a = sim.state.fighters[0];
+    a.grounded = false; a.act = 'air';
+    const ev = [...tap(sim, pads, 0, 'x'), ...step(sim, pads, 6)];
+    expect(ev.some((e) => e.type === 'hit' && e.victim === 1)).toBe(false);
+  });
+
+  it('two equal jabs at the same time clash instead of trading', () => {
+    const { sim, pads } = makeSim();
+    place(sim, 0, 400, 1); place(sim, 1, 440, -1);
+    pads[0].hold('x'); pads[1].hold('x');
+    const ev = step(sim, pads, 8);
+    expect(ev.some((e) => e.type === 'clash')).toBe(true);
+    expect(sim.state.fighters[0].damage + sim.state.fighters[1].damage).toBe(0);
+  });
+});

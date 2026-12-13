@@ -1,0 +1,157 @@
+{
+  "mode": "sprite",
+  "output": "games/action-arena/arena_sprites.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "rows": [
+    {
+      "path": "props/arena_pickups.png",
+      "chroma": "magenta",
+      "size": [20, 20],
+      "grid": [3, 2],
+      "cells": [0, 1, 2],
+      "names": ["arena_item_burger_0", "arena_item_drink_0", "arena_item_bubble_0"]
+    },
+    {
+      "path": "props/arena_pickups.png",
+      "chroma": "magenta",
+      "size": [20, 20],
+      "boxes": [
+        [44, 533, 484, 979],
+        [536, 533, 976, 979],
+        [1030, 533, 1470, 979]
+      ],
+      "names": ["arena_item_bomb_0", "arena_item_bomb_lit_0", "arena_item_bomb_lit_1"],
+      "solid": true,
+      "hold": [0, 7, 20, 20]
+    },
+    {
+      "path": "props/arena_blimp.png",
+      "chroma": "green",
+      "size": [130, 52],
+      "boxes": [
+        [440, 27, 1464, 362],
+        [440, 422, 1464, 757]
+      ],
+      "names": ["arena_hazard_blimp_0", "arena_hazard_blimp_1"],
+      "hold": [15, 0, 130, 52]
+    },
+    {
+      "path": "props/arena_boulder.png",
+      "chroma": "green",
+      "size": [44, 44],
+      "boxes": [
+        [61, 49, 1189, 1223]
+      ],
+      "cells": [0, 0, 0, 0],
+      "turns": [0, 1, 2, 3],
+      "names": ["arena_hazard_boulder_0", "arena_hazard_boulder_1", "arena_hazard_boulder_2", "arena_hazard_boulder_3"]
+    },
+    {
+      "path": "props/action-arena/bouquet.png",
+      "chroma": "magenta",
+      "size": [18, 18],
+      "cells": [0, 0, 0, 0],
+      "turns": [0, 1, 2, 3],
+      "remap": {"fdcbb0":"ffffff", "c7dcd0":"ffffff", "a2a947":"91db69"},
+      "names": ["arena_proj_bouquet_0", "arena_proj_bouquet_1", "arena_proj_bouquet_2", "arena_proj_bouquet_3"]
+    },
+    {
+      "path": "props/action-arena/chicken_bold.png",
+      "chroma": "green",
+      "size": [22, 16],
+      "cells": [0, 1, 0, 1],
+      "turns": [0, 1, 2, 3],
+      "boxes": [[544, 161, 1294, 690], [544, -80, 1294, 931]],
+      "remap": {"c7dcd0":"ffffff", "fbb954":"f9c22b", "d5e04b":"fbff86", "676633":"f79617"},
+      "names": ["arena_proj_chicken_0", "arena_proj_chicken_1", "arena_proj_chicken_2", "arena_proj_chicken_3"]
+    },
+    {
+      "path": "props/action-arena/chair.png",
+      "chroma": "green",
+      "size": [28, 28],
+      "boxes": [[155, 100, 675, 647], [788, 100, 1308, 647], [1421, 100, 1941, 647]],
+      "hold": [0, 13, 28, 21],
+      "remap": {"ae2334":"e83b3b", "e83b3b":"f57d4a", "831c5d":"ae2334", "ab947a":"f79617"},
+      "names": ["arena_trap_chair_0", "arena_trap_chair_1", "arena_trap_chair_2"]
+    },
+    {
+      "path": "props/action-arena/peel_bold.png",
+      "chroma": "green",
+      "size": [22, 10],
+      "origin": "bottom",
+      "boxes": [[289, 65, 1867, 686]],
+      "remap": {"fbb954":"f9c22b", "fdcbb0":"fbff86"},
+      "names": ["arena_trap_peel_0"]
+    },
+    {
+      "path": "props/action-arena/blast.png",
+      "chroma": "green",
+      "size": [84, 76],
+      "boxes": [
+        [40, 56, 488, 460],
+        [536, 59, 984, 463],
+        [1052, 62, 1500, 466],
+        [32, 555, 480, 959],
+        [544, 547, 992, 951]
+      ],
+      "outline": false,
+      "remap": {"d5e04b":"fbff86", "ab947a":"7f708a", "92a984":"9babb2", "a2a947":"f79617"},
+      "names": ["arena_fx_explosion_0", "arena_fx_explosion_1", "arena_fx_explosion_2", "arena_fx_explosion_3", "arena_fx_explosion_4"]
+    },
+    {
+      "path": "props/action-arena/blast.png",
+      "chroma": "green",
+      "size": [72, 64],
+      "boxes": [
+        [40, 56, 488, 460],
+        [536, 59, 984, 463],
+        [1052, 62, 1500, 466],
+        [32, 555, 480, 959],
+        [544, 547, 992, 951]
+      ],
+      "outline": false,
+      "remap": {"d5e04b":"fbff86", "ab947a":"7f708a", "92a984":"9babb2", "a2a947":"f79617"},
+      "names": ["arena_fx_explosion_small_0", "arena_fx_explosion_small_1", "arena_fx_explosion_small_2", "arena_fx_explosion_small_3", "arena_fx_explosion_small_4"]
+    },
+    {
+      "path": "props/action-arena/thorns.png",
+      "chroma": "magenta",
+      "size": [56, 48],
+      "boxes": [
+        [58, 38, 618, 542],
+        [701, 22, 1261, 526],
+        [50, 579, 610, 1083],
+        [712, 589, 1272, 1093]
+      ],
+      "outline": false,
+      "remap": {"239063":"1ebc73", "165a4c":"239063", "a2a947":"91db69", "676633":"547e64", "c32454":"f04f78", "fdcbb0":"ffffff"},
+      "names": ["arena_fx_thorns_0", "arena_fx_thorns_1", "arena_fx_thorns_2", "arena_fx_thorns_3"]
+    },
+    {
+      "path": "props/action-arena/confetti.png",
+      "chroma": "green",
+      "size": [64, 40],
+      "origin": "top",
+      "boxes": [[72, 96, 952, 526], [72, 550, 952, 980], [72, 1060, 952, 1490]],
+      "outline": false,
+      "names": ["arena_fx_confetti_0", "arena_fx_confetti_1", "arena_fx_confetti_2"]
+    },
+    {
+      "path": "props/action-arena/crane.png",
+      "chroma": "green",
+      "size": [32, 16],
+      "origin": "bottom",
+      "boxes": [[734, 27, 1438, 344]],
+      "names": ["arena_crane_trolley"]
+    },
+    {
+      "path": "props/action-arena/crane.png",
+      "chroma": "green",
+      "size": [24, 16],
+      "origin": "top",
+      "boxes": [[537, 394, 957, 698], [1182, 394, 1602, 698]],
+      "hold": [7, 0, 17, 5],
+      "names": ["arena_crane_claw_0", "arena_crane_claw_1"]
+    }
+  ]
+}

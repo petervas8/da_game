@@ -1,0 +1,11 @@
+{
+  "mode": "block",
+  "path": "env/rooftop_wall.png",
+  "output": "games/action-arena/arena_rooftop_roof.png",
+  "size": [700, 160],
+  "tile": [700, 225],
+  "top": ["c7dcd0", "4d65b4", "323353"],
+  "joint": 70,
+  "gain": 0.71,
+  "crop": [0, 65, 1774, 887]
+}

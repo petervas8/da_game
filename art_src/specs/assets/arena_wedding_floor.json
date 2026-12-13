@@ -1,0 +1,11 @@
+{
+  "mode": "block",
+  "path": "env/wedding_wall.png",
+  "output": "games/action-arena/arena_wedding_floor.png",
+  "size": [860, 140],
+  "tile": [860, 135],
+  "top": ["fdcbb0", "ab947a", "45293f"],
+  "joint": 86,
+  "crop": [0, 78, 2172, 724],
+  "gain": 0.59
+}

@@ -1,0 +1,257 @@
+{
+  "mode": "sprite",
+  "output": "games/chaos-crew/guest_sash.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "rows": [
+    {
+      "path": "props/chaos-crew/ribbons.png",
+      "chroma": "green",
+      "crop": [145, 291, 281, 417],
+      "size": [32, 32],
+      "boxes": [
+        [
+          -87,
+          -105,
+          214,
+          186
+        ],
+        [
+          -87,
+          -96,
+          214,
+          195
+        ],
+        [
+          -87,
+          -105,
+          214,
+          186
+        ],
+        [
+          -87,
+          -96,
+          214,
+          195
+        ]
+      ],
+      "names": [
+        "waiter_sash_0",
+        "waiter_sash_1",
+        "waiter_sash_2",
+        "waiter_sash_3"
+      ],
+      "remap": {
+        "313638": "ffffff",
+        "625565": "c7dcd0",
+        "3e3546": "c7dcd0",
+        "ab947a": "ffffff",
+        "374e4a": "ffffff",
+        "2e222f": "ffffff",
+        "7f708a": "c7dcd0",
+        "92a984": "ffffff",
+        "9babb2": "c7dcd0",
+        "c7dcd0": "ffffff"
+      }
+    },
+    {
+      "path": "props/chaos-crew/ribbons.png",
+      "chroma": "green",
+      "crop": [573, 288, 715, 414],
+      "size": [32, 32],
+      "boxes": [
+        [
+          -84,
+          -114,
+          217,
+          177
+        ],
+        [
+          -84,
+          -105,
+          217,
+          186
+        ],
+        [
+          -84,
+          -114,
+          217,
+          177
+        ],
+        [
+          -84,
+          -105,
+          217,
+          186
+        ]
+      ],
+      "names": [
+        "granny_sash_0",
+        "granny_sash_1",
+        "granny_sash_2",
+        "granny_sash_3"
+      ],
+      "remap": {
+        "313638": "ffffff",
+        "625565": "c7dcd0",
+        "3e3546": "c7dcd0",
+        "ab947a": "ffffff",
+        "374e4a": "ffffff",
+        "2e222f": "ffffff",
+        "7f708a": "c7dcd0",
+        "92a984": "ffffff",
+        "9babb2": "c7dcd0",
+        "c7dcd0": "ffffff"
+      }
+    },
+    {
+      "path": "props/chaos-crew/ribbons.png",
+      "chroma": "green",
+      "crop": [1009, 291, 1161, 417],
+      "size": [32, 32],
+      "boxes": [
+        [
+          -79,
+          -105,
+          222,
+          186
+        ],
+        [
+          -79,
+          -96,
+          222,
+          195
+        ],
+        [
+          -79,
+          -105,
+          222,
+          186
+        ],
+        [
+          -79,
+          -96,
+          222,
+          195
+        ]
+      ],
+      "names": [
+        "dj_sash_0",
+        "dj_sash_1",
+        "dj_sash_2",
+        "dj_sash_3"
+      ],
+      "remap": {
+        "313638": "ffffff",
+        "625565": "c7dcd0",
+        "3e3546": "c7dcd0",
+        "ab947a": "ffffff",
+        "374e4a": "ffffff",
+        "2e222f": "ffffff",
+        "7f708a": "c7dcd0",
+        "92a984": "ffffff",
+        "9babb2": "c7dcd0",
+        "c7dcd0": "ffffff"
+      }
+    },
+    {
+      "path": "props/chaos-crew/ribbons.png",
+      "chroma": "green",
+      "crop": [1452, 289, 1592, 415],
+      "size": [32, 32],
+      "boxes": [
+        [
+          -85,
+          -133,
+          216,
+          158
+        ],
+        [
+          -85,
+          -124,
+          216,
+          167
+        ],
+        [
+          -85,
+          -133,
+          216,
+          158
+        ],
+        [
+          -85,
+          -124,
+          216,
+          167
+        ]
+      ],
+      "names": [
+        "flower_kid_sash_0",
+        "flower_kid_sash_1",
+        "flower_kid_sash_2",
+        "flower_kid_sash_3"
+      ],
+      "remap": {
+        "313638": "ffffff",
+        "625565": "c7dcd0",
+        "3e3546": "c7dcd0",
+        "ab947a": "ffffff",
+        "374e4a": "ffffff",
+        "2e222f": "ffffff",
+        "7f708a": "c7dcd0",
+        "92a984": "ffffff",
+        "9babb2": "c7dcd0",
+        "c7dcd0": "ffffff"
+      }
+    },
+    {
+      "path": "props/chaos-crew/ribbons.png",
+      "chroma": "green",
+      "crop": [1890, 286, 2026, 412],
+      "size": [32, 32],
+      "boxes": [
+        [
+          -68,
+          -124,
+          233,
+          167
+        ],
+        [
+          -68,
+          -114,
+          233,
+          177
+        ],
+        [
+          -68,
+          -124,
+          233,
+          167
+        ],
+        [
+          -68,
+          -114,
+          233,
+          177
+        ]
+      ],
+      "names": [
+        "dog_sash_0",
+        "dog_sash_1",
+        "dog_sash_2",
+        "dog_sash_3"
+      ],
+      "remap": {
+        "313638": "ffffff",
+        "625565": "c7dcd0",
+        "3e3546": "c7dcd0",
+        "ab947a": "ffffff",
+        "374e4a": "ffffff",
+        "2e222f": "ffffff",
+        "7f708a": "c7dcd0",
+        "92a984": "ffffff",
+        "9babb2": "c7dcd0",
+        "c7dcd0": "ffffff"
+      }
+    }
+  ]
+}

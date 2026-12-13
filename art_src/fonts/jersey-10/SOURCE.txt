@@ -1,0 +1,5 @@
+jersey-10 5.3.1
+npm: @fontsource/jersey-10
+license: OFL-1.1 (see LICENSE)
+homepage: https://github.com/scfried/soft-type-jersey
+pixel unit: 75 font units (cap height 10 px)
