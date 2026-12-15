@@ -1,0 +1,33 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/mz2_nakatomato_exit.png",
+  "prompt_file": "art_src/prompts/mz2_kits.md",
+  "rows": [
+    {
+      "path": "props/mz2_nakatomato_tiles.png",
+      "size": [
+        32,
+        32
+      ],
+      "outline": false,
+      "names": [
+        "closed",
+        "open"
+      ],
+      "boxes": [
+        [
+          0,
+          192,
+          32,
+          224
+        ],
+        [
+          32,
+          192,
+          64,
+          224
+        ]
+      ]
+    }
+  ]
+}

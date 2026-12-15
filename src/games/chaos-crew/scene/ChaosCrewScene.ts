@@ -2,10 +2,11 @@ import { audio } from '@/core/audio';
 import type { InputFrame, VoiceEvent } from '@/core/contracts';
 import { MatchScene } from '@/core/game/MatchScene';
 import { t } from '@/core/i18n';
+import { progress } from '@/core/progress';
 import { settings } from '@/core/settings';
 import { PAL } from '@/core/ui';
 import { ensureArt } from '../assets';
-import { POWER_UPS } from '../data/guests';
+import { GUESTS, POWER_UPS } from '../data/guests';
 import { chaosCrewDef } from '../def';
 import { chaosBot, createChaosSim, type ChaosEvent, type ChaosSim } from '../sim';
 import { Cards } from './Cards';
@@ -114,7 +115,7 @@ export class ChaosCrewScene extends MatchScene {
         for (const f of e.freed) this.fx.burst(f.x, f.y, 'dust', { count: 3 });
         // A head-on collision emits one crash per leader but has only one impact.
         if (e.kind === 'leader' && e.player > e.other) break;
-        const cut = e.kind === 'self' || e.kind === 'line';
+        const cut = e.kind === 'self' || e.kind === 'line' || e.kind === 'bouncer';
         const point = e.kind === 'self' ? e.freed[0] ?? e : e;
         this.fx.burst(point.x, point.y, cut ? 'spark' : 'hit');
         if (cut) {
@@ -166,6 +167,8 @@ export class ChaosCrewScene extends MatchScene {
         audio.sfx('alarm');
         break;
       case 'level_end': {
+        // A level counts as finished unless a solo run missed its quota (UPDATE_2 ladder progress).
+        if (!e.runFailed && chaosCrewDef.ladder) progress.recordFinished(chaosCrewDef.id, chaosCrewDef.ladder, s.plan.ladderId);
         const best = Math.max(...s.totals);
         if (s.runFailed) audio.announce('game_over');
         s.leaders.forEach(l => this.voice(l.index, !s.runFailed && s.totals[l.index] === best ? 'victory' : 'defeat', 2));
@@ -173,6 +176,20 @@ export class ChaosCrewScene extends MatchScene {
       }
       case 'intermission':
         audio.sfx('ui_confirm');
+        break;
+      case 'elevator': {
+        this.floor.elevatorOpen = 90;
+        audio.sfx('coin', { rate: 1.5, volume: 0.6 });
+        const x = e.x < 480 ? 90 : 870;
+        this.fx.floatText(x, e.y - 40, t('chaos.elevator', { n: e.count }) + '  ' + t('chaos.' + GUESTS[e.guest].nameKey), PAL.focus);
+        break;
+      }
+      case 'lights':
+        audio.sfx(e.on ? 'ui_confirm' : 'whoosh', { volume: 0.5 });
+        if (!e.on) this.fx.floatText(480, 100, t('chaos.lights_out'));
+        break;
+      case 'spotlight_dance':
+        this.fx.burst(e.x, e.y - 24, 'sparkle', { count: 4 });
         break;
     }
   }

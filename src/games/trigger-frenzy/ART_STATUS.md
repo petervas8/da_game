@@ -76,6 +76,18 @@ All "do not shoot": calm colours, green tick or clapperboard frame, different si
 | `far`, `mid`, `play` | 960x540 | final-code | Dim, cool studio paint range: skyline, lights, rails, catwalks |
 | `front` | 960x86 (drawn at y 454) | final-code | Counter, launcher bay |
 
+### Story maps (Update 2)
+
+Art keys come from `art_src/specs/story_kits_a.md` (`tf_bg_P_{far,mid,play,front}`, `front` 960x120 at `FRONT_Y`). The code
+loads whatever file exists and paints the rest with the placeholder look of the nearest original set (`LOOK` in `scene/art/stage.ts`).
+
+| Place (`P`) | Status | Note |
+|---|---|---|
+| `nakatomato` | final-art | all four layers shipped |
+| `volcano_lair` | final-art | all four layers shipped |
+| `thunderdump` | final-art | all four layers shipped |
+| `doomas_manor` | awaiting-art | no files yet: code-drawn placeholder (studio look, purple/gold palette). Drops in with no code change |
+
 ## Summary
 
 - Awaiting art: **21 sprites** in 3 families (critters x9, bandit x3, friendlies x9).

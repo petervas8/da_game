@@ -17,7 +17,7 @@ describe('the director', () => {
     const sim = makeSim(1);
     toPlay(sim);
     sim.state.directorOn = false;
-    const ev = playFor(sim, 8);
+    const ev = playFor(sim, 12);
     expect(sim.state.things).toHaveLength(0);
     expect(evOf(ev, 'bandit_enter').length).toBeGreaterThanOrEqual(1);
   });

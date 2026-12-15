@@ -35,6 +35,28 @@ export const LOOKS: Record<ArenaId, ArenaLook> = {
     crate: { base: 0xf79617, light: 0xf9c22b, dark: 0xcd683d, deep: 0x9e4539, trim: 0xffffff, extra: 0x2e222f },
     ground: { base: 0x8fd3ff, light: 0xffffff, dark: 0x4d9be6 },
   },
+  // Story places: the code-drawn fallback reuses the closest look. The shipped atlases replace it.
+  nakatomato: {
+    floor: { base: 0x9babb2, light: 0xc7dcd0, dark: 0x7f708a, fleck: 0x8fd3ff },
+    wall: { top: 0x4d65b4, light: 0x8fd3ff, front: 0x484a77, frontDark: 0x323353, detail: 0x30e1b9, glint: 0xffffff },
+    crate: { base: 0x8fd3ff, light: 0xc7dcd0, dark: 0x4d9be6, deep: 0x4d65b4, trim: 0xffffff, extra: 0x4d65b4 },
+  },
+  nostromop: {
+    floor: { base: 0x7f708a, light: 0x9babb2, dark: 0x625565, fleck: 0xf9c22b },
+    wall: { top: 0x625565, light: 0x9babb2, front: 0x3e3546, frontDark: 0x2e222f, detail: 0xf9c22b, glint: 0xc7dcd0 },
+    crate: { base: 0xf9c22b, light: 0xfbff86, dark: 0xcd683d, deep: 0x9e4539, trim: 0x2e222f, extra: 0x2e222f },
+  },
+  thunderdump: {
+    floor: { base: 0xc79a62, light: 0xe6c488, dark: 0x966c6c, fleck: 0x694f62 },
+    wall: { top: 0x694f62, light: 0xab947a, front: 0x4c3e24, frontDark: 0x2e222f, detail: 0xcd683d, glint: 0xe6c488 },
+    crate: { base: 0xcd683d, light: 0xe6904e, dark: 0x9e4539, deep: 0x7a3045, trim: 0xfbb954, extra: 0x2e222f },
+    ground: { base: 0x3e3546, light: 0x7f708a, dark: 0x2e222f },
+  },
+  volcano_lair: {
+    floor: { base: 0x694f62, light: 0x7f708a, dark: 0x45293f, fleck: 0xf79617 },
+    wall: { top: 0x3e3546, light: 0x694f62, front: 0x2e222f, frontDark: 0x18141f, detail: 0xf79617, glint: 0xf9c22b },
+    crate: { base: 0xe83b3b, light: 0xfb6b1d, dark: 0x9e4539, deep: 0x6e2727, trim: 0xf9c22b, extra: 0x2e222f },
+  },
   jungle_camp: {
     floor: { base: 0xb2ba90, light: 0xcddf6c, dark: 0x92a984, fleck: 0xa2a947 },
     wall: { top: 0x547e64, light: 0x92a984, front: 0x374e4a, frontDark: 0x313638, detail: 0x239063, glint: 0xb2ba90 },
@@ -266,6 +288,43 @@ function pad(p: Pix, k: number): void {
   }
 }
 
+// ---------------------------------------------------------------- story-place stand-ins
+
+/** A floor slab with a coloured plate in the middle: lift stop, vent. */
+function plate(p: Pix, look: ArenaLook, c: number): void {
+  floor(p, look, 0, 91);
+  p.rect(8, 8, 32, 32, INK).rect(9, 9, 30, 30, look.floor.dark).rect(12, 12, 24, 24, c, 200);
+  for (let y = 16; y < 34; y += 5) p.rect(14, y, 20, 2, INK, 200);
+}
+
+function lavaCrack(p: Pix, look: ArenaLook): void {
+  floor(p, look, 1, 53);
+  p.line(4, 10, 20, 24, 0xf79617, 3).line(20, 24, 14, 40, 0xf79617, 3).line(20, 24, 42, 30, 0xf9c22b, 2);
+}
+
+function conveyor(p: Pix, look: ArenaLook, dir: 'right' | 'down' | 'left' | 'up'): void {
+  floor(p, look, 0, 61);
+  p.rect(0, 6, T, 36, 0x2e222f).rect(0, 8, T, 32, 0x484a77);
+  // chevrons point the way the belt carries you
+  const flip = dir === 'left' || dir === 'up';
+  for (let k = 0; k < 3; k++) {
+    const x = 8 + k * 14;
+    for (let i = 0; i < 8; i++) {
+      const a = flip ? x + i : x + 8 - i;
+      const b = 24 - 8 + i;
+      const c = 24 + 8 - i;
+      if (dir === 'right' || dir === 'left') p.rect(a, b, 3, 2, 0xf9c22b).rect(a, c, 3, 2, 0xf9c22b);
+      else p.rect(b, a, 2, 3, 0xf9c22b).rect(c, a, 2, 3, 0xf9c22b);
+    }
+  }
+}
+
+function drum(p: Pix, look: ArenaLook): void {
+  floor(p, look, 0, 71);
+  p.rect(10, 5, 28, 40, INK).rect(11, 6, 26, 38, 0xcd683d).rect(11, 6, 5, 38, 0xe6904e);
+  p.rect(11, 14, 26, 3, 0x9e4539).rect(11, 32, 26, 3, 0x9e4539).rect(18, 22, 12, 6, 0xf9c22b);
+}
+
 // ---------------------------------------------------------------- frames
 
 export function tileFrames(arena: ArenaId): FrameDef[] {
@@ -281,8 +340,19 @@ export function tileFrames(arena: ArenaId): FrameDef[] {
     f('crate', (p) => crate(p, arena, look)),
     ...[0, 1, 2, 3].map((k) => f(`crate_burn_${k}`, (p) => crateBurn(p, arena, look, k))),
   ];
-  if (arena === 'ice_station') frames.push(f('ice_a', (p) => iceFloor(p, look, 0)), f('ice_b', (p) => iceFloor(p, look, 1)));
+  if (arena === 'ice_station' || arena === 'thunderdump') frames.push(f('ice_a', (p) => iceFloor(p, look, 0)), f('ice_b', (p) => iceFloor(p, look, 1)));
   if (arena === 'jungle_camp') frames.push(f('mud_a', (p) => mudFloor(p, look, 0)), f('mud_b', (p) => mudFloor(p, look, 1)));
-  if (arena === 'server_farm') for (let k = 0; k < 4; k++) frames.push(f(`pad_${k}`, (p) => pad(p, k)));
+  if (arena === 'server_farm' || arena === 'nakatomato' || arena === 'nostromop') for (let k = 0; k < 4; k++) frames.push(f(`pad_${k}`, (p) => pad(p, k)));
+  // story-place signature tiles (simple stand-ins, the shipped atlases draw the real ones)
+  if (arena === 'nakatomato') frames.push(f('elevator', (p) => plate(p, look, 0x30e1b9)));
+  if (arena === 'nostromop') frames.push(f('vent', (p) => plate(p, look, 0xf9c22b)));
+  if (arena === 'volcano_lair') {
+    frames.push(f('lava_crack', (p) => lavaCrack(p, look)));
+    for (const dir of ['right', 'down', 'left', 'up'] as const) frames.push(f(`conveyor_${dir}`, (p) => conveyor(p, look, dir)));
+  }
+  if (arena === 'thunderdump') {
+    frames.push(f('oil_drum', (p) => drum(p, look)));
+    frames.push(f('tyre_wall', (p) => pillar(p, 'bunker', look, false)));
+  }
   return frames;
 }

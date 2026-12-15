@@ -3,7 +3,7 @@
  * fallback. Art can therefore arrive one frame at a time without code changes.
  */
 import type * as Phaser from 'phaser';
-import { ATLAS_KEY } from '../assets';
+import { ATLAS_KEY, STORY_ARENAS, stripAtlasKey } from '../assets';
 import { CODE_ATLAS, codeFrames } from './art';
 import { buildAtlas } from './pixel';
 
@@ -12,11 +12,16 @@ export interface FrameRef {
   frame: string;
 }
 
+/** `strip_<place>_ledge | _ledge_end | _rock` of a story map lives in that map's own atlas. */
+const STRIP_FRAME = /^strip_([a-z_]+?)_(?:ledge_end|ledge|rock)$/;
+
 export class Frames {
   private readonly cache = new Map<string, FrameRef>();
   private readonly painted: Phaser.Textures.Texture | null;
+  private readonly scene: Phaser.Scene;
 
   constructor(scene: Phaser.Scene) {
+    this.scene = scene;
     buildAtlas(scene, CODE_ATLAS, codeFrames());
     this.painted = scene.textures.exists(ATLAS_KEY) ? scene.textures.get(ATLAS_KEY) : null;
   }
@@ -24,7 +29,14 @@ export class Frames {
   get(name: string): FrameRef {
     let r = this.cache.get(name);
     if (!r) {
-      r = this.painted?.has(name) ? { key: ATLAS_KEY, frame: name } : { key: CODE_ATLAS, frame: name };
+      const place = STRIP_FRAME.exec(name)?.[1];
+      const story = STORY_ARENAS.find((a) => a === place);
+      const storyKey = story ? stripAtlasKey(story) : '';
+      if (storyKey && this.scene.textures.exists(storyKey) && this.scene.textures.get(storyKey).has(name)) {
+        r = { key: storyKey, frame: name };
+      } else {
+        r = this.painted?.has(name) ? { key: ATLAS_KEY, frame: name } : { key: CODE_ATLAS, frame: name };
+      }
       this.cache.set(name, r);
     }
     return r;

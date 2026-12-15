@@ -1,6 +1,6 @@
 /**
- * Tournament Setup: switch games on and off (six cards), choose Random or Manual order and the
- * length (3, 6 or 9 games), then start. Gamepad only: D-pad moves, A toggles / changes, START begins.
+ * Tournament Setup: switch games on and off (six cards), choose Random or Manual order, the
+ * length (3, 6 or 9 games) and the Challenge (where each game starts on its level ladder), then start. Gamepad only: D-pad moves, A toggles / changes, START begins.
  * In Manual order the cards show the number each game will be played at.
  */
 import type * as Phaser from 'phaser';
@@ -9,6 +9,7 @@ import { audio } from '@/core/audio';
 import { allGameDefs } from '@/core/game/catalog';
 import { t } from '@/core/i18n';
 import { input } from '@/core/input';
+import { CHALLENGES, DEFAULT_CHALLENGE } from '@/core/progress';
 import { flow } from '@/core/session';
 import {
   TOURNAMENT_LENGTHS,
@@ -32,8 +33,9 @@ const GRID_X = 24;
 const GRID_Y = 72;
 const GAP = 12;
 const OPT_Y = 344;
-const OPT_H = 40;
-const OPT_ROWS = ['order', 'length', 'start'] as const;
+const OPT_H = 34;
+const OPT_PITCH = OPT_H + 2;
+const OPT_ROWS = ['order', 'length', 'challenge', 'start'] as const;
 type OptRow = (typeof OPT_ROWS)[number];
 
 interface Card {
@@ -70,7 +72,7 @@ export class TournamentSetupScene extends MenuScene {
     this.index = 0;
     this.opt = 0;
     const saved = flow.tournamentSetup;
-    this.setup = { games: saved.games.slice(), order: saved.order, length: saved.length };
+    this.setup = { games: saved.games.slice(), order: saved.order, length: saved.length, challenge: saved.challenge ?? DEFAULT_CHALLENGE };
     this.setupMenu({
       music: 'menu',
       backdrop: { dim: 0.2 },
@@ -124,16 +126,18 @@ export class TournamentSetupScene extends MenuScene {
     const p = ui.panel(this, GRID_X, OPT_Y - 8, 912, 150, { cut: 10 }).setDepth(20);
     this.optGfx = this.make.graphics({}, false);
     p.add(this.optGfx);
-    const labels: Record<OptRow, string> = { order: t('tournament.order'), length: t('tournament.length'), start: '' };
+    const labels: Record<OptRow, string> = {
+      order: t('tournament.order'), length: t('tournament.length'), challenge: t('tournament.challenge'), start: '',
+    };
     const refs = {} as NonNullable<TournamentSetupScene['optText']>;
     OPT_ROWS.forEach((row, i) => {
-      const y = i * (OPT_H + 4);
-      p.add(ui.text(this, 22, 10 + y + 7, labels[row].toUpperCase(), 'title', { color: PAL.textDim }));
-      const value = ui.text(this, 300, 8 + y + 9, '', 'title', { align: 'center' });
+      const y = i * OPT_PITCH;
+      p.add(ui.text(this, 22, 8 + y + 6, labels[row].toUpperCase(), 'title', { color: PAL.textDim }));
+      const value = ui.text(this, 300, 8 + y + 6, '', 'title', { align: 'center' });
       p.add(value);
       const arrows = row === 'start' ? [] : [
-        this.make.image({ x: 196, y: 8 + y + 11, key: arrowTexture(this, 'left') }, false).setOrigin(0).setScale(2),
-        this.make.image({ x: 392, y: 8 + y + 11, key: arrowTexture(this, 'right') }, false).setOrigin(0).setScale(2),
+        this.make.image({ x: 196, y: 8 + y + 8, key: arrowTexture(this, 'left') }, false).setOrigin(0).setScale(2),
+        this.make.image({ x: 392, y: 8 + y + 8, key: arrowTexture(this, 'right') }, false).setOrigin(0).setScale(2),
       ];
       arrows.forEach((a) => p.add(a));
       refs[row] = { value, arrows };
@@ -163,6 +167,9 @@ export class TournamentSetupScene extends MenuScene {
     } else if (row === 'length') {
       const i = TOURNAMENT_LENGTHS.indexOf(this.setup.length);
       this.setup.length = TOURNAMENT_LENGTHS[wrapIndex(i + dir, TOURNAMENT_LENGTHS.length)] as TournamentLength;
+    } else if (row === 'challenge') {
+      const i = CHALLENGES.indexOf(this.setup.challenge ?? DEFAULT_CHALLENGE);
+      this.setup.challenge = CHALLENGES[wrapIndex(i + dir, CHALLENGES.length)];
     } else return;
     audio.sfx('ui_move');
     this.refresh();
@@ -210,6 +217,7 @@ export class TournamentSetupScene extends MenuScene {
     const refs = this.optText!;
     refs.order.value.setText((manual ? t('tournament.order_manual') : t('tournament.order_random')).toUpperCase());
     refs.length.value.setText(t('tournament.games', { n: this.setup.length }).toUpperCase());
+    refs.challenge.value.setText(t(`tournament.challenge.${this.setup.challenge ?? DEFAULT_CHALLENGE}`).toUpperCase());
     refs.start.value.setText(t('tournament.start').toUpperCase());
     const picked = this.setup.games.length;
     const sum = picked === 0 ? t('tournament.need_game')
@@ -220,7 +228,9 @@ export class TournamentSetupScene extends MenuScene {
     const row = OPT_ROWS[this.opt];
     this.help.setText(this.zone === 'grid' ? t('tournament.pick_help')
       : row === 'order' ? (manual ? t('tournament.order_help_manual') : t('tournament.order_help_random'))
-        : row === 'length' ? t('tournament.length_help') : t('tournament.start_help'));
+        : row === 'length' ? t('tournament.length_help')
+          : row === 'challenge' ? t(`tournament.challenge_help.${this.setup.challenge ?? DEFAULT_CHALLENGE}`)
+            : t('tournament.start_help'));
     this.drawOptFocus();
   }
 
@@ -228,7 +238,7 @@ export class TournamentSetupScene extends MenuScene {
     const g = this.optGfx.clear();
     OPT_ROWS.forEach((row, i) => {
       const f = this.zone === 'opt' && i === this.opt;
-      const y = 8 + i * (OPT_H + 4);
+      const y = 8 + i * OPT_PITCH;
       const w = row === 'start' ? 876 : 420;
       drawPanel(g, 12, y, w, OPT_H - 2, { cut: 5, fill: row === 'start' && f ? PAL.focusDark : PAL.ink, border: f ? PAL.focus : PAL.panelBorder });
       const tint = f ? (row === 'start' ? PAL.ink : PAL.focus) : PAL.white;

@@ -18,6 +18,42 @@ TOOL = "tools/asset_pipeline.py"
 PARTIAL = ART / "manifest.d/assets.json"
 
 
+def mini(spec):
+    """Derive a mini-scale spec from its full-size twin (`mini_of`), reducing from the same raw art.
+
+    `scale` multiplies every row size, padding and `hold` box (props, chasers, obstacles).
+    `size` plus `padding` instead sets one cell for every row, for atlases where the figure should
+    fill a fixed share of the cell (guests). Raw `boxes` and `crop` are untouched, so the reduction
+    always starts from the original image and never from the shipped full-size PNG.
+    """
+    base = json.loads((SPECS / f"{spec['mini_of']}.json").read_text())
+    out = {**base, "output": spec["output"]}
+    if "prompt_file" in spec:
+        out["prompt_file"] = spec["prompt_file"]
+
+    def fit(row):
+        row = dict(row)
+        if "scale" in spec:
+            k = spec["scale"]
+            row["size"] = [max(1, round(n * k)) for n in row["size"]]
+            if "padding" in row:
+                row["padding"] = round(row["padding"] * k)
+            if "hold" in row:
+                w, h = row["size"]
+                left, top, right, bottom = (round(n * k) for n in row["hold"])
+                row["hold"] = [min(left, w - 1), min(top, h - 1), min(right, w), min(bottom, h)]
+        else:
+            row["size"], row["padding"] = spec["size"], spec.get("padding", 0)
+        return row
+
+    if "rows" in base:
+        out["rows"] = [fit(r) for r in base["rows"]]
+    else:
+        out.update({**fit(base), "output": spec["output"]})
+    out["mini_of"] = spec["mini_of"]
+    return out
+
+
 def downsample(image, size):
     if any(n <= 0 or n > src for n, src in zip(size, image.size)):
         raise ValueError(f"Cannot reduce {image.size} to {size}")
@@ -279,6 +315,11 @@ def build(name, spec):
     update_manifest(files, spec)
 
 
+def load(path):
+    spec = json.loads(path.read_text())
+    return mini(spec) if "mini_of" in spec else spec
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("specs", nargs="*", help="spec names or paths in art_src/specs/assets")
@@ -296,7 +337,7 @@ def main():
                           if int(p.name) != lock.fileno() and p.resolve() == Path(lock.name)), lock.fileno())
         fcntl.flock(inherited, fcntl.LOCK_EX)
         for path in paths:
-            spec = json.loads(path.read_text())
+            spec = load(path)
             if args.check:
                 check(spec)
             else:

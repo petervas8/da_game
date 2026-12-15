@@ -16,8 +16,10 @@ describe('def', () => {
     const levels = d.settings.find((s) => s.id === 'levels')!;
     expect(levels.choices.map((c) => c.value)).toEqual([3, 5, 7]);
     const theme = d.settings.find((s) => s.id === 'theme')!;
-    expect(theme.choices.map((c) => c.value)).toEqual(['studio', 'desert', 'city', 'random']);
+    expect(theme.choices.map((c) => c.value)).toEqual(['level', 'studio', 'desert', 'city', 'nakatomato', 'doomas_manor', 'volcano_lair', 'thunderdump', 'random']);
     expect(d.settings.find((s) => s.id === 'difficulty')!.choices).toHaveLength(3);
+    expect(theme.default).toBe('level');
+    expect(d.ladder).toHaveLength(15);
     for (const s of d.settings) expect(s.choices.some((c) => c.value === s.default)).toBe(true);
   });
 });

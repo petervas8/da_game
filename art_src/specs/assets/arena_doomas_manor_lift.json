@@ -1,0 +1,17 @@
+{
+  "mode": "block",
+  "output": "games/action-arena/arena_doomas_manor_lift.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "path": "env/doomas_manor_wall.png",
+  "size": [100, 12],
+  "tile": [100, 6],
+  "crop": [0, 51, 685, 105],
+  "height": 3,
+  "joint": 25,
+  "top": [
+    "fbb954",
+    "9e4539",
+    "45293f"
+  ],
+  "gain": 0.88
+}

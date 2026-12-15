@@ -36,7 +36,7 @@ it('both ground guards go to the spilled donuts, eat for four seconds and leave 
   expect(sim.state.chasers.map(ch => ch.mode)).toEqual(['lured', 'lured', 'waiting']);
   expect(sim.state.carts[0]).toMatchObject({ full: false, refillTicks: 900 });
   const dog = sim.state.chasers[0];
-  const walkTicks = Math.ceil(144 / sim.state.guardSpeed);
+  const walkTicks = Math.ceil(96 / sim.state.guardSpeed);
   expect(advance(sim, walkTicks - 1).filter(e => e.type === 'eatStart')).toHaveLength(2);
   expect(dog).toMatchObject({ x: centre(6), y: centre(1), mode: 'eating', modeTicks: 240 });
   advance(sim, 239);

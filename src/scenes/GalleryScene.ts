@@ -5,7 +5,7 @@ import { t } from '@/core/i18n';
 import { input } from '@/core/input';
 import { flow, VARIANT_COUNT } from '@/core/session';
 import { settings } from '@/core/settings';
-import { arrowTexture, PAL, strokeCutRect, ui } from '@/core/ui';
+import { arrowTexture, heroIconKey, PAL, strokeCutRect, ui } from '@/core/ui';
 import { CHARACTERS } from '@/data/characters';
 import { SceneKeys } from './sceneKeys';
 import { ARENA_MOVES, ARENA_MOVE_SLOTS } from './menu/arenaMoves';
@@ -70,7 +70,7 @@ export class GalleryScene extends MenuScene {
       const other = CHARACTERS[wrapIndex(this.index + i, CHARACTERS.length)];
       const x = 480 + i * 56;
       c.add(ui.panel(this, x - 27, 419, 54, 54, { cut: 5 }));
-      c.add(this.add.image(x, 446, other.iconKey).setAlpha(i === 0 ? 1 : 0.8));
+      c.add(this.add.image(x, 446, heroIconKey(this, other.id)).setAlpha(i === 0 ? 1 : 0.8));
     }
     strokeCutRect(this.focus, 452, 418, 56, 56, 6, PAL.focus, 2);
     c.add(this.add.image(480, 409, arrowTexture(this, 'down')).setScale(2));

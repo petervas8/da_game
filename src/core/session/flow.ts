@@ -31,6 +31,7 @@ export type FlowStep =
   | 'lobby'
   | 'characterSelect'
   | 'matchSettings'
+  | 'rules'
   | 'match'
   | 'results'
   | 'tournamentSetup'
@@ -45,6 +46,7 @@ export const STEP_SCENES: Record<Exclude<FlowStep, 'match'>, string> = {
   lobby: SceneKeys.Lobby,
   characterSelect: SceneKeys.CharacterSelect,
   matchSettings: SceneKeys.MatchSettings,
+  rules: SceneKeys.Rules,
   results: SceneKeys.Results,
   tournamentSetup: SceneKeys.TournamentSetup,
   tournamentNextUp: SceneKeys.NextUp,
@@ -72,6 +74,10 @@ export interface FlowDeps {
   nextSeed(): number;
   loadMatchSettings?(id: GameId): Record<string, SettingValue> | undefined;
   saveMatchSettings?(id: GameId, settings: Record<string, SettingValue>): void;
+  /** True when the rules card should show before this game's first level. Omitted = never. */
+  shouldShowRules?(id: GameId): boolean;
+  /** The card was shown once (for the "first time" setting). */
+  markRulesSeen?(id: GameId): void;
   /** Turns an i18n key into text (heat labels and details). Defaults to returning the key. */
   text?(key: string, params?: Record<string, string | number>): string;
 }
@@ -220,12 +226,23 @@ export class Flow {
   rematch(): void {
     if (this.tournamentFromResults()) return;
     if (!this.gameId || !this.matchSettings) return;
-    this.beginSeries();
+    this.beginSeries(false); // same players, they just read the card
+  }
+
+  /** Rules card: everyone is ready (or someone skipped it). Starts the match. */
+  rulesDone(): void {
+    if (this.step !== 'rules') return;
+    this.deps.markRulesSeen?.(this.requireGame());
+    this.runSeries();
   }
 
   /** One step back in the menu flow. No effect during a match or on the title. */
   back(): void {
     if (this.tournamentFromResults()) return;
+    if (this.step === 'rules') {
+      this.go(this.mode === 'tournament' ? 'tournamentNextUp' : 'matchSettings');
+      return;
+    }
     if (this.step === 'lobby') {
       this.go(this.mode === 'tournament' ? 'tournamentSetup' : 'gameSelect');
       return;
@@ -312,7 +329,17 @@ export class Flow {
     return this.text(s.wins === 1 ? 'heat.wins_one' : 'heat.wins', { n: s.wins });
   }
 
-  private beginSeries(): void {
+  /** Shows the rules card first when the setting says so, then plays. */
+  private beginSeries(withRules = true): void {
+    const id = this.requireGame();
+    if (withRules && this.deps.shouldShowRules?.(id)) {
+      this.go('rules', { gameId: id });
+      return;
+    }
+    this.runSeries();
+  }
+
+  private runSeries(): void {
     const id = this.requireGame();
     const def = this.deps.getDef(id);
     const seats = this.session.snapshot();

@@ -303,7 +303,7 @@ describe('devices', () => {
     r.keys.down('ArrowUp');
     r.keys.down('Tab');
     r.keys.down('Space');
-    r.keys.down('KeyZ');
+    r.keys.down('KeyN');
     expect(r.keys.prevented).toEqual(['ArrowUp', 'Tab', 'Space']);
   });
 

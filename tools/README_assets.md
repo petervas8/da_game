@@ -47,6 +47,27 @@ Here is a two-frame strip using the pilot blimp. The game itself reads these fra
 - A `remap` object can replace master colours with other master colours on sprites or block textures. Ink is reserved for outlines.
 - To pack several sizes, use [the arena atlas](../art_src/specs/assets/arena_sprites.json). Each entry in `rows` defines a sprite sequence and its exact `names` in the Phaser JSON hash. The scene uses the suffix `_0` even for pickups with just one frame. Check names against the scene's actual lookup.
 
+## Mini scale
+
+A mini spec is a tiny file next to its full-size twin. It names the twin in `mini_of` and the new
+`output`. The tool reads the twin, changes only the sizes and reduces from the same raw art (it never
+shrinks a shipped PNG).
+
+```json
+{"mini_of": "mm_bulldog_0", "output": "games/maze-mayhem/bulldog_mini_0.png", "prompt_file": "art_src/prompts/props.md", "scale": 0.666667}
+```
+
+- `scale` multiplies every row `size`, `padding` and `hold` box. Used for props, chasers and obstacles (2/3).
+- `size` plus `padding` set one cell for every row. Used for guests: cell 48 with `padding` 3 gives a
+  36 px figure on a feet line of y=40 (`GUEST_MINI_*` in `src/core/contracts.ts`).
+- Shipped minis: `cc_guests_mini`, `cc_guest_sash_mini`, `cc_obs_<set>_mini` (7 sets), and for Maze Mayhem
+  `mm_{bulldog,ambusher,hawk,hawk_lock}_mini_{0,1}` (32×37), `mm_box_p{1-4}_mini`,
+  `mm_{cart_full,cart_empty,crate}_<place>_mini` (32×32). Keys are the old key with `_mini` before the frame
+  number or at the end, for example `mm_bulldog_mini_0` and `mm_crate_nakatomato_mini`.
+- Rebuild: `flock art_src/.pipeline.lock python3 tools/asset_pipeline.py art_src/specs/assets/*_mini*.json`.
+  `--check` works on mini specs too. Code-painted art (air horn, pickups, tiles) has no raw file, so the
+  game paints that at the mini size itself.
+
 ## Review
 
 Every build writes `art_src/review/assets_<name>.png` at 1× and 2× and updates `ASSET_MANIFEST.json` and `art_src/manifest.d/assets.json` by output path. Use the same lock as other art builds. Review the pictures at native scale and compare the screenshots in `test-results/screens/` to `art_src/review/env_before/`.

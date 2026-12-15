@@ -1,0 +1,19 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/mz2_tropic_blunder_pen.png",
+  "prompt_file": "art_src/prompts/mz2_kits.md",
+  "path": "props/mz2_tropic_blunder_tiles.png",
+  "size": [
+    32,
+    32
+  ],
+  "boxes": [
+    [
+      96,
+      192,
+      128,
+      224
+    ]
+  ],
+  "outline": false
+}

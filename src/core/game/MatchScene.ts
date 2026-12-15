@@ -27,6 +27,7 @@ import { input } from '@/core/input';
 import { flow, session } from '@/core/session';
 import { settings } from '@/core/settings';
 import { Banner } from '@/core/ui/Banner';
+import type { MenuItem } from '@/core/ui/MenuList';
 import { Countdown } from '@/core/ui/Countdown';
 import { transition } from '@/core/ui/overlay';
 import { subtitleBar } from '@/core/ui/subtitleBar';
@@ -34,7 +35,7 @@ import { SceneKeys } from '@/scenes/sceneKeys';
 import { getGameDef } from './catalog';
 import { fastMs, flags } from './flags';
 import { IntroCard } from './IntroCard';
-import { DisconnectPanel, PauseOverlay, type PauseChoice } from './PauseOverlay';
+import { DisconnectPanel, PauseOverlay, type PauseChoice, type PauseExtras } from './PauseOverlay';
 
 export type MatchPhase = 'intro' | 'countdown' | 'playing' | 'paused' | 'finished';
 
@@ -148,6 +149,43 @@ export abstract class MatchScene extends Phaser.Scene {
     return this.neutral;
   }
 
+  /**
+   * Own pause rows (null = Resume / Restart / Quit Match). A game that returns rows must include
+   * 'resume' and 'quit'. Rows with `value` cycle with left / right; `onPauseChange` handles it.
+   */
+  protected pauseItems(): MenuItem[] | null {
+    return null;
+  }
+
+  /** A custom pause row was chosen. Return true to resume play; false keeps the pause open. */
+  protected onPauseItem(id: string, seat: { playerIndex: number; deviceId: string }): boolean {
+    void id;
+    void seat;
+    return false;
+  }
+
+  /** Left / right on a custom pause row with a value. The rows are rebuilt from `pauseItems()` after. */
+  protected onPauseChange(id: string, dir: -1 | 1): void {
+    void id;
+    void dir;
+  }
+
+  /** For a game's own pause sub-panel: hide the pause menu (the match stays paused). */
+  protected hidePauseMenu(): void {
+    this.closePause();
+  }
+
+  /** Bring the pause menu back after a sub-panel closed. */
+  protected showPauseMenu(): void {
+    if (this.phase !== 'paused' || this.pauseUi || !this.pauseWho) return;
+    this.pauseUi = this.makePause(this.pauseWho.playerIndex, this.pauseWho.deviceId);
+  }
+
+  /** Resume play from a sub-panel. */
+  protected resumeFromSubPanel(): void {
+    this.resume();
+  }
+
   /** Call once when the sim is over. Placements use PlayerSlot.index. */
   protected finishMatch(placements: Placement[]): void {
     if (this.finished) return;
@@ -242,13 +280,31 @@ export abstract class MatchScene extends Phaser.Scene {
     }
   }
 
+  private pauseWho: { playerIndex: number; deviceId: string } | null = null;
+
   private openPause(playerIndex: number, deviceId: string): void {
     if (this.phase === 'paused' || this.phase === 'finished') return;
     this.resumePhase = this.phase;
     this.phase = 'paused';
     this.tweens.pauseAll();
     audio.sfx('pause');
-    this.pauseUi = new PauseOverlay(this, playerIndex, deviceId, (c) => this.onPauseChoice(c));
+    this.pauseWho = { playerIndex, deviceId };
+    this.pauseUi = this.makePause(playerIndex, deviceId);
+  }
+
+  private makePause(playerIndex: number, deviceId: string): PauseOverlay {
+    const rows = this.pauseItems();
+    let extras: PauseExtras | undefined;
+    if (rows) {
+      extras = {
+        items: rows,
+        onChange: (item, dir) => {
+          this.onPauseChange(item.id, dir);
+          this.pauseUi?.menu.setItems(this.pauseItems() ?? rows);
+        },
+      };
+    }
+    return new PauseOverlay(this, playerIndex, deviceId, (c) => this.onPauseChoice(c), extras);
   }
 
   private onPauseChoice(choice: PauseChoice): void {
@@ -269,6 +325,9 @@ export abstract class MatchScene extends Phaser.Scene {
           durationMs: Math.round(this.tick * STEP_MS),
           aborted: true,
         });
+        break;
+      default:
+        if (this.pauseWho && this.onPauseItem(choice, this.pauseWho)) this.resume();
         break;
     }
   }

@@ -114,6 +114,11 @@ function updatePopUp(c: Ctx, th: Thing): boolean {
       break;
     case 'up':
       th.hittable = true;
+      if (th.kind === 'critter' && th.vx !== 0) {
+        th.x += th.vx * SIM_DT;
+        if (th.x <= th.x0) { th.x = th.x0; th.vx = Math.abs(th.vx); }
+        else if (th.x >= th.x1) { th.x = th.x1; th.vx = -Math.abs(th.vx); }
+      }
       if (th.life > 0) th.life--;
       if (th.life === 0) { th.phase = 'sink'; th.t = 0; th.hittable = false; }
       break;

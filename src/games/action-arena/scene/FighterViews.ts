@@ -1,23 +1,25 @@
 /**
- * Heroes on screen: one CharacterSprite per sim fighter plus its overlays (shield bubble, Heavy charge
- * glow, status icons, dizzy stars, freeze block, Bubble ring, respawn pad, dodge afterimages, launch
+ * Heroes on screen: one CharacterSprite per sim fighter plus its overlays (block glint, armour glow,
+ * status icons, dizzy / dazed stars, freeze block, Bubble ring, respawn pad, dodge afterimages, launch
  * smoke) and the off-screen edge marker. Reads sim state only.
+ *
+ * v2 combat poses (crouch_0, low_0, kick_0/1, uppercut_0, throw_0) come from the sim's `f.pose` and
+ * are resolved through `characterFrame`, so heroes without the combat sheet fall back to base frames.
  */
 import * as Phaser from 'phaser';
 import { GAME_H, GAME_W, PLAYER_COLORS, type PlayerSlot } from '@/core/contracts';
-import { CharacterSprite } from '@/core/characters';
-import type { Fx } from '@/core/fx';
+import { CharacterSprite, characterFrame } from '@/core/characters';
+import type { HeroFrame } from '@/core/contracts';
+import { popActor, type Fx } from '@/core/fx';
 import { t } from '@/core/i18n';
 import { settings } from '@/core/settings';
 import { heroIconKey } from '@/core/ui/PlayerBadge';
 import { PlayerTag } from '@/core/ui/PlayerTag';
 import { PAL } from '@/core/ui/palette';
 import { text } from '@/core/ui/text';
-import { SHIELD_MAX, SHIELD_RADIUS_MAX, SHIELD_RADIUS_MIN } from '../sim/constants';
 import type { FighterState, KitDef, StatusKind } from '../sim/types';
 import type { ArenaTextures } from './textures';
 
-const SHIELD_RADII = [40, 34, 28, 22, 16];
 const STATUS_ORDER: readonly StatusKind[] = ['stun', 'freeze', 'root', 'silence', 'slip', 'burn', 'slow'];
 const AFTER_N = 4;
 const AFTER_MS = 170;
@@ -52,6 +54,8 @@ interface View {
   marker: EdgeMarker;
   /** Victory pose forced by the scene at the end. */
   pose: 'victory' | null;
+  /** Exact frame forced by the finisher gag ('hidden' hides the hero). */
+  frame: HeroFrame | 'hidden' | null;
 }
 
 /** Off-screen bubble: hero icon in the player's colour, tag, arrow toward the hero, distance. */
@@ -120,6 +124,7 @@ export class FighterViews {
     };
     this.views = players.map((slot, i) => {
       const cs = new CharacterSprite(scene, slot, { bob: true });
+      popActor(scene, cs.body);
       const color = PLAYER_COLORS[slot.index];
       const v: View = {
         cs, slot, color, height: kits[i]?.stats.height ?? 56, px: 0, py: 0,
@@ -137,6 +142,7 @@ export class FighterViews {
         paused: false,
         marker: new EdgeMarker(scene, tex, slot, color),
         pose: null,
+        frame: null,
       };
       return v;
     });
@@ -182,12 +188,19 @@ export class FighterViews {
     this.views[i].pose = pose;
   }
 
+  /** Force an exact frame (finisher gag steps), 'hidden', or null to follow the sim again. */
+  setFrame(i: number, frame: HeroFrame | 'hidden' | null): void {
+    const v = this.views[i];
+    if (v) v.frame = frame;
+  }
+
   draw(fs: readonly FighterState[], alpha: number, dtMs: number, nowMs: number): void {
     const reduced = settings.get('reducedMotion');
     fs.forEach((f, i) => {
       const v = this.views[i];
       const cs = v.cs;
-      const visible = this.inPlay(f);
+      // a frame forced by the finisher keeps the loser on screen through the gag's last beat
+      const visible = (this.inPlay(f) || (v.frame !== null && f.act === 'ko')) && v.frame !== 'hidden';
       let x = f.x;
       let y = f.y;
       if (Math.abs(f.x - v.px) < 80 && Math.abs(f.y - v.py) < 80) {
@@ -238,12 +251,11 @@ export class FighterViews {
       else cs.setGhost(dodgeInv ? 0.5 : 1);
 
       const cy = y - v.height / 2 - drop;
+      // block: a thin guard glint on the side the hero faces (no bubble: blocking never runs out)
       if (f.act === 'shield') {
-        const r = SHIELD_RADIUS_MIN + (SHIELD_RADIUS_MAX - SHIELD_RADIUS_MIN) * Math.max(0, f.shieldHp) / SHIELD_MAX;
-        let k = 0;
-        for (let j = 1; j < SHIELD_RADII.length; j++) if (Math.abs(SHIELD_RADII[j] - r) < Math.abs(SHIELD_RADII[k] - r)) k = j;
-        this.setImg(v.shield, `arena_shield_${k}`).setPosition(Math.round(x), Math.round(cy)).setVisible(true);
-        v.shield.setAlpha(f.shieldHp < SHIELD_MAX * 0.3 ? (Math.floor(nowMs / 160) % 2 ? 0.6 : 1) : 1);
+        const gy = f.crouching ? y - v.height * 0.32 : cy;
+        this.setImg(v.shield, 'arena_shield_4').setPosition(Math.round(x + f.facing * 14), Math.round(gy)).setVisible(true)
+          .setAlpha(f.shieldStun > 0 ? 1 : 0.55);
       }
       if (f.chargeLevel > 0 && f.act === 'attack') {
         this.setImg(v.charge, `arena_fx_charge_${Math.min(3, f.chargeLevel)}`)
@@ -254,6 +266,7 @@ export class FighterViews {
       if (f.bubble) this.setImg(v.bubble, `arena_bubble_ring_${Math.floor(nowMs / 300) % 2}`).setPosition(Math.round(x), Math.round(cy)).setVisible(true);
       const dizzy = f.act === 'shieldbreak' || f.act === 'stunned' || f.status.stun > 0;
       if (dizzy) this.setImg(v.dizzy, `arena_fx_dizzy_${Math.floor(nowMs / 120) % 4}`).setPosition(Math.round(x), Math.round(y - v.height - 2)).setVisible(true);
+      else if (f.act === 'dazed') this.setImg(v.dizzy, `arena_fx_daze_${Math.floor(nowMs / (reduced ? 400 : 140)) % 4}`).setPosition(Math.round(x), Math.round(y - v.height - 6)).setVisible(true);
       const st = STATUS_ORDER.find((k) => f.status[k] > 0);
       if (st) this.setImg(v.status, `arena_fx_status_${st}`).setPosition(Math.round(x), Math.round(y - drop - 92)).setVisible(true);
       if (f.status.freeze > 0) v.freeze.setPosition(Math.round(x), Math.round(y) + 2).setVisible(true);
@@ -284,6 +297,15 @@ export class FighterViews {
   private pickAnim(v: View, f: FighterState): void {
     const cs = v.cs;
     const anim = v.pose ?? f.anim;
+    // an exact frame: forced by the finisher, or the sim's combat pose (crouch, kicks, uppercut, throw)
+    const exact = v.frame && v.frame !== 'hidden' ? v.frame : !v.pose && f.pose ? f.pose : null;
+    if (exact) {
+      const name = characterFrame(this.scene, cs.body.texture.key, exact);
+      cs.play(anim);
+      cs.body.anims.pause();
+      if (cs.body.frame.name !== name && cs.body.texture.has(name)) cs.body.setFrame(name);
+      return;
+    }
     if (anim === 'attack' || anim === 'special') {
       cs.play(anim);
       cs.body.anims.pause();

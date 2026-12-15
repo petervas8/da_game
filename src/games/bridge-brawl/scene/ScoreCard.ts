@@ -62,6 +62,8 @@ export class ScoreCardView {
     slots: readonly PlayerSlot[],
     levels: number,
     finalCard: boolean,
+    /** Header text. Default: "Level n of total" of this match; ladder matches pass the ladder level. */
+    title?: string,
   ) {
     const still = settings.get('reducedMotion');
     this.root = scene.add.container(0, 0).setDepth(92);
@@ -72,7 +74,7 @@ export class ScoreCardView {
     // header band
     g.fillStyle(PAL.panelBorder, 1).fillRect(X + 4, Y + 4, W - 8, 24);
     this.root.add([dim, g]);
-    this.root.add(text(scene, X + 16, Y + 8, t('bb.card_title', { n: card.level, total: levels }), 'body', { color: PAL.textDim }));
+    this.root.add(text(scene, X + 16, Y + 8, title ?? t('bb.card_title', { n: card.level, total: levels }), 'body', { color: PAL.textDim }));
     const resultKey = card.reason === 'trophy' ? 'bb.trophy' : card.reason === 'timeout' ? 'bb.time_up' : 'bb.tie';
     this.root.add(text(scene, X + W - 16, Y + 8, t(resultKey), 'body', { align: 'right', color: PAL.focus }));
 

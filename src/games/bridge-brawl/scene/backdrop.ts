@@ -65,6 +65,42 @@ export const LOOKS: Record<ArenaId, ArenaLook> = {
       { x: 108, y: 196, w: 2, h: 2, color: 0xfbb954, period: 3000, phase: 1300 },
     ],
   },
+  nakatomato: {
+    cliff: { top: 0xc7dcd0, face: 0x625565, dark: 0x3e3546 },
+    rail: 0x625565, railLight: 0x9babb2, pit: 0x18141f,
+    zone: 0x2e222f, zoneEdge: 0x3e3546,
+    life: [
+      { x: 60, y: 210, w: 28, h: 2, color: 0xe83b3b, period: 2400, phase: 0 },
+      { x: 880, y: 250, w: 26, h: 2, color: 0xf9c22b, period: 3000, phase: 800 },
+    ],
+  },
+  nostromop: {
+    cliff: { top: 0xc7dcd0, face: 0x625565, dark: 0x3e3546 },
+    rail: 0x3e3546, railLight: 0x8ff8e2, pit: 0x18141f,
+    zone: 0x232432, zoneEdge: 0x3e4057,
+    life: [
+      { x: 70, y: 220, w: 6, h: 3, color: 0x8ff8e2, period: 1600, phase: 0 },
+      { x: 884, y: 260, w: 6, h: 3, color: 0xf9c22b, period: 2200, phase: 700 },
+    ],
+  },
+  volcano_lair: {
+    cliff: { top: 0xe6904e, face: 0x7a3045, dark: 0x45293f },
+    rail: 0x7a3045, railLight: 0xe6904e, pit: 0x18141f,
+    zone: 0x2e1d2a, zoneEdge: 0x45293f,
+    life: [
+      { x: 60, y: 400, w: 40, h: 2, color: 0xe83b3b, period: 2000, phase: 0 },
+      { x: 860, y: 400, w: 40, h: 2, color: 0xe6904e, period: 2600, phase: 900 },
+    ],
+  },
+  thunderdump: {
+    cliff: { top: 0xfbb954, face: 0xcd683d, dark: 0x7a3045 },
+    rail: 0x625565, railLight: 0xfbb954, pit: 0x18141f,
+    zone: 0x2e222f, zoneEdge: 0x45293f,
+    life: [
+      { x: 70, y: 230, w: 8, h: 3, color: 0xe83b3b, period: 1800, phase: 0 },
+      { x: 880, y: 230, w: 8, h: 3, color: 0xf9c22b, period: 2800, phase: 500 },
+    ],
+  },
 };
 
 /** Tiny deterministic noise for decoration placement. */
@@ -270,8 +306,66 @@ function stripMansion(p: Paint): void {
   }
 }
 
-const FIELD: Record<ArenaId, (p: Paint) => void> = { canyon: fieldCanyon, rooftop: fieldRooftop, mansion: fieldMansion };
-const STRIP_BG: Record<ArenaId, (p: Paint) => void> = { canyon: stripCanyon, rooftop: stripRooftop, mansion: stripMansion };
+// ---- story maps (Update 2): quiet code-drawn stand-ins used only if the painted plates are missing --
+
+interface StoryPalette {
+  sky: number;
+  far: number;
+  ground: number;
+  accent: number;
+  seed: number;
+}
+
+const STORY: Record<'nakatomato' | 'nostromop' | 'volcano_lair' | 'thunderdump', StoryPalette> = {
+  nakatomato: { sky: 0x323353, far: 0x3e3546, ground: 0x2e222f, accent: 0x484a77, seed: 21 },
+  nostromop: { sky: 0x232432, far: 0x2e3140, ground: 0x1c1d2a, accent: 0x3e4057, seed: 23 },
+  volcano_lair: { sky: 0x2e1d2a, far: 0x45293f, ground: 0x2a1822, accent: 0x7a3045, seed: 25 },
+  thunderdump: { sky: 0x45293f, far: 0x5a3340, ground: 0x2e222f, accent: 0x7a3045, seed: 27 },
+};
+
+function fieldStory(p: Paint, pal: StoryPalette): void {
+  p.rect(0, 0, 960, 460, pal.sky);
+  ditherBand(p, 140, 40, pal.sky, pal.far);
+  p.rect(0, 180, 960, 280, pal.ground);
+  const r = rnd(pal.seed);
+  // silhouettes only at the edges: the brick zone in the middle stays flat
+  for (const edge of [0, 1]) {
+    let x = edge ? 780 : 0;
+    const end = edge ? 960 : 180;
+    while (x < end) {
+      const w = 20 + Math.floor(r() * 30);
+      const h = 40 + Math.floor(r() * 110);
+      p.rect(x, 190 - h, w - 3, h, pal.far);
+      for (let wy = 190 - h + 6; wy < 184; wy += 12) if (r() > 0.5) p.rect(x + 4, wy, 3, 3, pal.accent);
+      x += w;
+    }
+  }
+}
+
+function stripStory(p: Paint, pal: StoryPalette): void {
+  p.rect(0, 0, 960, 80, pal.sky);
+  ditherBand(p, 20, 30, pal.sky, pal.far);
+  p.rect(0, 50, 960, 30, pal.far);
+  const r = rnd(pal.seed + 1);
+  for (let x = 0; x < 960; x += 36 + Math.floor(r() * 30)) {
+    const h = 10 + Math.floor(r() * 26);
+    p.rect(x, 62 - h, 28, h + 18, pal.ground);
+  }
+}
+
+const storyField = (id: keyof typeof STORY) => (p: Paint) => fieldStory(p, STORY[id]);
+const storyStrip = (id: keyof typeof STORY) => (p: Paint) => stripStory(p, STORY[id]);
+
+const FIELD: Record<ArenaId, (p: Paint) => void> = {
+  canyon: fieldCanyon, rooftop: fieldRooftop, mansion: fieldMansion,
+  nakatomato: storyField('nakatomato'), nostromop: storyField('nostromop'),
+  volcano_lair: storyField('volcano_lair'), thunderdump: storyField('thunderdump'),
+};
+const STRIP_BG: Record<ArenaId, (p: Paint) => void> = {
+  canyon: stripCanyon, rooftop: stripRooftop, mansion: stripMansion,
+  nakatomato: storyStrip('nakatomato'), nostromop: storyStrip('nostromop'),
+  volcano_lair: storyStrip('volcano_lair'), thunderdump: storyStrip('thunderdump'),
+};
 
 /** Code-drawn field plate key (960x460). */
 export function fieldPlate(scene: Phaser.Scene, a: ArenaId): string {

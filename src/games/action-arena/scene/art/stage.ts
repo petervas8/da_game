@@ -37,7 +37,10 @@ export function themeFor(envKey: string): ThemeId {
   if (envKey.includes('jungle') || envKey.includes('canopy')) return 'jungle';
   if (envKey.includes('server') || envKey.includes('lab')) return 'server';
   if (envKey.includes('temple') || envKey.includes('ruin')) return 'temple';
-  if (envKey.includes('wedding') || envKey.includes('mansion') || envKey.includes('ballroom')) return 'wedding';
+  if (envKey.includes('wedding') || envKey.includes('mansion') || envKey.includes('manor') || envKey.includes('ballroom')) return 'wedding';
+  if (envKey.includes('nostromop') || envKey.includes('freighter')) return 'server';
+  if (envKey.includes('incontinental') || envKey.includes('hotel')) return 'wedding';
+  if (envKey.includes('thunderdump') || envKey.includes('scrap')) return 'temple';
   return 'rooftop';
 }
 

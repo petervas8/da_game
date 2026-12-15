@@ -34,7 +34,7 @@ describe('soak: solo bots (levels 1-3)', () => {
         expect(r.stuckMax).toBeLessThan(10); // a leader never stands still: it always moves 2.5 px per tick
         if (r.sim.state.runFailed) failed++;
         else expect(r.levelsPlayed).toBe(3);
-        r.lines.forEach((lvLine, i) => (i === 2 ? bonus : normal).push(lvLine[0]));
+        r.lines.forEach((lvLine, i) => (i === 1 ? bonus : normal).push(lvLine[0])); // ladder levels 4, 5 (bonus), 6
         totals.push(r.totals[0]);
         crashes += r.crashes[0];
         levels += r.levelsPlayed;
@@ -95,6 +95,31 @@ describe('soak: several bots', () => {
       if (r.totals[1] > r.totals[0]) wins++;
     }
     expect(wins).toBeGreaterThanOrEqual(3);
+  }, LONG);
+});
+
+describe('soak: the whole ladder (UPDATE_2: CPUs can play every level)', () => {
+  it('every ladder level, solo and in a crowd: ends, no NaN, nobody stuck, nobody set down', () => {
+    const rows: string[] = [];
+    for (let n = 1; n <= 12; n++) {
+      const runs = [
+        runBotMatch([3], n, { levels: 1, startLevel: n, arena: 'ladder' }),
+        runBotMatch([2], 100 + n, { levels: 1, startLevel: n, arena: 'ladder', difficulty: 'hard' }),
+        runBotMatch([1, 2, 3, 3], 200 + n, { levels: 1, startLevel: n, arena: 'ladder' }),
+      ];
+      for (const r of runs) {
+        expect(r.finished, `level ${n}`).toBe(true);
+        expect(r.levelsPlayed).toBe(1);
+        expect(r.nanSeen).toBe(false);
+        expect(r.stuckMax, `level ${n}`).toBeLessThan(10);
+        // One tick of running plus a bounce push-out; a safety-net set-down moves much further.
+        expect(r.jumpMax, `level ${n}`).toBeLessThan(TUNING.baseSpeed * TUNING.hotSauceMult / 60 + 12);
+        for (const c of r.catches) expect(c, `level ${n}: a bot caught nobody`).toBeGreaterThan(0);
+      }
+      const solo = runs[0];
+      rows.push(`L${n} ${solo.sim.state.plan.arena}: solo L3 line ${solo.lines[0][0]} (quota ${solo.sim.state.plan.quota}${solo.sim.state.runFailed ? ' MISSED' : ''}), crowd lines ${runs[2].lines[0].join('/')}, kinds ${JSON.stringify(runs[2].byKind)}`);
+    }
+    for (const r of rows) say(`[ladder] ${r}`);
   }, LONG);
 });
 

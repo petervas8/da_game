@@ -3,15 +3,15 @@ import { neutralInput } from '@/core/contracts';
 import { centre } from '@/games/maze-mayhem/sim/maze';
 import { advance, fixture, place, walk } from './fixtures';
 
-it('walks at 150 pixels/s, reverses in one tick and stops on release', () => {
+it('walks at 120 pixels/s, reverses in one tick and stops on release', () => {
   const sim = fixture();
   const h = sim.state.heroes[0];
   advance(sim, 60, walk('right'));
-  expect(h.x).toBe(centre(1) + 150);
+  expect(h.x).toBe(centre(1) + 120);
   sim.step([walk('left')]);
-  expect(h.x).toBe(centre(1) + 147.5);
+  expect(h.x).toBe(centre(1) + 118);
   advance(sim, 10);
-  expect(h.x).toBe(centre(1) + 147.5);
+  expect(h.x).toBe(centre(1) + 118);
   expect(h.moving).toBe(false);
 });
 
@@ -40,9 +40,10 @@ it('expires a turn that was tapped too early', () => {
 it('nudges a late turn onto the vertical lane, then stops at the wall', () => {
   const sim = fixture();
   const h = place(sim, 3, 1);
-  advance(sim, 5, walk('right'));
+  // 8 px past the lane: inside the 9 px corner assist
+  advance(sim, 4, walk('right'));
   advance(sim, 5, walk('down'));
-  expect(h).toMatchObject({ x: centre(3), y: centre(1) + 12.5 });
+  expect(h).toMatchObject({ x: centre(3), y: centre(1) + 10 });
   advance(sim, 100, walk('down'));
   expect(h).toMatchObject({ x: centre(3), y: centre(5), moving: false });
 });

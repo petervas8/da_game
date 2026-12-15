@@ -262,3 +262,31 @@ sending McPain flying off the neon rooftop, Bride gliding above, the blimp in th
 
 About 150 atlas frames (projectiles 14, traps 5, waves 9, blasts 17, items 10, crane 4, hero FX ~40,
 generic FX ~45), 2 arenas x (2 background plates + 4-7 pieces + hazard frames), 1 preview.
+
+## 6. Update 3 hero kit sprites (`smirk`, `bossman`, `slayclaus`)
+
+Not drawn yet. The scene paints a code stand-in sized to the hit box for any key a sheet lacks, so these work now.
+
+| Frame | Size | Notes |
+|---|---|---|
+| `arena_proj_statuette` | 14x22 | Smirk's thrown golden award: a golden theatre mask on a plinth, gold and cream, tumbling |
+| `arena_proj_cash` | 18x14 | Bossman's lobbed stack of cash, green notes with a gold band; bursts into `arena_fx_cash_burst` |
+| `arena_proj_coal` | 14x14 | Slay Claus's lump of coal, black with a glowing red crack, 2-frame flicker |
+| `arena_fx_cash_burst` | 56x44 | burst of flying notes and gold coins, 8 ticks |
+| `arena_fx_rotor` | 64x36 | rotor wash under Bossman's feet: swirling dust ring, origin top-centre |
+| `arena_wave_soot` | 24x16 | Slay Claus's chimney-soot wave along the floor, 3 frames, origin bottom-centre |
+
+## 7. Arena v2 kit art (stand-ins until drawn)
+- Projectiles: `arena_proj_forkbomb`, `arena_proj_bolt`, `arena_proj_foam`, `arena_proj_loader_fist`,
+  `arena_proj_dart`, `arena_proj_scrap`.
+- Finisher props: `arena_prop_server_rack`, `arena_prop_piano`, `arena_prop_bucket`, `arena_prop_crate`,
+  `arena_prop_boulder_big`, `arena_prop_tyre` (reused, check they exist: `arena_prop_stamp`,
+  `arena_prop_cake`, `arena_prop_chicken_big`).
+- Projectiles from content B: `arena_proj_codecube`, `arena_proj_codecube_big`, `arena_proj_pencil`,
+  `arena_proj_scissors`, `arena_proj_bookstack`, `arena_proj_holywater`, `arena_proj_holywater_big`,
+  `arena_proj_prop_bomb`, `arena_proj_cash_bundle`, `arena_proj_cash_bundle_big` (`arena_proj_bolt` is above).
+- Finisher props from content B: `arena_prop_bluescreen`, `arena_prop_snowball_big`, `arena_prop_ticket_big`,
+  `arena_prop_barber_chair`, `arena_prop_bookshelf`, `arena_prop_handbag_big`, `arena_prop_stamp_big`,
+  `arena_prop_whistle_big`, `arena_prop_clapper_big`, `arena_prop_pink_slip`.
+- Size: match the hit box the kit gives each key (the stand-in box drawn today shows it). `_big` props are
+  finisher drops, about 48-96 px. Find the hero and use in `src/games/action-arena/kits/`.

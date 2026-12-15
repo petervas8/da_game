@@ -1,0 +1,73 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/mz2_tropic_blunder_trick.png",
+  "prompt_file": "art_src/prompts/mz2_kits.md",
+  "rows": [
+    {
+      "path": "props/mz2_tropic_blunder.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          951,
+          973,
+          1228,
+          1203
+        ]
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "names": [
+        "smoke"
+      ],
+      "padding": 2
+    },
+    {
+      "path": "props/mz2_tropic_blunder_tools.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          177,
+          75,
+          656,
+          643
+        ]
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "solid": true,
+      "names": [
+        "cart_full"
+      ]
+    },
+    {
+      "path": "props/mz2_tropic_blunder_tools.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          847,
+          75,
+          1328,
+          643
+        ],
+        [
+          1519,
+          158,
+          1983,
+          631
+        ]
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "names": [
+        "cart_empty",
+        "crate"
+      ]
+    }
+  ]
+}

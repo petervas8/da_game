@@ -24,6 +24,7 @@ export function pickGuestType(c: Ctx): GuestType {
 }
 
 export function pickTrait(c: Ctx): GuestTrait {
+  if (!c.state.plan.specials) return 'normal';
   const bonus = c.state.plan.bonus;
   const speedy = bonus ? TUNING.bonusSpecialChance : TUNING.speedyChance;
   const dancing = bonus ? TUNING.bonusSpecialChance : TUNING.dancingChance;
@@ -74,6 +75,7 @@ export function makeDancer(
     anchorX: x,
     anchorY: y,
     frozen: false,
+    groove: 0,
   };
 }
 
@@ -83,7 +85,7 @@ function freeInteriorPoint(c: Ctx, awayFromSpawns: number, awayFromLeaders: numb
   for (let tries = 0; tries < 40; tries++) {
     const x = c.rng.range(f.x + 40, f.x + f.w - 40);
     const y = c.rng.range(f.y + 40, f.y + f.h - 40);
-    if (!isClear(f, c.state.obstacles, x, y, TUNING.dancerR + 16)) continue;
+    if (!isClear(f, c.state.obstacles, x, y, TUNING.dancerR + 12)) continue;
     let ok = true;
     for (const s of c.state.spawns) if (dist(x, y, s.x, s.y) < awayFromSpawns) ok = false;
     for (const l of c.state.leaders) if (dist(x, y, l.x, l.y) < awayFromLeaders) ok = false;
@@ -96,7 +98,7 @@ function freeInteriorPoint(c: Ctx, awayFromSpawns: number, awayFromLeaders: numb
 export function fillInitial(c: Ctx): void {
   const want = Math.round(c.state.plan.population * (c.state.plan.bonus ? 1 : 0.8));
   for (let i = 0; i < want; i++) {
-    const p = freeInteriorPoint(c, 150, 0);
+    const p = freeInteriorPoint(c, 110, 0);
     if (!p) continue;
     const type = pickGuestType(c);
     const trait = pickTrait(c);
@@ -113,8 +115,8 @@ export function spawnAtEdge(c: Ctx, need?: Leader): Dancer | null {
   const f = c.state.field;
   const out = TUNING.edgeSpawnOutside;
   let best: { x: number; y: number; nx: number; ny: number; score: number } | null = null;
-  const aimX = need ? need.x + Math.cos(need.heading) * 220 : 0;
-  const aimY = need ? need.y + Math.sin(need.heading) * 220 : 0;
+  const aimX = need ? need.x + Math.cos(need.heading) * 165 : 0;
+  const aimY = need ? need.y + Math.sin(need.heading) * 165 : 0;
   for (let tries = 0; tries < 8; tries++) {
     const side = c.rng.int(4);
     let x: number;
@@ -139,7 +141,7 @@ export function spawnAtEdge(c: Ctx, need?: Leader): Dancer | null {
       ny = -1;
     }
     // The first stretch inside must be free, and no leader may stand at the door.
-    if (!isClear(f, c.state.obstacles, x + nx * (out + 40), y + ny * (out + 40), TUNING.dancerR + 8)) continue;
+    if (!isClear(f, c.state.obstacles, x + nx * (out + 30), y + ny * (out + 30), TUNING.dancerR + 8)) continue;
     let ok = true;
     for (const l of c.state.leaders) {
       if (dist(x, y, l.x, l.y) < TUNING.spawnAwayFromLeader) ok = false;
@@ -155,7 +157,7 @@ export function spawnAtEdge(c: Ctx, need?: Leader): Dancer | null {
   const d = makeDancer(c, type, trait, 'enter', best.x, best.y, heading);
   d.wantHeading = heading;
   if (trait === 'dancing') {
-    const p = freeInteriorPoint(c, 120, 100);
+    const p = freeInteriorPoint(c, 90, 75);
     if (p) {
       d.tx = p.x;
       d.ty = p.y;
@@ -166,6 +168,27 @@ export function spawnAtEdge(c: Ctx, need?: Leader): Dancer | null {
   }
   c.state.dancers.push(d);
   return d;
+}
+
+/**
+ * A group of `count` guests of one type walks in through a door, one behind the other (the
+ * elevator on Nakatomato Plaza). Returns the type, or null when the door is blocked by a leader.
+ */
+export function spawnGroupAtDoor(c: Ctx, door: { x: number; y: number; nx: number; ny: number }, count: number): GuestType | null {
+  for (const l of c.state.leaders) if (dist(door.x, door.y, l.x, l.y) < TUNING.spawnAwayFromLeader) return null;
+  const type = c.rng.pick(GUEST_TYPES);
+  const heading = Math.atan2(door.ny, door.nx);
+  for (let i = 0; i < count; i++) {
+    // Queue up behind the door so they file in, not pop in on top of each other.
+    const back = i * (TUNING.dancerR * 2 + 4);
+    const side = (i % 2 === 0 ? 1 : -1) * 4;
+    const x = door.x - door.nx * back - door.ny * side;
+    const y = door.y - door.ny * back + door.nx * side;
+    const d = makeDancer(c, type, 'normal', 'enter', x, y, heading);
+    d.wantHeading = heading;
+    c.state.dancers.push(d);
+  }
+  return type;
 }
 
 /**
@@ -314,6 +337,9 @@ function updateOne(c: Ctx, d: Dancer, frozen: boolean): void {
   switch (d.mode) {
     case 'dance': {
       if (--d.life <= 0) d.mode = 'leave';
+      // Dancing in place, but a moving prop (float, laser, bouncer) still shoves the guest aside.
+      resolveObstacles(c, d);
+      clampToField(c, d);
       break;
     }
     case 'enter': {
@@ -336,10 +362,24 @@ function updateOne(c: Ctx, d: Dancer, frozen: boolean): void {
         d.mode = 'leave';
         break;
       }
+      if (d.groove > 0) {
+        // Standing still, doing its own dance (UPDATE_2: free guests dance while they wander).
+        d.groove--;
+        resolveObstacles(c, d);
+        clampToField(c, d);
+        d.stuckTicks = 0;
+        d.anchorX = d.x;
+        d.anchorY = d.y;
+        break;
+      }
       if (--d.steerTimer <= 0) {
         const range = d.trait === 'speedy' ? [0.5, 1.4] : TUNING.steerTimerSec;
         d.steerTimer = Math.round(c.rng.range(range[0], range[1]) * 60);
         d.wantHeading = wrapAngle(d.heading + c.rng.range(-1.1, 1.1));
+        if (d.trait !== 'speedy' && c.rng.chance(TUNING.grooveChance)) {
+          d.groove = Math.round(c.rng.range(TUNING.grooveSec[0], TUNING.grooveSec[1]) * 60);
+          break;
+        }
       }
       stepWalk(c, d, true, d.speed);
       break;

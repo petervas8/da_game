@@ -84,7 +84,8 @@ function flyTowards(ch: ChaserState, speed: number): boolean {
   const dx = ch.aimX - ch.x;
   const dy = ch.aimY - ch.y;
   const len = Math.hypot(dx, dy);
-  if (len <= speed) {
+  // the tolerance absorbs float drift: 1.4 px steps add up to 303.99999, not 304
+  if (len <= speed + 1e-6) {
     ch.x = ch.aimX;
     ch.y = ch.aimY;
     return true;

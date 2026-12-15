@@ -6,8 +6,9 @@ The scene (a later task) only feeds inputs, draws `state` and reacts to `events`
 ```
 def.ts                 MinigameDef (title, rules, settings: levels 3/5/7, difficulty, set incl. Random)
 data/tuning.ts         every number that shapes the feel (TUNING), medals
-data/themes.ts         3 theme layouts: rails, spots, counter slots, friendly paths, mix
-data/waves.ts          7 levels x 3 themes wave tables (WAVES) + buildWave() scaling
+data/themes.ts         7 theme layouts (3 sets + 4 story maps: nakatomato, doomas_manor, volcano_lair, thunderdump; the convoy map drifts its critters): rails, spots, counter slots, friendly paths, mix
+data/ladder.ts         the 15-level ladder (def.ladder) and the wave recipe of each level (level 1 = targets only)
+data/waves.ts          15 levels x 7 themes wave tables (WAVES) + buildWave() scaling
 data/validate.ts       validateAll() / validateTheme() / validateWave() / validateTables()
 sim/crosshair.ts       stick + keys -> crosshair movement (stepAimer, speedForMag, magForSpeed)
 sim/sim.ts             createTriggerSim({ players, settings, seed })
@@ -145,3 +146,14 @@ Friendlies draw in the depth band of their `lane`, above targets of the same lan
 * Sneak hits: +30 first, +10 second, then the raccoon hides (stops farming). The raccoon keeps full health
   when it comes back.
 * Match always plays levels 1..N of the 7-level table in order (3 levels = the easy ones).
+
+
+## Ladder (Update 2)
+
+* `settings.startLevel` (1-based) + `settings.levels` pick the plan (`levelsToPlay`). The sim computes it itself from
+  `def.ladder`; it never touches storage. The scene calls `progress.recordFinished` on a `cleared` level end only.
+* Theme setting `level` (default, "By level") uses the ladder level's `location`; any other value keeps one place.
+* Levels 1-2 have no raccoons and end when `state.goal` targets are popped (`state.goalDone`, shared by all players,
+  goal scaled by player count) or when the 50 s timer runs out. From level 3 the raccoons decide, as before.
+* `LevelCard.level`, `state.ladderLevel` and the `level_start` event carry the ladder number; `state.levelIndex` is the position in the match.
+* Medals are per ladder level (`TUNING.medals`, 15 rows from bot soak runs).

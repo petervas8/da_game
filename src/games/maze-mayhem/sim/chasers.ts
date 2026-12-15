@@ -17,9 +17,10 @@ import { farPatrolTile, guardPass, roamTile, targetable, type World } from './wo
 export const CHASER_IDS: readonly ChaserId[] = ['bulldog', 'ambusher', 'hawkeye'];
 const BIG = 1 << 14;
 
-export function newChasers(w: World, grid: MazeGrid): ChaserState[] {
+/** The chasers of one level, in release order (the ladder may bring fewer than three). */
+export function newChasers(w: World, grid: MazeGrid, roster: readonly ChaserId[] = CHASER_IDS): ChaserState[] {
   const sp = grid.chaserSpawn;
-  return CHASER_IDS.map((id, index): ChaserState => ({
+  return roster.map((id, index): ChaserState => ({
     index,
     id,
     kind: id === 'hawkeye' ? 'air' : 'ground',
@@ -147,6 +148,7 @@ function stepGuard(w: World, ch: ChaserState): void {
   }
   let speed = s.guardSpeed;
   if (ch.mode === 'scared') speed *= t.scareSpeedMul;
+  if (s.maze.slow[tileOf(ch.y) * s.maze.cols + tileOf(ch.x)]) speed *= t.slimeSpeedMul;
   moveGuard(w, ch, speed);
 }
 
@@ -290,8 +292,8 @@ function decideGuard(w: World, ch: ChaserState, c: number, r: number): Dir | nul
   let avoid = -1;
   let avoid2 = -1;
   if (ch.id === 'ambusher' && ch.mode === 'chase') {
-    const b = w.s.chasers[0];
-    if (b.kind === 'ground' && b.mode === 'chase') {
+    const b = w.s.chasers.find((o) => o.id === 'bulldog');
+    if (b && b.mode === 'chase') {
       const bc = tileOf(b.x);
       const br = tileOf(b.y);
       avoid = br * g.cols + bc;

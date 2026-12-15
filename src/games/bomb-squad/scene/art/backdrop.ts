@@ -29,6 +29,10 @@ const BG: Record<ArenaId, BgLook> = {
   server_farm: { base: 0x2e222f, plate: 0x323353, seam: 0x2e222f, pipe: 0x484a77, pipeLight: 0x4d65b4, accent: 0x0b5e65 },
   ice_station: { base: 0x323353, plate: 0x484a77, seam: 0x323353, pipe: 0x4d65b4, pipeLight: 0x9babb2, accent: 0x9babb2 },
   jungle_camp: { base: 0x313638, plate: 0x374e4a, seam: 0x313638, pipe: 0x4c3e24, pipeLight: 0x676633, accent: 0x547e64 },
+  nakatomato: { base: 0x1f2a4a, plate: 0x2a3560, seam: 0x1f2a4a, pipe: 0x4d65b4, pipeLight: 0x8fd3ff, accent: 0xe83b3b },
+  nostromop: { base: 0x2e222f, plate: 0x3e3546, seam: 0x2e222f, pipe: 0x7f708a, pipeLight: 0xf9c22b, accent: 0xf9c22b },
+  thunderdump: { base: 0x3a2c28, plate: 0x4c3e24, seam: 0x2e222f, pipe: 0x694f62, pipeLight: 0xcd683d, accent: 0xcd683d },
+  volcano_lair: { base: 0x2e1a1f, plate: 0x45293f, seam: 0x2e1a1f, pipe: 0x694f62, pipeLight: 0xf79617, accent: 0xe83b3b },
 };
 
 function column(p: Pix, x0: number, arena: ArenaId, mirror: boolean): void {
@@ -112,5 +116,20 @@ export const LAMPS: Record<ArenaId, Lamp[]> = {
   jungle_camp: [
     { x: 46, y: 18, w: 28, h: 6, c: 0xfbff86, period: 2800 },
     { x: 886, y: 18, w: 28, h: 6, c: 0xfbff86, period: 2800 },
+  ],  nakatomato: [
+    { x: 46, y: 18, w: 28, h: 6, c: 0xe83b3b, period: 2000 },
+    { x: 886, y: 18, w: 28, h: 6, c: 0x30e1b9, period: 2600 },
+  ],
+  nostromop: [
+    { x: 46, y: 18, w: 28, h: 6, c: 0xf9c22b, period: 1600 },
+    { x: 886, y: 18, w: 28, h: 6, c: 0xe83b3b, period: 1600 },
+  ],
+  thunderdump: [
+    { x: 46, y: 18, w: 28, h: 6, c: 0xf79617, period: 2200 },
+    { x: 886, y: 18, w: 28, h: 6, c: 0xf79617, period: 2800 },
+  ],
+  volcano_lair: [
+    { x: 46, y: 18, w: 28, h: 6, c: 0xf79617, period: 1800 },
+    { x: 886, y: 18, w: 28, h: 6, c: 0xe83b3b, period: 2400 },
   ],
 };

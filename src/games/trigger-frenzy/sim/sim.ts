@@ -1,5 +1,7 @@
 import { GAME_W, type GameSim, type InputFrame, type Placement, type SettingValue } from '@/core/contracts';
+import { levelsToPlay, startLevelFrom } from '@/core/progress/ladder';
 import { Rng } from '@/core/rng';
+import { triggerFrenzyDef } from '../def';
 import { medalFor, TUNING, type Difficulty } from '../data/tuning';
 import { THEME_IDS, type ThemeId } from '../data/themes';
 import { buildWave } from '../data/waves';
@@ -47,20 +49,31 @@ export function createTriggerSim(config: TriggerSimConfig): TriggerSim {
   const levelCount = Math.max(1, Math.round(num(config.settings.levels, 3)));
   const dRaw = String(config.settings.difficulty ?? 'normal');
   const difficulty: Difficulty = dRaw === 'easy' || dRaw === 'hard' ? dRaw : 'normal';
-  const themeSetting = String(config.settings.theme ?? 'random');
+  const themeSetting = String(config.settings.theme ?? 'level');
   const fixed = (THEME_IDS as readonly string[]).includes(themeSetting) ? (themeSetting as ThemeId) : null;
+  // Which ladder levels this match plays (start level from the settings, then `levels` in a row).
+  const ladder = triggerFrenzyDef.ladder ?? [];
+  const firstLevel = startLevelFrom(config.settings, ladder.length);
+  const plan = levelsToPlay(ladder, firstLevel, levelCount);
+  const levelCountPlayed = plan.length;
+  const ladderIndex = (index: number): number => firstLevel - 1 + index;
 
-  const pickTheme = (prev: ThemeId | null): ThemeId => {
+  const pickTheme = (prev: ThemeId | null, index: number): ThemeId => {
     if (fixed) return fixed;
+    if (themeSetting !== 'random') {
+      const loc = plan[index]?.location;
+      return (THEME_IDS as readonly string[]).includes(loc) ? (loc as ThemeId) : 'studio';
+    }
     const pool = THEME_IDS.filter((t) => t !== prev);
     return pool[rng.int(pool.length)];
   };
-  const firstTheme = pickTheme(null);
+  const firstTheme = pickTheme(null, 0);
 
   const state: TriggerState = {
-    seed: config.seed, tick: 0, phase: 'intro', phaseTick: 0, levelIndex: 0, levelCount, difficulty, themeSetting,
+    seed: config.seed, tick: 0, phase: 'intro', phaseTick: 0, levelIndex: 0, levelCount: levelCountPlayed, difficulty, themeSetting,
+    startLevel: firstLevel, ladderLevel: firstLevel, goalDone: 0, goal: 0,
     theme: firstTheme, levelTick: 0, timeLeft: TUNING.flow.levelLimitTicks,
-    wave: buildWave(firstTheme, 0, difficulty, n),
+    wave: buildWave(firstTheme, ladderIndex(0), difficulty, n),
     players: Array.from({ length: n }, (_, i) => newPlayer(i, n)),
     things: [], bandits: [], rows: [], banditsTotal: 0, banditsChased: 0, cards: [], levelTicks: [], endReason: null,
     directorOn: true, streamNext: [], busy: {}, pending: [], nextId: 1,
@@ -73,8 +86,11 @@ export function createTriggerSim(config: TriggerSimConfig): TriggerSim {
   function startLevel(c: Ctx, index: number): void {
     const s = c.s;
     s.levelIndex = index;
-    s.theme = index === 0 ? firstTheme : pickTheme(s.theme);
-    s.wave = buildWave(s.theme, index, s.difficulty, n);
+    s.theme = index === 0 ? firstTheme : pickTheme(s.theme, index);
+    s.ladderLevel = firstLevel + index;
+    s.wave = buildWave(s.theme, ladderIndex(index), s.difficulty, n);
+    s.goal = s.wave.goal;
+    s.goalDone = 0;
     s.phase = 'intro';
     s.phaseTick = 0;
     s.levelTick = 0;
@@ -93,7 +109,11 @@ export function createTriggerSim(config: TriggerSimConfig): TriggerSim {
       p.critterPoints = 0; p.targetPoints = 0; p.penalty = 0; p.base = p.score;
     }
     initDirector(c);
-    c.ev.push({ type: 'level_start', level: index + 1, theme: s.theme, bandits: s.banditsTotal });
+    const lv = plan[index];
+    c.ev.push({
+      type: 'level_start', level: index + 1, ladderLevel: s.ladderLevel, levelId: lv?.id ?? '', name: lv?.name ?? '', intro: lv?.intro ?? '',
+      stars: lv?.stars ?? 1, theme: s.theme, bandits: s.banditsTotal, goal: s.goal,
+    });
   }
 
   function endLevel(c: Ctx, reason: 'cleared' | 'timeout'): void {
@@ -104,10 +124,10 @@ export function createTriggerSim(config: TriggerSimConfig): TriggerSim {
       const accuracyBonus = Math.round(accuracy * TUNING.points.accuracyMax);
       const levelTotal = p.critterPoints + p.targetPoints + p.penalty + accuracyBonus;
       return {
-        player: p.index, level: s.levelIndex + 1, theme: s.theme, critterPoints: p.critterPoints,
+        player: p.index, level: s.ladderLevel, theme: s.theme, critterPoints: p.critterPoints,
         targetPoints: p.targetPoints, friendlyPenalty: p.penalty, friendlyHits: p.friendlyHits, shots: p.shots,
         hits: p.hits, accuracy, accuracyBonus, levelTotal, runningTotal: p.base + levelTotal, fullRows: p.fullRows,
-        medal: medalFor(s.levelIndex, levelTotal),
+        medal: medalFor(ladderIndex(s.levelIndex), levelTotal),
       };
     });
     s.players.forEach((p, i) => { p.score = cards[i].runningTotal; p.hose = 0; });
@@ -199,7 +219,7 @@ export function createTriggerSim(config: TriggerSimConfig): TriggerSim {
         runDirector(c);
         updateThings(c);
         updateBandits(c);
-        if (s.banditsChased >= s.banditsTotal) endLevel(c, 'cleared');
+        if (s.goal > 0 ? s.goalDone >= s.goal : s.banditsChased >= s.banditsTotal) endLevel(c, 'cleared');
         else if (s.timeLeft <= 0) endLevel(c, 'timeout');
         break;
       }

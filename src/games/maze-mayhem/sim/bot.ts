@@ -1,7 +1,7 @@
 import { neutralInput, type BotFn } from '@/core/contracts';
 import { TILE, TUNING } from '../data/tuning';
 import { pushBlockReason } from './crates';
-import { bfs, DIRS, DX, DY, inBounds, tileOf } from './maze';
+import { bfs, centre as centreOf, DIRS, DX, DY, inBounds, tileOf } from './maze';
 import { isDangerous } from './tools';
 import type { Dir, HeroState, MazeGrid, MazeState } from './types';
 import { buildCrateIndex } from './world';
@@ -52,6 +52,8 @@ function chooseDirection(s: MazeState, h: HeroState, start: number, skill: Skill
   const n = g.tiles.length;
   const crates = buildCrateIndex(s);
   const path = (i: number) => g.tiles[i] === 'path' && crates[i] < 0;
+  // Heroes also slip through bookcase doors, which guards cannot use.
+  const walk = (i: number) => path(i) || g.tiles[i] === 'secret';
   const threat = new Float32Array(n).fill(Infinity);
   const tools = skill >= 2 && !s.gateOpen && stale < 300;
   const protectedTicks = Math.max(h.disguiseTicks, h.graceTicks);
@@ -118,6 +120,11 @@ function chooseDirection(s: MazeState, h: HeroState, start: number, skill: Skill
     }
   }
 
+  const sc = start % cols, sr = (start - sc) / cols;
+  const offX = centreOf(sc) - h.x, offY = centreOf(sr) - h.y;
+  const inward: Dir | null = Math.abs(offX) > 0.01 ? (offX > 0 ? 'right' : 'left')
+    : Math.abs(offY) > 0.01 ? (offY > 0 ? 'down' : 'up') : null;
+
   function search(cautious: boolean): Dir | null {
     distances.fill(-1);
     distances[start] = 0;
@@ -125,6 +132,14 @@ function chooseDirection(s: MazeState, h: HeroState, start: number, skill: Skill
     let tail = 1;
     let best = Infinity;
     let goal = -1;
+    // Already inside a vent tile on the way in: the crawl is one step on. Without this the bot
+    // turns back at the tile edge, then turns in again, and never reaches the middle.
+    const partner = g.ventPair[start];
+    if (partner >= 0 && h.ventLock !== start && inward && distances[partner] < 0) {
+      distances[partner] = 1;
+      first[partner] = inward;
+      queue[tail++] = partner;
+    }
     for (let head = 0; head < tail; head++) {
       const i = queue[head];
       const c = i % cols, r = (i - c) / cols;
@@ -137,13 +152,20 @@ function chooseDirection(s: MazeState, h: HeroState, start: number, skill: Skill
         if (distances[j] >= 0) continue;
         const direction = i === start ? d : first[i];
         if (s.gateOpen && j === exit) return direction;
-        if (!path(j)) continue;
+        if (!walk(j)) continue;
         if (cautious && steps <= skill + 1 && !h.hasHorn && protectedTicks < steps * ticksPerTile &&
             threat[j] <= steps + (skill === 3 ? 0.8 : 0)) continue;
         distances[j] = steps;
         first[j] = direction;
         queue[tail++] = j;
-        if (s.gateOpen || (s.stamps[j] >= 0 && !bonus.has(j))) continue;
+        // Walking into a vent comes out of its partner.
+        const partner = g.ventPair[j];
+        if (partner >= 0 && j !== h.ventLock && distances[partner] < 0) {
+          distances[partner] = steps + 1;
+          first[partner] = direction;
+          queue[tail++] = partner;
+        }
+        if (s.gateOpen || ((g.tiles[j] !== 'path' || s.stamps[j] >= 0) && !bonus.has(j))) continue;
         let score = steps - (bonus.get(j) ?? 0);
         // Prefer a route leading to another new stamp over an isolated one.
         if (skill > 1) for (const turn of DIRS) {

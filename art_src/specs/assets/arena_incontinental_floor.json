@@ -1,0 +1,27 @@
+{
+  "mode": "block",
+  "output": "games/action-arena/arena_incontinental_floor.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "env/incontinental_wall.png",
+  "size": [
+    860,
+    140
+  ],
+  "top": [
+    "eaaded",
+    "905ea9",
+    "45293f"
+  ],
+  "joint": 86,
+  "tile": [
+    860,
+    130
+  ],
+  "gain": 0.59,
+  "crop": [
+    0,
+    127,
+    2172,
+    687
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "frames": {
+    "coin": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      }
+    }
+  },
+  "meta": {
+    "image": "mz2_incontinental_trick.png",
+    "format": "RGBA8888",
+    "scale": "1",
+    "size": {
+      "w": 32,
+      "h": 32
+    }
+  }
+}

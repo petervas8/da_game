@@ -1,0 +1,6 @@
+{
+  "mini_of": "cc_obs_wedding",
+  "output": "games/chaos-crew/obs_wedding_mini.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "scale": 0.666667
+}

@@ -1,5 +1,8 @@
 # Chaos Crew — art needs
 
+> **Update 3:** the game now loads the 2/3-size `_mini` atlases (guests 48 px cell, props x 2/3). The sizes in this file are the
+> original full-size spec; the mini sizes, anchors and sash glyph patch are in `ART_STATUS.md` ("Mini sprites").
+
 Follows `ART_BIBLE.md`: Resurrect 64 palette plus ink `18141f`, closed 1 px ink outline on every
 gameplay sprite (guests, props the player must avoid, pickups, hero), no outline on floors and
 decoration, one pixel density, nearest neighbour, no non-integer scaling. Gameplay objects full

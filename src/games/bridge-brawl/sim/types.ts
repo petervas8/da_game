@@ -25,6 +25,30 @@ export interface Bumper {
   phase: number;
 }
 
+/** The security drone: a round enemy that patrols and bounces balls. Position is updated every tick. */
+export interface Drone {
+  x: number;
+  y: number;
+  r: number;
+  baseX: number;
+  baseY: number;
+  ampX: number;
+  ampY: number;
+  periodX: number;
+  periodY: number;
+  phase: number;
+}
+
+/** A sliding band of bricks (see `MoverDef`). `timer` counts ticks since the last shift. */
+export interface Mover {
+  row: number;
+  c0: number;
+  c1: number;
+  dir: 1 | -1;
+  every: number;
+  timer: number;
+}
+
 export interface Paddle {
   /** Centre x (fixed). */
   x: number;
@@ -34,6 +58,8 @@ export interface Paddle {
   w: number;
   /** Current height (grows while Wide is active). */
   h: number;
+  /** Height without the Wide brick: 72 normally, 108 on gentle ladder levels. */
+  baseH: number;
   /** Ticks of Wide left. */
   wideTimer: number;
   /** Ticks of dash left, and the dash cooldown. */
@@ -146,12 +172,18 @@ export interface BridgeState {
   arena: ArenaId;
   layoutId: string;
   layoutName: string;
+  /** Ladder level id (`bb_07`) and its 1-based number / the ladder length. Empty / 0 when not on the ladder. */
+  ladderId: string;
+  ladderNumber: number;
+  ladderTotal: number;
 
   /** Row-major grid, cols x rows. null = empty. */
   bricks: (Brick | null)[];
   cols: number;
   rows: number;
   bumpers: Bumper[];
+  drones: Drone[];
+  movers: Mover[];
   players: [PlayerState, PlayerState];
   balls: Ball[];
   blasts: Blast[];
@@ -169,7 +201,10 @@ export interface BridgeState {
 export type SpecialEventKind = 'x2' | 'x3' | 'jinx' | 'wide' | 'twin';
 
 export type BridgeEvent =
-  | { type: 'level_start'; level: number; levels: number; arena: ArenaId; layoutId: string; name: string }
+  | {
+      type: 'level_start'; level: number; levels: number; arena: ArenaId; layoutId: string; name: string;
+      ladderId: string; ladderNumber: number;
+    }
   | { type: 'launch'; ball: number; owner: number; auto: boolean; twin: boolean; x: number; y: number }
   | {
       type: 'paddle_hit'; ball: number; owner: number; paddle: number; x: number; y: number;
@@ -177,6 +212,8 @@ export type BridgeEvent =
     }
   | { type: 'wall_bounce'; ball: number; owner: number; x: number; y: number; wall: 'top' | 'bottom' }
   | { type: 'bumper_hit'; ball: number; owner: number; x: number; y: number; bumper: number }
+  | { type: 'drone_hit'; ball: number; owner: number; x: number; y: number; drone: number }
+  | { type: 'row_shift'; row: number; c0: number; c1: number; dir: 1 | -1 }
   | { type: 'ball_bounce'; a: number; b: number; x: number; y: number }
   | { type: 'brick_hit'; ball: number; owner: number; col: number; row: number; brick: BrickType; hpLeft: number }
   | {
@@ -202,4 +239,6 @@ export interface BridgeSettings {
   levels: number;
   steps: number;
   arena: ArenaSetting;
+  /** 1-based ladder level the match starts at (only used by the `by_level` arena). */
+  startLevel: number;
 }

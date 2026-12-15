@@ -99,6 +99,7 @@ function hitThing(c: Ctx, p: PlayerState, th: Thing): void {
       break;
     default: break;
   }
+  if (cat !== 'none') s.goalDone++;
   c.ev.push({ type: 'hit', player: p.index, id: th.id, kind: th.kind, sub: th.sub, lane: th.lane, x: th.x, y: th.y, points, category: cat });
   if (th.kind === 'disc' || th.kind === 'gold') {
     const row = s.rows.find((r) => r.id === th.rowId);

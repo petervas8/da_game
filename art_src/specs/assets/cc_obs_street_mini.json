@@ -1,0 +1,6 @@
+{
+  "mini_of": "cc_obs_street",
+  "output": "games/chaos-crew/obs_street_mini.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "scale": 0.666667
+}

@@ -1,0 +1,36 @@
+{
+  "mode": "backdrop",
+  "output": "env/volcano_lair/mid.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "env/volcano_lair.png",
+  "size": [
+    960,
+    540
+  ],
+  "depth": "mid",
+  "levels": [
+    8,
+    212
+  ],
+  "ramp": [
+    "2e222f",
+    "323353",
+    "484a77",
+    "0b5e65",
+    "547e64"
+  ],
+  "warm": [
+    "2e222f",
+    "45293f",
+    "753c54",
+    "966c6c",
+    "966c6c"
+  ],
+  "crop": [
+    30,
+    629,
+    1105,
+    1254
+  ],
+  "chroma": "green"
+}

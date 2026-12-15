@@ -1,0 +1,17 @@
+{
+  "mode": "block",
+  "output": "games/action-arena/arena_doomas_manor_chandelier.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "path": "env/doomas_manor_wall.png",
+  "size": [120, 12],
+  "tile": [120, 6],
+  "crop": [8, 120, 680, 256],
+  "height": 3,
+  "joint": 30,
+  "top": [
+    "fdcbb0",
+    "966c6c",
+    "694f62"
+  ],
+  "gain": 0.88
+}

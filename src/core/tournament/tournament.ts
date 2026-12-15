@@ -7,6 +7,7 @@
  * result of the last game. Players still tied after that share a rank.
  */
 import { GAME_IDS, type GameId, type MatchResult } from '@/core/contracts';
+import type { Challenge } from '@/core/progress/ladder';
 import { Rng } from '@/core/rng';
 
 export const TOURNAMENT_POINTS: readonly number[] = [10, 6, 3, 1];
@@ -19,11 +20,13 @@ export interface TournamentSetup {
   games: GameId[];
   order: TournamentOrder;
   length: TournamentLength;
+  /** Where each game starts on its level ladder (UPDATE_2 section 1). Missing = 'normal'. */
+  challenge?: Challenge;
 }
 
-/** All six games, random order, six games long. */
+/** All six games, random order, six games long, Normal challenge. */
 export function defaultTournamentSetup(): TournamentSetup {
-  return { games: [...GAME_IDS], order: 'random', length: 6 };
+  return { games: [...GAME_IDS], order: 'random', length: 6, challenge: 'normal' };
 }
 
 /** Points for a rank (1 = best). Ranks below 4th still get the 4th-place value. */

@@ -7,6 +7,7 @@ import type * as Phaser from 'phaser';
 import { PLAYER_COLORS, PLAYER_SHAPES, type PlayerSlot } from '@/core/contracts';
 import { CharacterSprite } from '@/core/characters';
 import type { CharacterAnim } from '@/core/characters/anims';
+import { popActor } from '@/core/fx';
 import { settings } from '@/core/settings';
 import { PlayerTag } from '@/core/ui/PlayerTag';
 import { C } from './art/colors';
@@ -78,6 +79,7 @@ export class PlayerViews {
       hero.body.setDepth(53);
       hero.shadow?.setDepth(51);
       hero.ring?.setDepth(51);
+      popActor(scene, hero.body);
       const tracer = scene.add.graphics().setDepth(61);
       this.seats.push({
         slot, xhair, tag, launcher, lead, hero, tracer, lx, px: 0, py: 0, fireAt: -1e9, dryAt: -1e9, recoilAt: -1e9,

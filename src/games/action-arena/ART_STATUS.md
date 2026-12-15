@@ -7,8 +7,9 @@ Every texture key the scene uses. `final-code`: the code-drawn version is good e
 Heroes come from the shared character sprites (`src/core/characters`), not from this list.
 Hazards of the jungle, server and wedding arenas (swinging log, laser sweep, cork volley) are drawn in
 code from hazard data and have no sprite key yet.
+Update 2 adds four story stages (section at the end).
 
-**95 keys: 59 final-code, 36 awaiting-art.**
+**95 keys + 36 Update 2 rows (below): the four story stages are fully final-art; steam and coins are drawn in code on purpose.**
 
 ## Atlas `arena_sprites`
 
@@ -119,3 +120,29 @@ code from hazard data and have no sprite key yet.
 | `env/server/mid.png` (`arena_bg_server_mid`) | final-art | 960x540 | 1 | server: mid layer, slow parallax, low contrast |
 | `env/wedding/far.png` (`arena_bg_wedding_far`) | final-art | 960x540 | 1 | wedding: sky and far skyline, dim and cool |
 | `env/wedding/mid.png` (`arena_bg_wedding_mid`) | final-art | 960x540 | 1 | wedding: mid layer, slow parallax, low contrast |
+
+
+## Update 2: story stages (`doomas_manor`, `nostromop`, `incontinental`, `thunderdump`)
+
+Keys come from `art_src/specs/story_kits_a.md` (Le Doomas Manor) and `story_kits_b.md` (the rest). All
+files exist and are checked in. Platform sizes equal the collision box in `data/arenas.ts`; a unit test
+(`storyStages.test.ts`) compares the PNG sizes with the data.
+
+| Key / file | Status | Size | Use |
+|---|---|---|---|
+| `env/<place>/far.png`, `mid.png` (`arena_bg_<place>_far`, `_mid`) for the four places | final-art | 960x540 | backdrops |
+| `arena_doomas_manor_floor` | final-art | 860x140 | solid hall |
+| `arena_doomas_manor_step` | final-art | 150x10 | thin staircase steps (4) |
+| `arena_doomas_manor_lift` | final-art | 100x12 | moving dumbwaiter |
+| `arena_doomas_manor_chandelier` | final-art | 120x12 | thin hanging platform |
+| `arena_nostromop_floor` / `_rack` / `_shelf` / `_lift` | final-art | 840x150 / 40x100 / 140x10 / 100x12 | deck, racks, shelves, the moving loader cage |
+| `arena_incontinental_floor` / `_stage` / `_chandelier` | final-art | 860x140 / 150x10 / 120x12 | lobby floor, thin stages, the two winch chandeliers |
+| `arena_thunderdump_roof` / `_ledge` | final-art | 700x160 / 150x10 | war-rig deck, ledges and the driving trailer |
+| `story_doomas_manor` frame `goat` (`arena_hazard_goat`) | final-art | 48x48 | the charging goat; mirrored when it runs left |
+| `story_thunderdump` frame `guitar_truck` (`arena_hazard_truck`) | final-art | 112x104 | the concert truck (hit box 112x90); mirrored |
+| `story_nostromop` frame `steam_pipe` (`arena_prop_steam_pipe`) | final-art | 48x48 | pipe stub at each vent |
+| steam column (`jet` hazard) | final-code | 40x120 | white puffs drawn each frame; the warning is the red/yellow column frame |
+| gold coins (`arena_hazard_coin`) | final-code | 14x14 | stand-in projectile from the entity renderer: yellow-brown disc |
+
+Loaded through `assets.ts`: `story_<place>` atlas from `env/<place>/props.png|json`, mapped by
+`STORY_FRAMES`. If a file is missing the code-drawn stand-ins are used (hazard box, flat stage pieces).

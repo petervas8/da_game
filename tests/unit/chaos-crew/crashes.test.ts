@@ -306,12 +306,14 @@ describe('no crash loops', () => {
             }
             void sdNormal;
           }
-          expect(crashes).toBeLessThanOrEqual(8);
+          // A leader with no input zig-zags round the room and meets a wall about every 1.5-2 s
+          // (fine). A loop would show up above as two crashes inside one blink.
+          expect(crashes).toBeLessThanOrEqual(Math.floor(900 / TUNING.invulnTicks));
           runs++;
         }
       }
       void arena;
     }
     expect(runs).toBeGreaterThan(200);
-  }, 120000);
+  }, 400000); // heavy: ~3000 runs of 900 ticks. UPDATE_3 added more starts; a busy machine needs the room.
 });

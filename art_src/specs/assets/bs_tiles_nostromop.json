@@ -1,0 +1,181 @@
+{
+  "mode": "sprite",
+  "output": "games/bomb-squad/tiles_nostromop.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "rows": [
+    {
+      "path": "props/bomb-squad/fixed_code.png",
+      "outline": false,
+      "size": [
+        48,
+        48
+      ],
+      "boxes": [
+        [
+          0,
+          48,
+          48,
+          96
+        ],
+        [
+          48,
+          48,
+          96,
+          96
+        ],
+        [
+          96,
+          48,
+          144,
+          96
+        ],
+        [
+          144,
+          48,
+          192,
+          96
+        ],
+        [
+          192,
+          48,
+          240,
+          96
+        ],
+        [
+          240,
+          48,
+          288,
+          96
+        ],
+        [
+          288,
+          48,
+          336,
+          96
+        ],
+        [
+          336,
+          48,
+          384,
+          96
+        ]
+      ],
+      "names": [
+        "floor_a",
+        "floor_b",
+        "floor_c",
+        "floor_spawn",
+        "pad_0",
+        "pad_1",
+        "pad_2",
+        "pad_3"
+      ]
+    },
+    {
+      "path": "props/nostromop.png",
+      "chroma": "magenta",
+      "size": [
+        48,
+        48
+      ],
+      "boxes": [
+        [
+          49,
+          72,
+          316,
+          314
+        ],
+        [
+          380,
+          75,
+          617,
+          312
+        ]
+      ],
+      "names": [
+        "wall_border",
+        "pillar"
+      ]
+    },
+    {
+      "path": "props/nostromop.png",
+      "chroma": "magenta",
+      "size": [
+        48,
+        48
+      ],
+      "boxes": [
+        [
+          72,
+          388,
+          293,
+          602
+        ],
+        [
+          387,
+          388,
+          602,
+          602
+        ],
+        [
+          685,
+          360,
+          941,
+          603
+        ],
+        [
+          983,
+          348,
+          1246,
+          608
+        ],
+        [
+          1300,
+          360,
+          1562,
+          608
+        ]
+      ],
+      "names": [
+        "crate",
+        "crate_burn_0",
+        "crate_burn_1",
+        "crate_burn_2",
+        "crate_burn_3"
+      ]
+    },
+    {
+      "path": "props/nostromop.png",
+      "chroma": "magenta",
+      "size": [
+        48,
+        48
+      ],
+      "boxes": [
+        [
+          380,
+          75,
+          617,
+          312
+        ],
+        [
+          1286,
+          661,
+          1579,
+          928
+        ],
+        [
+          982,
+          31,
+          1241,
+          322
+        ]
+      ],
+      "names": [
+        "vent",
+        "airlock",
+        "slime_pod"
+      ]
+    }
+  ]
+}

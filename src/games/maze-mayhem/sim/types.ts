@@ -1,9 +1,11 @@
 import type { Placement } from '@/core/contracts';
 import type { Difficulty } from '../data/tuning';
 
-export type MazeTheme = 'jungle' | 'ruins' | 'snow';
+/** The five buildings of Maze v2 (UPDATE_3 section C, parody places), in ladder order. */
+export type MazeTheme = 'nakatomato' | 'doomas_manor' | 'nostromop' | 'incontinental' | 'tropic_blunder';
 export type Dir = 'up' | 'down' | 'left' | 'right';
-export type TileKind = 'wall' | 'path' | 'pen' | 'exit';
+/** `secret` = bookcase door: heroes walk through it, guards treat it as wall, it is never stamped. */
+export type TileKind = 'wall' | 'path' | 'pen' | 'exit' | 'secret';
 
 export interface Tile {
   c: number;
@@ -33,6 +35,28 @@ export interface MazeGrid {
   horns: Tile[];
   carts: Tile[];
   crates: Tile[];
+  /**
+   * Signature tiles (row-major, one entry per tile). `ventPair[i]` = tile index of the partner vent,
+   * -1 elsewhere. `slow[i]` = slime (everyone on foot walks slower). `safe[i]` = gold coin floor
+   * (heroes standing on it cannot be hunted or caught).
+   */
+  ventPair: number[];
+  slow: boolean[];
+  safe: boolean[];
+  /** Vent tiles in reading order: vents[0] <-> vents[1], vents[2] <-> vents[3] ... */
+  vents: Tile[];
+  /** Bookcase doors (`secret` tiles). */
+  secrets: Tile[];
+  /** Tropic Blunder smoke machines (walkable floor foggers), in reading order. */
+  smokers: Tile[];
+  /** Per tile: index of the smoke machine whose cloud covers it, -1 for none. */
+  smokeZone: number[];
+  /**
+   * Look only (the sim never reads these). `furn[i]` = furniture slot letter on a wall tile ('' for
+   * none or a plain wall), see data/furniture.ts. `door[i]` = doorway decor on a path tile.
+   */
+  furn: string[];
+  door: boolean[];
 }
 
 export interface HeroState {
@@ -62,6 +86,12 @@ export interface HeroState {
   pushCooldown: number;
   /** Crate id the hero last bumped without success (so 'crateBlocked' fires once per bump). */
   blockedCrate: number;
+  /** Vent tile the hero just came out of (-1 none). Must step off it before a vent works again. */
+  ventLock: number;
+  /** Standing on gold coin floor: cannot be hunted or caught. */
+  safe: boolean;
+  /** Standing in live smoke: cannot be hunted, but a guard that bumps into the hero still catches. */
+  hidden: boolean;
   // --- This level ---
   tracks: number;
   fooled: number;
@@ -180,6 +210,11 @@ export interface MazeState {
   /** 0-based level number and the planned level count. */
   level: number;
   levelCount: number;
+  /** Ladder level id ('maze_12') and its 1-based number on the ladder; null / 0 for test mazes. */
+  levelId: string | null;
+  ladderNo: number;
+  /** Ladder length (40), 0 for test mazes. HUD: "LEVEL 12/40". */
+  ladderTotal: number;
   maze: MazeGrid;
   /** Stamp owner per tile (-1 = none), row-major. */
   stamps: number[];
@@ -191,6 +226,8 @@ export interface MazeState {
   crates: CrateState[];
   pickups: PickupState[];
   carts: CartState[];
+  /** Per smoke machine of the maze: fogging right now. */
+  smokeOn: boolean[];
   gateOpen: boolean;
   /** Versus: ticks until the level ends after the gate opened (-1 = not counting). */
   gateTicks: number;
@@ -209,6 +246,10 @@ export interface MazeState {
 export type MazeEvent =
   | { type: 'levelStart'; level: number; mazeId: string; theme: MazeTheme }
   | { type: 'go' }
+  /** A smoke machine starts or stops fogging. */
+  | { type: 'smoke'; machine: number; on: boolean }
+  /** A hero crawled into a vent and popped out of its partner. */
+  | { type: 'vent'; player: number; fromC: number; fromR: number; toC: number; toR: number }
   | { type: 'stamp'; player: number; c: number; r: number; tilesLeft: number }
   | { type: 'release'; chaser: number }
   | { type: 'capture'; player: number; chaser: number; x: number; y: number; livesLeft: number | null }

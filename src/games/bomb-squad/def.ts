@@ -1,4 +1,8 @@
-import type { MinigameDef } from '@/core/contracts';
+import type { LadderLevel, MinigameDef } from '@/core/contracts';
+import { BOMB_LADDER } from './data/ladder';
+
+/** The ladder as the framework sees it: the table without the sim-only fields. */
+const LADDER: LadderLevel[] = BOMB_LADDER.map(({ id, name, arena, stars, intro }) => ({ id, name, location: arena, stars, intro }));
 
 /** Static description of Bomb Squad. Pure data: safe to import from menus and tests. */
 export const bombSquadDef: MinigameDef = {
@@ -19,6 +23,19 @@ export const bombSquadDef: MinigameDef = {
     { button: 'x', label: 'Drop bomb' },
     { button: 'start', label: 'Pause' },
   ],
+  howTo: {
+    goal: 'Blast crates, grab power-ups and be the last hero standing.',
+    do: [
+      { icon: 'bs_sprites', frame: 'bomb_0', fallback: 'pg:tnt', text: 'Drop bombs to break crates and blast rivals' },
+      { icon: 'bs_sprites', frame: 'pu_range', fallback: 'pg:crate', text: 'Crates hide power-ups: bombs, range, speed, kick, shield' },
+      { icon: 'bs_sprites', frame: 'pu_kick', fallback: 'pg:question', text: 'Kick a bomb to slide it at a rival' },
+    ],
+    dont: [
+      { icon: 'bs_sprites', frame: 'flame_center_0', fallback: 'pg:crash', text: "Don't stand in line with a bomb. Flames make a plus" },
+      { icon: 'bs_sprites', frame: 'bomb_2', fallback: 'pg:tnt', text: 'Your own flames hurt you too' },
+      { icon: 'bs_sprites', frame: 'steel_block', fallback: 'pg:wall', text: 'In Sudden Death, dodge the falling steel blocks' },
+    ],
+  },
   minPlayers: 2,
   maxPlayers: 4,
   kind: 'versus',
@@ -50,14 +67,19 @@ export const bombSquadDef: MinigameDef = {
       id: 'arena',
       label: 'Arena',
       choices: [
+        { value: 'by_level', label: 'By level' },
         { value: 'random', label: 'Random' },
         { value: 'bunker', label: 'Bunker' },
         { value: 'server_farm', label: 'Server Farm' },
         { value: 'ice_station', label: 'Ice Station' },
         { value: 'jungle_camp', label: 'Jungle Camp' },
+        { value: 'nakatomato', label: 'Nakatomato Plaza' },
+        { value: 'nostromop', label: 'Freighter Nostromop' },
+        { value: 'thunderdump', label: 'Thunderdump Scrapyard' },
+        { value: 'volcano_lair', label: "Dr. Nope's Lair" },
       ],
-      default: 'random',
-      help: 'Random picks a new arena every round.',
+      default: 'by_level',
+      help: 'By level follows the ladder: each round is the next level. Random picks a new arena every round.',
     },
     {
       id: 'powerups',
@@ -81,6 +103,7 @@ export const bombSquadDef: MinigameDef = {
       help: 'At time-up, drop steel blocks if on, or draw if off.',
     },
   ],
+  ladder: LADDER,
   sceneKey: 'BombSquad',
   previewKey: 'preview_bomb_squad',
   musicKey: 'bomb',

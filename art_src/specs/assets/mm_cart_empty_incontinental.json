@@ -1,0 +1,37 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/cart_empty_incontinental.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "props/incontinental.png",
+  "chroma": "green",
+  "size": [
+    48,
+    48
+  ],
+  "boxes": [
+    [
+      437,
+      28,
+      800,
+      387
+    ]
+  ],
+  "remap": {
+    "30e1b9": "9babb2",
+    "0b8a8f": "625565",
+    "0b5e65": "3e3546",
+    "8ff8e2": "c7dcd0",
+    "0eaf9b": "7f708a",
+    "f9c22b": "9babb2",
+    "fbb954": "9babb2",
+    "cd683d": "625565",
+    "e6904e": "7f708a",
+    "f79617": "7f708a",
+    "b33831": "625565",
+    "ea4f36": "7f708a",
+    "ae2334": "625565",
+    "7a3045": "3e3546",
+    "f57d4a": "9babb2",
+    "fb6b1d": "966c6c"
+  }
+}

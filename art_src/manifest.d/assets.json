@@ -261,7 +261,9 @@
       "art_src/raw/props/action-arena/chicken_bold.png",
       "art_src/raw/props/action-arena/confetti.png",
       "art_src/raw/props/action-arena/crane.png",
+      "art_src/raw/props/action-arena/finishers.png",
       "art_src/raw/props/action-arena/peel_bold.png",
+      "art_src/raw/props/action-arena/projectiles.png",
       "art_src/raw/props/action-arena/thorns.png",
       "art_src/raw/props/arena_blimp.png",
       "art_src/raw/props/arena_boulder.png",
@@ -283,7 +285,9 @@
       "art_src/raw/props/action-arena/chicken_bold.png",
       "art_src/raw/props/action-arena/confetti.png",
       "art_src/raw/props/action-arena/crane.png",
+      "art_src/raw/props/action-arena/finishers.png",
       "art_src/raw/props/action-arena/peel_bold.png",
+      "art_src/raw/props/action-arena/projectiles.png",
       "art_src/raw/props/action-arena/thorns.png",
       "art_src/raw/props/arena_blimp.png",
       "art_src/raw/props/arena_boulder.png",
@@ -844,13 +848,18 @@
     "kind": "sprite",
     "source_raw": [
       "art_src/raw/props/chaos-crew/dj.png",
+      "art_src/raw/props/chaos-crew/dj_dance.png",
       "art_src/raw/props/chaos-crew/dog.png",
+      "art_src/raw/props/chaos-crew/dog_dance.png",
       "art_src/raw/props/chaos-crew/flower_kid.png",
+      "art_src/raw/props/chaos-crew/flower_kid_dance.png",
       "art_src/raw/props/chaos-crew/granny.png",
-      "art_src/raw/props/chaos-crew/waiter.png"
+      "art_src/raw/props/chaos-crew/granny_dance.png",
+      "art_src/raw/props/chaos-crew/waiter.png",
+      "art_src/raw/props/chaos-crew/waiter_dance.png"
     ],
     "tool": "tools/asset_pipeline.py",
-    "prompt_file": "art_src/prompts/props.md",
+    "prompt_file": "art_src/prompts/story_a.md",
     "generator": "OpenAI image generation via Codex",
     "license": "Project-owned, AI-generated; original design",
     "created": "2026-12-13"
@@ -860,13 +869,18 @@
     "kind": "sprite_atlas",
     "source_raw": [
       "art_src/raw/props/chaos-crew/dj.png",
+      "art_src/raw/props/chaos-crew/dj_dance.png",
       "art_src/raw/props/chaos-crew/dog.png",
+      "art_src/raw/props/chaos-crew/dog_dance.png",
       "art_src/raw/props/chaos-crew/flower_kid.png",
+      "art_src/raw/props/chaos-crew/flower_kid_dance.png",
       "art_src/raw/props/chaos-crew/granny.png",
-      "art_src/raw/props/chaos-crew/waiter.png"
+      "art_src/raw/props/chaos-crew/granny_dance.png",
+      "art_src/raw/props/chaos-crew/waiter.png",
+      "art_src/raw/props/chaos-crew/waiter_dance.png"
     ],
     "tool": "tools/asset_pipeline.py",
-    "prompt_file": "art_src/prompts/props.md",
+    "prompt_file": "art_src/prompts/story_a.md",
     "generator": "OpenAI image generation via Codex",
     "license": "Project-owned, AI-generated; original design",
     "created": "2026-12-13"
@@ -1032,5 +1046,3837 @@
     "generator": "OpenAI image generation via Codex",
     "license": "Project-owned, AI-generated; original design",
     "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/nostromop/far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/nostromop/mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/bg_nostromop_far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/bg_nostromop_mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/strip_nostromop_bg.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/floor_nostromop.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/env/nostromop_rails.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/strip_nostromop.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/env/nostromop_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/strip_nostromop.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/env/nostromop_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/bg_nostromop_far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/bg_nostromop_mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/tiles_nostromop.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/fixed_code.png",
+      "art_src/raw/props/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/tiles_nostromop.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/fixed_code.png",
+      "art_src/raw/props/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/bg_nostromop.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/cart_full_nostromop.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/cart_empty_nostromop.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/crate_nostromop.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/vent_nostromop.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/airlock_nostromop.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/slime_pod_nostromop.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/ship_cat_nostromop.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_up_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_up_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_up_2.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_up_3.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_up_4.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_right_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_right_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_right_2.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_right_3.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_right_4.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_down_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_down_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_down_2.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_down_3.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_down_4.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_left_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_left_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_left_2.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_left_3.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nostromop_left_4.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_nostromop_floor.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/nostromop_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_nostromop_rack.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/nostromop_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_nostromop_lift.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/nostromop_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_nostromop_shelf.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/nostromop_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/nostromop/props.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/nostromop/props.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/volcano_lair/far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/volcano_lair.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/volcano_lair/mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/volcano_lair.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/bg_volcano_lair_far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/volcano_lair.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/bg_volcano_lair_mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/volcano_lair.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/strip_volcano_lair_bg.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/volcano_lair.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/floor_volcano_lair.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/env/volcano_lair_rails.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/strip_volcano_lair.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/env/volcano_lair_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/strip_volcano_lair.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/env/volcano_lair_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/bg_volcano_lair_far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/volcano_lair.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/bg_volcano_lair_mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/volcano_lair.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/tiles_volcano_lair.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/fixed_code.png",
+      "art_src/raw/props/volcano_lair.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/tiles_volcano_lair.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/fixed_code.png",
+      "art_src/raw/props/volcano_lair.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_volcano_lair.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/volcano_lair.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_volcano_lair.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/volcano_lair.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/floor_volcano_lair.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/env/volcano_lair_dance.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/volcano_lair/play.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/env/volcano_lair_play.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/volcano_lair/front.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/env/volcano_lair_front.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/volcano_lair/props.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/volcano_lair.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/volcano_lair/props.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/volcano_lair.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/thunderdump/far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/thunderdump.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/thunderdump/mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/thunderdump.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/bg_thunderdump_far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/thunderdump.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/bg_thunderdump_mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/thunderdump.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/strip_thunderdump_bg.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/thunderdump.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/floor_thunderdump.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/env/thunderdump_rails.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/strip_thunderdump.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/env/thunderdump_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/strip_thunderdump.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/env/thunderdump_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/bg_thunderdump_far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/thunderdump.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/bg_thunderdump_mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/thunderdump.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/tiles_thunderdump.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/fixed_code.png",
+      "art_src/raw/props/thunderdump.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/tiles_thunderdump.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/fixed_code.png",
+      "art_src/raw/props/thunderdump.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/thunderdump/play.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/env/thunderdump_play.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/thunderdump/front.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/env/thunderdump_front.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_thunderdump_roof.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/thunderdump_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_thunderdump_ledge.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/thunderdump_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/thunderdump/props.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/thunderdump.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/thunderdump/props.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/thunderdump.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/bg_nakatomato.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/nakatomato_far.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/cart_full_nakatomato.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/cart_empty_nakatomato.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/crate_nakatomato.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/vent_nakatomato.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/cubicle_nakatomato.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/glass_nakatomato.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/elevator_nakatomato.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_up_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_up_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_up_2.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_up_3.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_up_4.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_right_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_right_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_right_2.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_right_3.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_right_4.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_down_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_down_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_down_2.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_down_3.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_down_4.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_left_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_left_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_left_2.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_left_3.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_nakatomato_left_4.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/nakatomato/far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/nakatomato_far.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/bg_nakatomato_far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/nakatomato_far.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/bg_nakatomato_far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/nakatomato_far.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/nakatomato/mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/nakatomato_mid.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/bg_nakatomato_mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/nakatomato_mid.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/bg_nakatomato_mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/nakatomato_roof.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/nakatomato/play.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/env/nakatomato_play.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/nakatomato/front.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/env/nakatomato_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/floor_nakatomato.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/nakatomato_floor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_nakatomato.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_nakatomato.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/nakatomato.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/tiles_nakatomato.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/fixed_code.png",
+      "art_src/raw/props/nakatomato.png",
+      "art_src/raw/props/nakatomato_glass.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bomb-squad/tiles_nakatomato.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/bomb-squad/fixed_code.png",
+      "art_src/raw/props/nakatomato.png",
+      "art_src/raw/props/nakatomato_glass.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/floor_nakatomato.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/env/nakatomato_rails.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/strip_nakatomato_bg.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/nakatomato_far.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/strip_nakatomato.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/env/nakatomato_wall.png",
+      "art_src/raw/props/nakatomato_glass.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/bridge-brawl/strip_nakatomato.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/env/nakatomato_wall.png",
+      "art_src/raw/props/nakatomato_glass.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/nakatomato/props.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato.png",
+      "art_src/raw/props/nakatomato_glass.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/nakatomato/props.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/nakatomato.png",
+      "art_src/raw/props/nakatomato_glass.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/incontinental/far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/incontinental/mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/bg_incontinental.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/cart_full_incontinental.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/cart_empty_incontinental.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/crate_incontinental.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/puppy_incontinental.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/coin_counter_incontinental.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/bath_incontinental.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/elevator_incontinental.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_up_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_up_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_up_2.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_up_3.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_up_4.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_right_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_right_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_right_2.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_right_3.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_right_4.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_down_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_down_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_down_2.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_down_3.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_down_4.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_left_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_left_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_left_2.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_left_3.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_incontinental_left_4.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_incontinental.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_incontinental.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/floor_incontinental.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/env/incontinental_dance.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_incontinental_floor.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/incontinental_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_incontinental_chandelier.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/incontinental_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_incontinental_stage.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/incontinental_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/incontinental/props.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/incontinental/props.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/bg_doomas_manor.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/doomas_manor_far.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/cart_full_doomas_manor.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/cart_empty_doomas_manor.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/crate_doomas_manor.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/bookcase_doomas_manor.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/dumbwaiter_doomas_manor.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/goat_doomas_manor.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/portrait_doomas_manor.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_up_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_up_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_up_2.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_up_3.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_up_4.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_right_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_right_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_right_2.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_right_3.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_right_4.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_down_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_down_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_down_2.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_down_3.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_down_4.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_left_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_left_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_left_2.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_left_3.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/gate_doomas_manor_left_4.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor_gates.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/doomas_manor/far.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/doomas_manor_far.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/doomas_manor/mid.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/doomas_manor_hall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/doomas_manor/play.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/env/doomas_manor_play.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/doomas_manor/front.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/env/doomas_manor_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/floor_doomas_manor.png",
+    "kind": "backdrop",
+    "source_raw": [
+      "art_src/raw/env/doomas_manor_floor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_doomas_manor.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_doomas_manor.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_doomas_manor_floor.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/doomas_manor_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_doomas_manor_step.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/doomas_manor_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_doomas_manor_lift.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/doomas_manor_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/action-arena/arena_doomas_manor_chandelier.png",
+    "kind": "block",
+    "source_raw": [
+      "art_src/raw/env/doomas_manor_wall.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/doomas_manor/props.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/env/doomas_manor/props.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-13"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/guest_sash_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/ribbons.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/guest_sash_mini.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/ribbons.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/guests_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/dj.png",
+      "art_src/raw/props/chaos-crew/dj_dance.png",
+      "art_src/raw/props/chaos-crew/dog.png",
+      "art_src/raw/props/chaos-crew/dog_dance.png",
+      "art_src/raw/props/chaos-crew/flower_kid.png",
+      "art_src/raw/props/chaos-crew/flower_kid_dance.png",
+      "art_src/raw/props/chaos-crew/granny.png",
+      "art_src/raw/props/chaos-crew/granny_dance.png",
+      "art_src/raw/props/chaos-crew/waiter.png",
+      "art_src/raw/props/chaos-crew/waiter_dance.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/guests_mini.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/dj.png",
+      "art_src/raw/props/chaos-crew/dj_dance.png",
+      "art_src/raw/props/chaos-crew/dog.png",
+      "art_src/raw/props/chaos-crew/dog_dance.png",
+      "art_src/raw/props/chaos-crew/flower_kid.png",
+      "art_src/raw/props/chaos-crew/flower_kid_dance.png",
+      "art_src/raw/props/chaos-crew/granny.png",
+      "art_src/raw/props/chaos-crew/granny_dance.png",
+      "art_src/raw/props/chaos-crew/waiter.png",
+      "art_src/raw/props/chaos-crew/waiter_dance.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_doomas_manor_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_doomas_manor_mini.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_incontinental_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_incontinental_mini.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_nakatomato_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_nakatomato_mini.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/nakatomato.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_rooftop_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/pool.png",
+      "art_src/raw/props/chaos-crew/rooftop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_rooftop_mini.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/pool.png",
+      "art_src/raw/props/chaos-crew/rooftop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_street_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/floats.png",
+      "art_src/raw/props/chaos-crew/lane.png",
+      "art_src/raw/props/chaos-crew/rooftop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_street_mini.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/floats.png",
+      "art_src/raw/props/chaos-crew/lane.png",
+      "art_src/raw/props/chaos-crew/rooftop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_volcano_lair_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/volcano_lair.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_volcano_lair_mini.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/volcano_lair.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_wedding_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/wedding.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/chaos-crew/obs_wedding_mini.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/chaos-crew/wedding.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/ambusher_mini_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/ambusher.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/ambusher_mini_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/ambusher.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/box_p1_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/boxes.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/box_p2_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/boxes.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/box_p3_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/boxes.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/box_p4_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/boxes.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/bulldog_mini_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/bulldog.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/bulldog_mini_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/bulldog.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/cart_empty_doomas_manor_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/cart_empty_incontinental_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/cart_empty_nakatomato_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/cart_empty_nostromop_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/cart_full_doomas_manor_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/cart_full_incontinental_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/cart_full_nakatomato_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/cart_full_nostromop_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/crate_doomas_manor_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/crate_incontinental_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/crate_nakatomato_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nakatomato.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_a.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/crate_nostromop_mini.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/story_b.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/hawk_lock_mini_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/hawk.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/hawk_lock_mini_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/hawk.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/hawk_mini_0.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/hawk.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/hawk_mini_1.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/maze-mayhem/hawk.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/props.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nakatomato_furn.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_nakatomato.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nakatomato_furn.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_nakatomato.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nakatomato_trick.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_nakatomato.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nakatomato_trick.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_nakatomato.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nakatomato_floor.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_nakatomato_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nakatomato_floor.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_nakatomato_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nakatomato_wall.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_nakatomato_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nakatomato_wall.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_nakatomato_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nakatomato_door.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_nakatomato_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nakatomato_door.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_nakatomato_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nakatomato_exit.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_nakatomato_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nakatomato_exit.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_nakatomato_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nakatomato_pen.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_nakatomato_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_doomas_manor_furn.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_doomas_manor_furn.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_doomas_manor_trick.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_doomas_manor_trick.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_doomas_manor.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_doomas_manor_floor.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_doomas_manor_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_doomas_manor_floor.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_doomas_manor_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_doomas_manor_wall.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_doomas_manor_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_doomas_manor_wall.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_doomas_manor_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_doomas_manor_door.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_doomas_manor_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_doomas_manor_door.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_doomas_manor_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_doomas_manor_exit.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_doomas_manor_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_doomas_manor_exit.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_doomas_manor_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_doomas_manor_pen.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_doomas_manor_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nostromop_furn.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nostromop_furn.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nostromop_trick.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nostromop_trick.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_nostromop.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nostromop_floor.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_nostromop_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nostromop_floor.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_nostromop_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nostromop_wall.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_nostromop_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nostromop_wall.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_nostromop_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nostromop_door.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_nostromop_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nostromop_door.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_nostromop_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nostromop_exit.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_nostromop_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nostromop_exit.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_nostromop_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_nostromop_pen.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_nostromop_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_incontinental_furn.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_incontinental_furn.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_incontinental_trick.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_incontinental_trick.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_incontinental.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_incontinental_floor.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_incontinental_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_incontinental_floor.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_incontinental_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_incontinental_wall.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_incontinental_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_incontinental_wall.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_incontinental_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_incontinental_door.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_incontinental_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_incontinental_door.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_incontinental_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_incontinental_exit.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_incontinental_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_incontinental_exit.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_incontinental_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_incontinental_pen.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_incontinental_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_tropic_blunder_furn.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_tropic_blunder.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_tropic_blunder_furn.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_tropic_blunder.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_tropic_blunder_trick.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_tropic_blunder.png",
+      "art_src/raw/props/mz2_tropic_blunder_tools.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_tropic_blunder_trick.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_tropic_blunder.png",
+      "art_src/raw/props/mz2_tropic_blunder_tools.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_tropic_blunder_floor.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_tropic_blunder_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_tropic_blunder_floor.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_tropic_blunder_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_tropic_blunder_wall.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_tropic_blunder_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_tropic_blunder_wall.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_tropic_blunder_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_tropic_blunder_door.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_tropic_blunder_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_tropic_blunder_door.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_tropic_blunder_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_tropic_blunder_exit.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_tropic_blunder_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_tropic_blunder_exit.json",
+    "kind": "sprite_atlas",
+    "source_raw": [
+      "art_src/raw/props/mz2_tropic_blunder_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/games/maze-mayhem/mz2_tropic_blunder_pen.png",
+    "kind": "sprite",
+    "source_raw": [
+      "art_src/raw/props/mz2_tropic_blunder_tiles.png"
+    ],
+    "tool": "tools/asset_pipeline.py",
+    "prompt_file": "art_src/prompts/mz2_kits.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-14"
   }
 ]

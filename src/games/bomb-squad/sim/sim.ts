@@ -1,12 +1,13 @@
 import { SIM_DT, SIM_HZ, neutralInput, type GameSim, type InputFrame, type Placement, type SettingValue } from '@/core/contracts';
 import { Rng } from '@/core/rng';
 import { ARENA_IDS, type ArenaId } from '../data/arenas';
+import { BOMB_LADDER } from '../data/ladder';
 import { TUNING } from '../data/tuning';
-import { SPIRAL, blastGeometry, buildArena, centerOf, idx, tileOf } from './grid';
-import { bombBlocked, overlapMask, slideBomb } from './slide';
+import { SPIRAL, blastGeometry, buildArena, centerOf, idx, padPartner, tileOf } from './grid';
+import { bombBlocked, overlapMask, slideBomb, ventPush } from './slide';
 import { intentsFrom, moveHero, type MoveWorld } from './movement';
 import {
-  DIR_VEC, G_ICE, G_MUD, G_PAD, T_FLOOR, T_HARD, T_SOFT, T_STEEL,
+  DIR_VEC, F_CENTER, G_BELT, G_ICE, G_MUD, G_PAD, T_FLOOR, T_HARD, T_SOFT, T_STEEL,
   type Bomb, type BombEvent, type BombPlayer, type BombState, type Dir, type PowerUpKind,
 } from './types';
 
@@ -29,16 +30,20 @@ export interface BombSquadSim extends GameSim<BombState, BombEvent> {
 export interface ResolvedSettings {
   wins: number;
   roundTicks: number;
-  arena: ArenaId | 'random';
+  /** 'by_level' = the ladder picks each round's arena (default), 'random' rolls one per round. */
+  arena: ArenaId | 'random' | 'by_level';
   powerupRate: number;
   suddenDeath: boolean;
+  /** First ladder level (1-based). Round r plays level startLevel + r - 1, clamped at the end. */
+  startLevel: number;
 }
 
 export function resolveSettings(s: Record<string, SettingValue>): ResolvedSettings {
   const wins = Number(s.wins ?? 3);
   const secs = Number(s.roundTime ?? 120);
-  const arenaRaw = String(s.arena ?? 'random');
-  const arena = (ARENA_IDS as readonly string[]).includes(arenaRaw) ? (arenaRaw as ArenaId) : 'random';
+  const arenaRaw = String(s.arena ?? 'by_level');
+  const arena = (ARENA_IDS as readonly string[]).includes(arenaRaw) ? (arenaRaw as ArenaId) : arenaRaw === 'random' ? 'random' : 'by_level';
+  const lv = Math.floor(Number(s.startLevel));
   const rate = TUNING.powerupRates[String(s.powerups ?? 'normal')] ?? TUNING.powerupRates.normal;
   const sd = s.suddenDeath === undefined ? true : s.suddenDeath === true || s.suddenDeath === 'on' || s.suddenDeath === 1;
   return {
@@ -47,6 +52,7 @@ export function resolveSettings(s: Record<string, SettingValue>): ResolvedSettin
     arena,
     powerupRate: rate,
     suddenDeath: sd,
+    startLevel: Number.isFinite(lv) ? Math.min(BOMB_LADDER.length, Math.max(1, lv)) : 1,
   };
 }
 
@@ -81,7 +87,8 @@ export function createBombSquadSim(config: BombSquadConfig): BombSquadSim {
     tiles: new Array(N).fill(T_FLOOR), ground: new Array(N).fill(0),
     powerups: new Array(N).fill(null), hidden: new Array(N).fill(null), burning: new Array(N).fill(0),
     flame: new Array(N).fill(0), flameOwner: new Array(N).fill(-1), flameId: new Array(N).fill(-1), flameShape: new Array(N).fill(0),
-    pads: [], players: Array.from({ length: n }, (_, i) => newPlayer(i)), bombs: [], nextBombId: 1,
+    pads: [], flow: new Array(N).fill(null), lava: new Array(N).fill(-1), drum: new Array(N).fill(false),
+    level: 0, levelId: '', ladderTotal: BOMB_LADDER.length, players: Array.from({ length: n }, (_, i) => newPlayer(i)), bombs: [], nextBombId: 1,
   };
   let sdCursor = 0;
   let pending: BombEvent[] = [];
@@ -113,8 +120,8 @@ export function createBombSquadSim(config: BombSquadConfig): BombSquadSim {
       const i = idx(tx, ty);
       if (s.ground[i] !== G_PAD || p.padLock === i) return false;
       p.padLock = i;
-      const dest = s.pads.find((j) => j !== i);
-      if (dest === undefined || solid(dest) || bombAtIdx(dest)) return false;
+      const dest = padPartner(s.pads, i);
+      if (dest < 0 || solid(dest) || bombAtIdx(dest)) return false;
       const dx = dest % COLS, dy = Math.floor(dest / COLS);
       cur.push({ type: 'teleport', who: 'player', id: p.index, fromX: p.x, fromY: p.y, toX: centerOf(dx), toY: centerOf(dy) });
       p.x = centerOf(dx);
@@ -124,16 +131,31 @@ export function createBombSquadSim(config: BombSquadConfig): BombSquadSim {
     },
   };
   let cur: BombEvent[] = [];
+  /** Who set a drum alight (credit for its blast) and the drums whose crumble just ended. */
+  const drumOwner = new Array<number>(N).fill(-1);
+  let lavaTiles: number[] = [];
+  /** Belts carry a hero without kicking anything. */
+  const beltWorld: MoveWorld = { blocked: world.blocked, arrive: world.arrive };
 
   // ---------------------------------------------------------------- round setup
   function setupRound(ev: BombEvent[]): void {
     s.round++;
-    s.arena = cfg.arena === 'random' ? rng.pick(ARENA_IDS) : cfg.arena;
-    const built = buildArena(s.arena, rng, cfg.powerupRate);
+    const row = cfg.arena === 'by_level' ? Math.min(BOMB_LADDER.length, cfg.startLevel + s.round - 1) - 1 : -1;
+    const lvl = row >= 0 ? BOMB_LADDER[row] : null;
+    s.level = lvl ? row + 1 : 0;
+    s.levelId = lvl ? lvl.id : '';
+    s.arena = lvl ? lvl.arena : cfg.arena === 'random' ? rng.pick(ARENA_IDS) : (cfg.arena as ArenaId);
+    const built = buildArena(s.arena, rng, cfg.powerupRate, { density: lvl?.density, lava: lvl?.lava });
     s.tiles = built.tiles;
     s.ground = built.ground;
     s.hidden = built.hidden;
     s.pads = built.pads;
+    s.flow = built.flow;
+    s.lava = built.lava;
+    s.drum = built.drum;
+    drumOwner.fill(-1);
+    lavaTiles = [];
+    for (let i = 0; i < N; i++) if (s.lava[i] >= 0) lavaTiles.push(i);
     s.powerups.fill(null);
     s.burning.fill(0);
     s.flame.fill(0);
@@ -161,7 +183,7 @@ export function createBombSquadSim(config: BombSquadConfig): BombSquadSim {
       corners.push(p.corner);
     }
     s.phaseTicks = s.round === 1 ? TUNING.firstRoundFreeze : TUNING.roundFreeze;
-    ev.push({ type: 'round_start', round: s.round, arena: s.arena, corners });
+    ev.push({ type: 'round_start', round: s.round, arena: s.arena, corners, level: s.level, levelId: s.levelId });
     if (s.phaseTicks <= 0) {
       s.phase = 'play';
       ev.push({ type: 'round_go', round: s.round });
@@ -239,6 +261,31 @@ export function createBombSquadSim(config: BombSquadConfig): BombSquadSim {
     const speed = ((TUNING.baseSpeed + TUNING.speedStep * p.speedSteps) * SIM_DT) * (s.ground[here] === G_MUD ? TUNING.mudFactor : 1);
     moveHero(world, p, intents, speed);
     if (!p.moving) p.sliding = false;
+    // Conveyor: a gentle drift in the belt's direction. The hero's own heading and animation stay theirs.
+    const bt = playerTile(p);
+    const beltDir = s.ground[bt] === G_BELT ? s.flow[bt] : null;
+    if (beltDir) {
+      const keep = { dir: p.dir, moving: p.moving, moveDir: p.moveDir };
+      p.moving = false;
+      // First settle onto the belt's lane (always inside the hero's own tile), then drift along it.
+      // Without this a hero sitting off-centre at a corner of the ring would never turn it.
+      const horizontal = beltDir === 'left' || beltDir === 'right';
+      const perp = horizontal ? p.y : p.x;
+      const off = centerOf(tileOf(perp)) - perp;
+      let carried: number;
+      if (Math.abs(off) > 1e-6) {
+        carried = Math.min(TUNING.beltSpeed, Math.abs(off));
+        const d = Math.sign(off) * carried;
+        if (horizontal) p.y += d; else p.x += d;
+        if (Math.abs(centerOf(tileOf(horizontal ? p.y : p.x)) - (horizontal ? p.y : p.x)) < 1e-7) {
+          if (horizontal) p.y = centerOf(tileOf(p.y)); else p.x = centerOf(tileOf(p.x));
+        }
+      } else carried = moveHero(beltWorld, p, [beltDir], TUNING.beltSpeed);
+      p.dir = keep.dir;
+      p.moving = keep.moving;
+      p.moveDir = keep.moveDir;
+      if (carried > 0 && !keep.moving) p.sliding = true;
+    }
     if (p.padLock >= 0 && playerTile(p) !== p.padLock) p.padLock = -1;
 
     if (input.pressed.a || input.pressed.x) {
@@ -258,10 +305,13 @@ export function createBombSquadSim(config: BombSquadConfig): BombSquadSim {
     if (s.powerups[t]) collect(p, t, ev);
   }
 
-  function explode(b: Bomb, ev: BombEvent[]): void {
-    s.bombs.splice(s.bombs.indexOf(b), 1);
-    const owner = s.players[b.owner];
-    owner.activeBombs = Math.max(0, owner.activeBombs - 1);
+  /** `virtual` = an exploding drum: it is not in `s.bombs` and costs no hero a bomb slot. */
+  function explode(b: Bomb, ev: BombEvent[], virtual = false): void {
+    if (!virtual) {
+      s.bombs.splice(s.bombs.indexOf(b), 1);
+      const owner = s.players[b.owner];
+      owner.activeBombs = Math.max(0, owner.activeBombs - 1);
+    }
     const g = blastGeometry(s, (i) => !!bombAtIdx(i), b.tx, b.ty, b.range);
     for (const f of g.flames) {
       s.flameShape[f.i] = s.flame[f.i] > 0 ? s.flameShape[f.i] | f.shape : f.shape;
@@ -272,6 +322,7 @@ export function createBombSquadSim(config: BombSquadConfig): BombSquadSim {
     for (const i of g.soft) {
       if (s.burning[i] > 0) continue;
       s.burning[i] = TUNING.flameTicks;
+      if (s.drum[i]) drumOwner[i] = b.owner;
       ev.push({ type: 'block_destroyed', x: i % COLS, y: Math.floor(i / COLS) });
     }
     ev.push({
@@ -282,6 +333,8 @@ export function createBombSquadSim(config: BombSquadConfig): BombSquadSim {
 
   function landSteel(i: number, ev: BombEvent[]): void {
     s.tiles[i] = T_STEEL;
+    s.drum[i] = false;
+    s.lava[i] = -1;
     s.hidden[i] = null;
     s.powerups[i] = null;
     s.burning[i] = 0;
@@ -307,6 +360,7 @@ export function createBombSquadSim(config: BombSquadConfig): BombSquadSim {
 
   /** Flames burn down and hit soft blocks crumble (revealing their power-up). */
   function ageField(ev: BombEvent[]): void {
+    const drums: number[] = [];
     for (let i = 0; i < N; i++) {
       if (s.flame[i] > 0 && --s.flame[i] === 0) {
         s.flameOwner[i] = -1;
@@ -315,6 +369,10 @@ export function createBombSquadSim(config: BombSquadConfig): BombSquadSim {
       }
       if (s.burning[i] > 0 && --s.burning[i] === 0) {
         s.tiles[i] = T_FLOOR;
+        if (s.drum[i]) {
+          s.drum[i] = false;
+          drums.push(i);
+        }
         const k = s.hidden[i];
         if (k) {
           s.hidden[i] = null;
@@ -322,6 +380,27 @@ export function createBombSquadSim(config: BombSquadConfig): BombSquadSim {
           ev.push({ type: 'powerup_spawned', x: i % COLS, y: Math.floor(i / COLS), kind: k });
         }
       }
+    }
+    // A drum cooks off the moment its body has crumbled: a small blast with the credit of whoever lit it.
+    for (const i of drums) {
+      const tx = i % COLS, ty = Math.floor(i / COLS);
+      explode({
+        id: s.nextBombId++, owner: drumOwner[i], x: centerOf(tx), y: centerOf(ty), tx, ty, fuse: 0,
+        range: TUNING.drumRange, slide: null, passers: 0, chained: true, padLock: -1,
+      }, ev, true);
+      drumOwner[i] = -1;
+    }
+  }
+
+  function erupt(ev: BombEvent[]): void {
+    for (const i of lavaTiles) {
+      if (s.lava[i] < 0 || s.tiles[i] !== T_FLOOR || --s.lava[i] > 0) continue;
+      s.lava[i] = TUNING.lavaCycle;
+      s.flame[i] = TUNING.flameTicks;
+      s.flameOwner[i] = -1;
+      s.flameId[i] = s.nextBombId++;
+      s.flameShape[i] = F_CENTER;
+      ev.push({ type: 'lava_erupt', x: i % COLS, y: Math.floor(i / COLS) });
     }
   }
 
@@ -355,10 +434,12 @@ export function createBombSquadSim(config: BombSquadConfig): BombSquadSim {
     // Bombs: walk-off solidity, kicks, flames lighting fuses.
     for (const b of s.bombs) {
       b.passers &= overlapMask(s, b.tx, b.ty);
+      ventPush(s, b, ev);
       if (b.slide) slideBomb(s, b, ev);
     }
     // Flames and crumbling blocks age before new blasts so fresh flames last the full time.
     ageField(ev);
+    erupt(ev);
     // Age ordinary fuses first. A bomb entering old fire gets the same six full
     // ticks as one caught by an explosion later in this step.
     for (const b of s.bombs) b.fuse--;

@@ -11,7 +11,7 @@ export const MATCH_TICK_CAP = 60 * 60 * 10;
 /** Acts a fighter must leave within this many ticks, or the sim is stuck. */
 const ACT_LIMITS: Partial<Record<FighterAct, number>> = {
   attack: 240, hitstun: 60, tumble: 600, stunned: 60, grabbed: 160, shieldbreak: 130, roll: 30, airdodge: 30,
-  knockdown: 45, getup: 20, land: 30, respawn: 160, ko: 70, entrance: 200,
+  knockdown: 45, getup: 20, land: 30, respawn: 160, ko: 70, entrance: 200, dazed: 520, finisher: 320,
 };
 
 export interface MatchReport {
@@ -54,7 +54,7 @@ export function runBotMatch(spec: MatchSpec): MatchReport {
     const events: ArenaEvent[] = sim.step(spec.kits.map((_, p) => arenaBot(sim.state, p, spec.levels[p])));
     ticks++;
     spec.onTick?.(sim);
-    if (events.some((e) => e.type === 'hit' || e.type === 'shieldHit' || e.type === 'ko' || e.type === 'suddenDeath')) quietSince = ticks;
+    if (events.some((e) => e.type === 'hit' || e.type === 'block' || e.type === 'ko' || e.type === 'suddenDeath')) quietSince = ticks;
     longestQuiet = Math.max(longestQuiet, ticks - quietSince);
     if (!spec.checks || problems.length > 5) continue;
     const s = sim.state;

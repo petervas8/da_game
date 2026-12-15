@@ -1,0 +1,140 @@
+{
+  "mode": "sprite",
+  "output": "env/incontinental/props.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "rows": [
+    {
+      "path": "props/incontinental.png",
+      "chroma": "green",
+      "size": [
+        48,
+        48
+      ],
+      "boxes": [
+        [
+          1198,
+          46,
+          1531,
+          379
+        ]
+      ],
+      "names": [
+        "puppy"
+      ]
+    },
+    {
+      "path": "props/incontinental.png",
+      "chroma": "green",
+      "size": [
+        80,
+        60
+      ],
+      "boxes": [
+        [
+          1575,
+          71,
+          1964,
+          373
+        ]
+      ],
+      "names": [
+        "coin_counter"
+      ]
+    },
+    {
+      "path": "props/incontinental.png",
+      "chroma": "green",
+      "size": [
+        72,
+        72
+      ],
+      "boxes": [
+        [
+          1178,
+          398,
+          1556,
+          780
+        ]
+      ],
+      "names": [
+        "bath"
+      ]
+    },
+    {
+      "path": "props/incontinental.png",
+      "chroma": "green",
+      "size": [
+        64,
+        72
+      ],
+      "boxes": [
+        [
+          1588,
+          382,
+          1943,
+          778
+        ]
+      ],
+      "names": [
+        "elevator"
+      ]
+    },
+    {
+      "path": "props/incontinental.png",
+      "chroma": "green",
+      "size": [
+        64,
+        56
+      ],
+      "boxes": [
+        [
+          782,
+          411,
+          1149,
+          773
+        ]
+      ],
+      "names": [
+        "speakers"
+      ]
+    },
+    {
+      "path": "props/incontinental.png",
+      "chroma": "green",
+      "size": [
+        72,
+        96
+      ],
+      "boxes": [
+        [
+          53,
+          396,
+          350,
+          780
+        ]
+      ],
+      "names": [
+        "chandelier"
+      ]
+    },
+    {
+      "path": "props/incontinental.png",
+      "chroma": "green",
+      "size": [
+        56,
+        64
+      ],
+      "boxes": [
+        [
+          431,
+          423,
+          726,
+          782
+        ]
+      ],
+      "names": [
+        "cocktail"
+      ]
+    }
+  ]
+}

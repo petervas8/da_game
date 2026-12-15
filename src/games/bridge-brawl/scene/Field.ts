@@ -5,7 +5,7 @@
  */
 import * as Phaser from 'phaser';
 import type { PlayerSlot } from '@/core/contracts';
-import type { Fx } from '@/core/fx';
+import { popActor, quietBackdrop, type Fx } from '@/core/fx';
 import { settings } from '@/core/settings';
 import { familyFor, glyphSpec, makeGlyph } from '@/core/ui/glyphs';
 import type { Ball, BridgeState, Brick, Paddle } from '../sim/types';
@@ -92,6 +92,8 @@ export class FieldView {
   private readonly freeFlashes: Phaser.GameObjects.Image[] = [];
   private bumpers: Phaser.GameObjects.Image[] = [];
   private bumperFlash: number[] = [];
+  private drones: Phaser.GameObjects.Image[] = [];
+  private droneFlash: number[] = [];
   private readonly paddles: PaddleView[];
   private readonly balls = new Map<number, BallView>();
   private readonly freeBalls: BallView[] = [];
@@ -115,6 +117,8 @@ export class FieldView {
     this.plate = scene.add.image(0, FIELD_TOP, '__DEFAULT').setOrigin(0, 0).setDepth(D_PLATE);
     this.mid = scene.add.image(0, 0, '__DEFAULT').setOrigin(0, 0).setDepth(D_PLATE);
     this.floor = scene.add.image(0, FIELD_TOP, '__DEFAULT').setOrigin(0, 0).setDepth(D_PLATE);
+    // UPDATE_2 pop: the plate recedes under the bricks; life lights (D_PLATE + 1) stay bright
+    quietBackdrop(scene, { depth: D_PLATE + 0.5, amount: 0.26, y: FIELD_TOP, h: 540 - FIELD_TOP });
     this.deco = scene.add.graphics().setDepth(D_ZONE);
     this.life = scene.add.graphics().setDepth(D_PLATE + 1);
     this.paddles = slots.map((_, side) => this.makePaddle(side));
@@ -143,6 +147,10 @@ export class FieldView {
     for (const b of this.bumpers) b.destroy();
     this.bumpers = state.bumpers.map((bp) => this.frames.image(this.scene, bp.x, bp.y, 'bumper_0').setDepth(D_BUMPER));
     this.bumperFlash = state.bumpers.map(() => 0);
+    for (const d of this.drones) d.destroy();
+    // The drone is the one enemy: it gets the same crisp rim as the balls (UPDATE_2 pop).
+    this.drones = state.drones.map((d) => this.popped(this.frames.image(this.scene, d.x, d.y, 'drone_0').setDepth(D_BUMPER + 1)));
+    this.droneFlash = state.drones.map(() => 0);
     this.drawDeco(state);
     for (const v of this.balls.values()) this.releaseBall(v);
     this.balls.clear();
@@ -342,7 +350,7 @@ export class FieldView {
     v = this.freeBalls.pop() ?? {
       id: b.id,
       owner: b.owner,
-      img: this.scene.add.image(0, 0, '__DEFAULT').setDepth(D_BALL),
+      img: this.popped(this.scene.add.image(0, 0, '__DEFAULT').setDepth(D_BALL)),
       ring: this.scene.add.image(0, 0, '__DEFAULT').setDepth(D_BALL + 1),
       trail: Array.from({ length: TRAIL_N }, () => this.scene.add.image(0, 0, '__DEFAULT').setDepth(D_TRAIL)),
       hist: [],
@@ -363,6 +371,12 @@ export class FieldView {
     this.frames.apply(v.ring, 'ball_twin_ring_0');
     this.balls.set(b.id, v);
     return v;
+  }
+
+  /** Balls are what both players watch: give them a rim (UPDATE_2 pop). */
+  private popped(img: Phaser.GameObjects.Image): Phaser.GameObjects.Image {
+    popActor(this.scene, img);
+    return img;
   }
 
   private releaseBall(v: BallView): void {
@@ -402,6 +416,41 @@ export class FieldView {
   ballReturn(id: number): void {
     const v = this.balls.get(id);
     if (v) v.hist.length = 0;
+  }
+
+  droneHit(i: number): void {
+    if (settings.get('flashes')) this.droneFlash[i] = 120;
+    const d = this.drones[i];
+    if (d) this.fx.squash(d.setScale(1), 1.25, 1.25, 140);
+  }
+
+  /**
+   * A sliding band moved one cell: slide the brick images with it (a wrap-around jumps). The
+   * brick and variant arrays are rotated exactly like `state.bricks`, so cell indexes stay in step.
+   */
+  shiftRow(row: number, c0: number, c1: number, dir: 1 | -1): void {
+    const base = row * G.cols;
+    const n = c1 - c0 + 1;
+    const imgs: (Phaser.GameObjects.Image | null)[] = [];
+    const vars: number[] = [];
+    for (let c = c0; c <= c1; c++) {
+      imgs.push(this.bricks[base + c]);
+      vars.push(this.variants[base + c]);
+    }
+    const still = settings.get('reducedMotion');
+    for (let i = 0; i < n; i++) {
+      const to = (i + dir + n) % n;
+      const img = imgs[i];
+      this.bricks[base + c0 + to] = img;
+      this.variants[base + c0 + to] = vars[i];
+      if (!img) continue;
+      const x = cellBox(c0 + to, row).l;
+      this.scene.tweens.killTweensOf(img);
+      const wrapped = Math.abs(to - i) > 1;
+      if (still || wrapped) img.setX(x);
+      else this.scene.tweens.add({ targets: img, x, duration: 110 });
+    }
+    if (this.sparkleAt >= base && this.sparkleAt < base + G.cols) this.sparkleAt = -1;
   }
 
   bumperHit(i: number): void {
@@ -500,6 +549,16 @@ export class FieldView {
         this.bumperFlash[i] -= dtMs;
         this.frames.apply(img, 'bumper_hit');
       } else this.frames.apply(img, pulse && Math.floor(this.clock / 500) % 2 ? 'bumper_1' : 'bumper_0');
+    });
+    // drones: rotor swap, white flash on a hit
+    state.drones.forEach((dr, i) => {
+      const img = this.drones[i];
+      if (!img) return;
+      img.setPosition(Math.round(dr.x), Math.round(dr.y));
+      if (this.droneFlash[i] > 0) {
+        this.droneFlash[i] -= dtMs;
+        this.frames.apply(img, 'drone_hit');
+      } else this.frames.apply(img, pulse && Math.floor(this.clock / 90) % 2 ? 'drone_1' : 'drone_0');
     });
     // brick flashes
     for (let i = this.flashes.length - 1; i >= 0; i--) {

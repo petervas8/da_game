@@ -39,7 +39,17 @@ function placeAtStart(h: HazardState, def: HazardDef): void {
       const o = def.origins[h.variant % def.origins.length];
       h.x = o.x; h.y = o.y; break;
     }
+    case 'jet': {
+      // the box is the whole column: its centre sits half a column above the vent
+      const v = def.vents[h.variant % def.vents.length];
+      h.x = v.x; h.y = v.y - def.h / 2; break;
+    }
   }
+}
+
+/** Wait between hazards in ticks, shortened or stretched by the level's tempo. */
+function waitTicks(ctx: Ctx, def: HazardDef): number {
+  return Math.max(60, Math.round(ctx.rng.intRange(def.interval[0], def.interval[1]) * ctx.state.settings.hazardTempo));
 }
 
 export function stepHazard(ctx: Ctx): void {
@@ -52,7 +62,8 @@ export function stepHazard(ctx: Ctx): void {
     if (--h.nextT > 0) return;
     h.phase = 'warn';
     h.t = 0;
-    const variants = def.kind === 'roller' ? def.spawns.length : def.kind === 'volley' ? def.origins.length : def.kind === 'mover' && def.mirror ? 2 : 1;
+    const variants = def.kind === 'roller' ? def.spawns.length : def.kind === 'volley' ? def.origins.length
+      : def.kind === 'jet' ? def.vents.length : def.kind === 'mover' && def.mirror ? 2 : 1;
     h.variant = ctx.rng.int(variants);
     placeAtStart(h, def);
     ctx.events.push({ type: 'hazardWarning', id: h.id, x: h.x, y: h.y, ticks: def.warn, variant: h.variant });
@@ -109,6 +120,10 @@ export function stepHazard(ctx: Ctx): void {
       done = h.t >= def.duration;
       break;
     }
+    case 'jet':
+      // fixed column: it only has to last
+      done = h.t >= def.duration;
+      break;
   }
   if (def.kind !== 'volley') {
     const r = { x: h.x - h.w / 2, y: h.y - h.h / 2, w: h.w, h: h.h };
@@ -125,7 +140,7 @@ export function stepHazard(ctx: Ctx): void {
     h.phase = 'idle';
     h.t = 0;
     h.x = -999; h.y = -999;
-    h.nextT = ctx.rng.intRange(def.interval[0], def.interval[1]);
+    h.nextT = waitTicks(ctx, def);
     ctx.events.push({ type: 'hazardEnd', id: h.id });
   }
 }

@@ -3,6 +3,7 @@ import { registerStrings } from '@/core/i18n';
 /** Maze Mayhem UI text. Keys live under `maze.` (ARCHITECTURE 4.3). */
 export const MAZE_STRINGS: Record<string, string> = {
   level: 'LEVEL {n}',
+  level_of: 'LEVEL {n}/{total}',
   level_sub: '{name}  -  {set}',
   take_five: 'TAKE FIVE!',
   gate_open: 'EXIT OPEN!',

@@ -1,0 +1,11 @@
+{
+  "mode": "sprite",
+  "output": "env/doomas_manor/play.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "path": "env/doomas_manor_play.png",
+  "size": [960, 540],
+  "boxes": [
+    [0, 0, 960, 540]
+  ],
+  "outline": false
+}

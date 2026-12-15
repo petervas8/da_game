@@ -1,0 +1,10 @@
+{
+  "mini_of": "cc_guests",
+  "output": "games/chaos-crew/guests_mini.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "size": [
+    48,
+    48
+  ],
+  "padding": 3
+}

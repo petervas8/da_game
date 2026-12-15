@@ -101,6 +101,13 @@ flowchart LR
 | 6 Production art and audio | done except voices: 20 heroes, all game props, backdrops, previews; music and SFX synthesised; voices blocked (no Gemini credit) |
 | 7 Tournament and integration | done: tournament mode, full e2e journey |
 | 8 QA and polish | polish list closed; not done: real controllers, real-GPU frame times, TV readability |
+| Update 2 (ladders, touch, rules card, pop, story maps) | done; full run 2026-12-15 green |
+| Update 3 (mini sprites, Chaos v2, Maze v2 skyscrapers, 3 new heroes = 23) | done |
+| Arena v2 (MK-style controls, 23 full kits, Training, move list, finishers) | done; kit projectiles and props drawn; about 50 small FX keys still code shapes |
+
+Last full check (2026-12-15): `tsc` clean, `vite build` ok, vitest 1554 passed / 1 skipped,
+Playwright 83/83 (`E2E_PORT=5270 --workers=1`). Not checked by a human: real pads, real phone, real GPU,
+fight feel.
 
 The slice game is Bomb Squad (not the first classic game) because it is the best early test of four
 players, grid readability, explosions and round flow. See `DECISIONS.md`.

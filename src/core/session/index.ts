@@ -7,7 +7,9 @@ import { getGameDef } from '@/core/game/catalog';
 import { flags } from '@/core/game/flags';
 import { registerStrings, t } from '@/core/i18n';
 import { input } from '@/core/input';
+import { challengeStartLevel, DEFAULT_CHALLENGE, progress, withStartLevel } from '@/core/progress';
 import { Rng } from '@/core/rng';
+import { shouldShowRules } from '@/scenes/rules/logic';
 import { settings } from '@/core/settings';
 import { CHARACTER_IDS } from '@/data/characters';
 import { Flow } from './flow';
@@ -60,13 +62,37 @@ export const flow: Flow = new Flow({
   getDef: (id: GameId) => getGameDef(id),
   startScene: (key, data) => startSceneImpl(key, data),
   nextSeed: () => seedRng.int(0x7fffffff),
-  loadMatchSettings: (id) => settings.get('lastMatchSettings')[id],
+  // The ladder start level is filled in here, not saved: Quick Play defaults to the level after the
+  // last one finished; a tournament uses its Challenge (src/core/progress, UPDATE_2 section 1).
+  loadMatchSettings: (id) => {
+    const def = getGameDef(id);
+    const saved = settings.get('lastMatchSettings')[id] ?? {};
+    const ladder = def.ladder ?? [];
+    const start = flow.mode === 'tournament'
+      ? challengeStartLevel(ladder.length, flow.tournamentSetup.challenge ?? DEFAULT_CHALLENGE)
+      : progress.defaultStartLevel(id, ladder);
+    return withStartLevel(def, saved, start);
+  },
   saveMatchSettings: (id: GameId, s: Record<string, SettingValue>) => {
     const all = settings.get('lastMatchSettings');
     all[id] = s;
     settings.set('lastMatchSettings', all);
   },
   text: t,
+  shouldShowRules: (id) =>
+    shouldShowRules({
+      mode: settings.get('rulesCard'),
+      hasHowTo: !!getGameDef(id).howTo,
+      seen: settings.get('rulesSeen'),
+      gameId: id,
+      fast: flags.fast,
+    }),
+  markRulesSeen: (id) => {
+    const seen = settings.get('rulesSeen');
+    if (seen[id]) return;
+    seen[id] = true;
+    settings.set('rulesSeen', seen);
+  },
 });
 
 // Seats follow their controller: unplugging marks the seat disconnected (MatchScene auto-pauses).

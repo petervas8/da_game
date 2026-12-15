@@ -1,0 +1,17 @@
+{
+  "mode": "sprite",
+  "output": "env/doomas_manor/front.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "path": "env/doomas_manor_wall.png",
+  "crop": [0, 0, 1672, 268],
+  "boxes": [
+    [0, -139, 1672, 268]
+  ],
+  "size": [960, 120],
+  "remap": {
+    "f9c22b": "ab947a",
+    "f79617": "966c6c",
+    "fbff86": "c7dcd0",
+    "fbb954": "ab947a"
+  }
+}

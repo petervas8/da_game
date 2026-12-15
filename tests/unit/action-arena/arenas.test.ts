@@ -52,7 +52,8 @@ describe.each(ARENA_IDS.map((id) => [id, ARENAS[id]] as const))('arena %s', (_id
   });
 });
 
-it('the Arena setting lists every arena plus Random', () => {
+it('the Arena setting lists By level first (the default), Random, then every arena', () => {
   const choices = actionArenaDef.settings.find((s) => s.id === 'arena')!.choices.map((c) => c.value);
-  expect(choices).toEqual(['random', ...ARENA_IDS]);
+  expect(choices).toEqual(['by_level', 'random', ...ARENA_IDS]);
+  expect(actionArenaDef.settings.find((s) => s.id === 'arena')!.default).toBe('by_level');
 });

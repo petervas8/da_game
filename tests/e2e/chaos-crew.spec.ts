@@ -7,7 +7,7 @@ async function shot(page: Page, name: string): Promise<void> {
   await page.locator('canvas').screenshot({ path: `test-results/screens/chaos-crew_${name}.png` });
 }
 
-async function start(page: Page, solo: boolean, levels: number, arena = 'random'): Promise<string[]> {
+async function start(page: Page, solo: boolean, levels: number, arena = 'random', extra: Record<string, number> = {}): Promise<string[]> {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(String(e)));
   page.on('console', m => {
@@ -18,7 +18,7 @@ async function start(page: Page, solo: boolean, levels: number, arena = 'random'
   await page.routeWebSocket(/\/\?token=/, () => {});
   await page.goto('/?fast=1&mute=1&seed=1&dev=1');
   await page.waitForFunction(() => (window as any).__AA__?.scene() === 'DevLauncher');
-  await page.evaluate(({ solo, levels, arena }) => {
+  await page.evaluate(({ solo, levels, arena, extra }) => {
     const aa = (window as any).__AA__;
     if (solo) {
       (window as any).__pad = aa.input.addVirtualDevice('virt0');
@@ -26,13 +26,13 @@ async function start(page: Page, solo: boolean, levels: number, arena = 'random'
     } else {
       for (const level of [3, 2, 1, 2]) aa.session.addBot(level);
     }
-    aa.flow.launch('chaos-crew', { levels, difficulty: 'normal', arena });
-  }, { solo, levels, arena });
+    aa.flow.launch('chaos-crew', { levels, difficulty: 'normal', arena, ...extra });
+  }, { solo, levels, arena, extra });
   await page.waitForFunction(key => (window as any).__AA__.game.scene.getScene(key)?.phase === 'playing', KEY);
   return errors;
 }
 
-type Moment = 'calm' | 'play' | 'line' | 'crash' | 'peak' | 'timeup' | 'card' | 'skip' | 'final';
+type Moment = 'calm' | 'play' | 'line' | 'crash' | 'peak' | 'timeup' | 'card' | 'skip' | 'final' | 'dark' | 'busy';
 
 /** Step the real MatchScene loop to a moment, then hold the frame for the screenshot. */
 async function advance(page: Page, moment: Moment, drive = true) {
@@ -52,6 +52,9 @@ async function advance(page: Page, moment: Moment, drive = true) {
         case 'card': return s.phase === 'card' && s.phaseTick >= (pad ? 150 : 85);
         case 'skip': return s.phase === 'intro' || s.phase === 'intermission';
         case 'final': return s.phase === 'over';
+        case 'dark': return s.phase === 'play' && s.light === 0 && s.playTick % 60 === 50;
+        // a lively moment for a review shot: lines on the floor, nobody blinking
+        case 'busy': return s.phase === 'play' && s.playTick > 900 && total() >= 10 && s.leaders.every(l => l.invulnTicks === 0);
       }
     };
     sc.sys.sceneUpdate = sc.update;
@@ -171,5 +174,87 @@ test('one virtual pad steers, catches guests, skips a card and finishes solo', a
   await shot(page, 'solo_after_card');
   await page.evaluate(() => (window as any).__pad.reset());
   await finish(page, 1);
+  expect(errors).toEqual([]);
+});
+
+test('heroes with no art yet (smirk, bossman, slayclaus) play as stand-ins without errors', async ({ page }) => {
+  test.setTimeout(240_000);
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  page.on('console', m => {
+    if (m.location().url.endsWith('/favicon.ico') && m.text().includes('404')) return;
+    if (m.type() === 'error' || /Texture .* has no frame/.test(m.text())) errors.push(m.text());
+  });
+  await page.routeWebSocket(/\/\?token=/, () => {});
+  await page.goto('/?fast=1&mute=1&seed=1&dev=1');
+  await page.waitForFunction(() => (window as any).__AA__?.scene() === 'DevLauncher');
+  await page.evaluate(() => {
+    const aa = (window as any).__AA__;
+    for (const level of [3, 2, 1]) aa.session.addBot(level);
+    ['smirk', 'bossman', 'slayclaus'].forEach((id, i) => aa.session.setCharacter(i, id));
+    aa.flow.launch('chaos-crew', { levels: 1, difficulty: 'normal', arena: 'ladder', startLevel: 3 });
+  });
+  await page.waitForFunction(key => (window as any).__AA__.game.scene.getScene(key)?.phase === 'playing', KEY);
+  const heroes = await page.evaluate(key => {
+    const sc = (window as any).__AA__.game.scene.getScene(key);
+    return sc.players.map((p: any) => p.characterId);
+  }, KEY);
+  expect(heroes).toEqual(['smirk', 'bossman', 'slayclaus']);
+  await advance(page, 'busy');
+  await shot(page, 'no_art_heroes');
+  expect(errors).toEqual([]);
+});
+
+const REVIEW = 'art_src/review/u3/chaos-crew';
+/** Review shots are named `<TAG>_<shot>.png`, so before/after pairs sit side by side. */
+const TAG = 'after';
+async function review(page: Page, name: string): Promise<void> {
+  await page.locator('canvas').screenshot({ path: `${REVIEW}/${TAG}_${name}.png` });
+}
+
+test('starts at the last ladder level (two bouncers, lasers) and records it as finished', async ({ page }) => {
+  test.setTimeout(240_000);
+  const errors = await start(page, false, 3, 'ladder', { startLevel: 12 });
+  await advance(page, 'calm');
+  const plan = await page.evaluate(key => {
+    const s: ChaosState = (window as any).__AA__.game.scene.getScene(key).sim.state;
+    return { ...s.plan, levelCount: s.levelCount, bouncers: s.bouncers.length, lasers: s.obstacles.filter(o => o.sprite === 'laser').length };
+  }, KEY);
+  // "Levels 3" from level 12 is clamped at the end of the ladder.
+  expect(plan).toMatchObject({ ladderLevel: 12, ladderId: 'cc_12', arena: 'volcano_lair', levelCount: 1, bouncers: 2, lasers: 2 });
+  await review(page, 'l12_last_dance_intro');
+  await advance(page, 'busy');
+  await review(page, 'l12_last_dance_play');
+  await advance(page, 'card');
+  await review(page, 'l12_last_dance_card');
+  await finish(page, 4);
+  const saved = await page.evaluate(() => localStorage.getItem('action-arcade.progress.v1') ?? '');
+  expect(saved).toContain('cc_12');
+  expect(errors).toEqual([]);
+});
+
+test('review shots: level 1 and every story map', async ({ page }) => {
+  test.setTimeout(300_000);
+  const errors: string[] = [];
+  const maps: [level: number, name: string, extra?: Moment][] = [
+    [1, 'l01_first_dance'],
+    [4, 'l04_nakatomato'],
+    [6, 'l06_doomas_manor', 'dark'],
+    [8, 'l08_incontinental'],
+    [9, 'l09_volcano_lair'],
+  ];
+  for (const [level, name, extra] of maps) {
+    errors.push(...(await start(page, false, 1, 'ladder', { startLevel: level })));
+    const ladder = await page.evaluate(key => (window as any).__AA__.game.scene.getScene(key).sim.state.plan.ladderLevel, KEY);
+    expect(ladder).toBe(level);
+    await advance(page, 'calm');
+    if (level === 1) await review(page, name + '_intro');
+    await advance(page, 'busy');
+    await review(page, name + '_play');
+    if (extra) {
+      await advance(page, extra);
+      await review(page, name + '_' + extra);
+    }
+  }
   expect(errors).toEqual([]);
 });

@@ -3,16 +3,19 @@
  * knockback (GAME_DESIGN 6.3 formula), hit-stun with combo decay, status effects.
  */
 import {
-  CHARGE_DAMAGE_MUL, CHARGE_KB_MUL, CLASH_MARGIN, COMBO_DECAY, COMBO_DECAY_MIN, DM_FIXED_PERCENT, HITSTUN_CAP,
-  HITSTUN_FACTOR, KB_SPEED, SAME_MOVE_CHAIN, SHIELD_MAX, STATUS_CAPS, STRONG_DAMAGE, STRONG_KB_BASE, STUN_CHAIN_MAX,
-  TUMBLE_KB,
+  BLOCKSTUN_BASE, BLOCKSTUN_PER_DMG, CHARGE_DAMAGE_MUL, CHARGE_KB_MUL, CHIP_SPECIAL, CLASH_MARGIN, COMBO_DECAY,
+  COMBO_DECAY_MIN, COMBO_SCALE_MIN, COMBO_SCALE_STEP, DM_FIXED_PERCENT, HITSTUN_CAP, HITSTUN_FACTOR, JUGGLE_MAX,
+  KB_SPEED, METER_DEALT, METER_TAKEN, NORMAL_HITSTUN_MIN, SAME_MOVE_CHAIN, STATUS_CAPS, STRONG_DAMAGE, STRONG_KB_BASE, STUN_CHAIN_MAX,
+  SUPER_MAX, TUMBLE_KB,
 } from './constants';
 import { clamp, type Ctx, hurtbox, inPlay, isInvuln, moveOf, phaseOf, sign, worldBox } from './ctx';
 import { endMove, leaveGround, refreshOnHit, releaseGrab, setAct, startMove } from './fighter';
+import { canFinish, startFinish } from './finisher';
 import { dropItem } from './items';
 import { koFighter } from './match';
+import { dirOf } from './motion';
 import { overlapsSolid, rectGap, rectsOverlap } from './physics';
-import type { FighterState, HitboxDef, HitDef, HitStrength, PhaseDef, Rect, StatusDef } from './types';
+import type { FighterState, HitboxDef, HitDef, HitLevel, HitStrength, PhaseDef, Rect, StatusDef } from './types';
 
 export const NEVER = 1e9;
 
@@ -33,22 +36,64 @@ export function hitstunFor(kb: number, combo: number, sameMove: number): number 
   return Math.max(1, Math.round(t));
 }
 
-/** Adds damage (Knockout %) or removes HP (Deathmatch). Defeats at 0 HP. */
+/**
+ * Health mode: heavier heroes take less damage, lighter ones more (weight 85 / 100 / 118 takes
+ * x1.12 / x1 / x0.86). Without it weight means nothing in Health mode (knockback is fixed) and the
+ * fast light heroes won most fights.
+ */
+export function healthToughness(mode: string, weight: number): number {
+  return mode === 'deathmatch' ? 1 + (0.8 * (100 - weight)) / 100 : 1;
+}
+
+/** Combo damage scaling: hits 1-2 full, then less per hit (never below COMBO_SCALE_MIN). */
+export function comboScale(combo: number): number {
+  return Math.max(COMBO_SCALE_MIN, 1 - COMBO_SCALE_STEP * Math.max(0, combo - 2));
+}
+
+/** v2 block rule: lows need a crouch block, overheads a standing block, unblockable beats both. */
+export function blocks(level: HitLevel | undefined, crouching: boolean): boolean {
+  switch (level ?? 'mid') {
+    case 'low': return crouching;
+    case 'overhead': return !crouching;
+    case 'unblockable': return false;
+    default: return true;
+  }
+}
+
+function gainMeter(ctx: Ctx, f: FighterState, amount: number): void {
+  if (amount <= 0 || f.eliminated) return;
+  const before = f.meter;
+  f.meter = Math.min(SUPER_MAX, f.meter + amount * ctx.kits[f.index].mods.meterMul);
+  if (before < SUPER_MAX && f.meter >= SUPER_MAX) ctx.events.push({ type: 'meterFull', player: f.index });
+}
+
+/** Adds damage (Knockout %) or removes HP (Health). 0 HP is out, or opens the finisher window. */
 export function dealDamage(ctx: Ctx, v: FighterState, dmg: number, by: number): void {
   const s = ctx.state;
   if (s.settings.mode === 'deathmatch') v.hp = Math.max(0, Math.round((v.hp - dmg) * 10) / 10);
   else v.damage = Math.min(999, Math.round((v.damage + dmg) * 10) / 10);
   v.stats.damageTaken += dmg;
-  if (by >= 0 && by !== v.index) s.fighters[by].stats.damageDealt += dmg;
-  if (s.settings.mode === 'deathmatch' && v.hp <= 0 && inPlay(v) && !v.eliminated) koFighter(ctx, v, null);
+  // super meter: from damage dealt and taken (never from a super's own hits)
+  const a = by >= 0 && by !== v.index ? s.fighters[by] : null;
+  const fromSuper = !!a && moveOf(ctx, a)?.kind === 'super';
+  if (!fromSuper) {
+    gainMeter(ctx, v, dmg * METER_TAKEN);
+    if (a) gainMeter(ctx, a, dmg * METER_DEALT);
+  }
+  if (a) a.stats.damageDealt += dmg;
+  if (s.settings.mode === 'deathmatch' && v.hp <= 0 && inPlay(v) && !v.eliminated && v.act !== 'dazed') {
+    if (canFinish(ctx, v)) startFinish(ctx, v);
+    else koFighter(ctx, v, null);
+  }
 }
 
+/** A strong overhead (breaksShield) on a block: short stun, no damage. */
 export function shieldBreak(ctx: Ctx, v: FighterState): void {
   setAct(v, 'shieldbreak');
-  v.shieldHp = 0;
   v.shieldStun = 0;
-  if (v.grounded) { v.vy = -6; leaveGround(v); }
-  ctx.events.push({ type: 'shieldBreak', victim: v.index, x: v.x, y: v.y - 30 });
+  v.crouching = false;
+  if (v.grounded) { v.vy = -4; leaveGround(v); }
+  ctx.events.push({ type: 'guardCrush', victim: v.index, x: v.x, y: v.y - 30 });
   ctx.events.push({ type: 'voice', player: v.index, event: 'surprise' });
 }
 
@@ -104,26 +149,33 @@ export function applyHit(ctx: Ctx, attacker: number, v: FighterState, h: HitDef,
     ctx.events.push({ type: 'bubblePop', player: v.index, x: v.x, y: v.y - 30 });
     return 'bubble';
   }
-  if (v.act === 'shield') {
+  if (v.act === 'shield' && blocks(h.level, v.crouching)) {
+    if (a) a.moveHit = true;
     if (h.breaksShield) {
       shieldBreak(ctx, v);
       if (a && melee) a.hitstop = 6;
       return 'shield';
     }
-    const sd = (h.shieldDmg ?? h.damage * 1.2 + 2) * (opts.dmgMul ?? 1);
-    v.shieldHp -= sd;
-    v.shieldStun = Math.round(4 + h.damage * 0.6);
-    v.vx = dir * Math.min(6, 1 + h.damage * 0.25);
+    const kind = a && melee ? ctx.kits[a.index].moves[move]?.kind ?? 'special' : 'special';
+    const base = (opts.dmgMul ?? 1) * h.damage * healthToughness(s.settings.mode, ctx.kits[v.index].stats.weight);
+    let chip = h.chip ?? (kind === 'normal' || kind === 'signature' || kind === 'throw' ? 0 : base * CHIP_SPECIAL);
+    // chip never finishes a hero off
+    if (s.settings.mode === 'deathmatch') chip = Math.min(chip, Math.max(0, v.hp - 1));
+    chip = Math.round(chip * 10) / 10;
+    v.shieldStun = Math.round(BLOCKSTUN_BASE + h.damage * BLOCKSTUN_PER_DMG);
+    v.lvx = dir * Math.min(5, 1 + h.damage * 0.22);
     if (a && melee) { a.hitstop = 3; v.hitstop = 3; }
-    ctx.events.push({ type: 'shieldHit', attacker, victim: v.index, x: srcX, y: srcY, shieldHp: Math.max(0, v.shieldHp) });
-    if (v.shieldHp <= 0) shieldBreak(ctx, v);
+    ctx.events.push({ type: 'block', attacker, victim: v.index, x: srcX, y: srcY, chip, crouching: v.crouching });
+    if (chip > 0) dealDamage(ctx, v, chip, attacker);
     return 'shield';
   }
 
-  const dmgMul = (opts.dmgMul ?? 1) * CHARGE_DAMAGE_MUL[chargeLevel];
+  const inStun0 = v.act === 'hitstun' || v.act === 'tumble' || v.act === 'stunned' || v.act === 'grabbed' || v.act === 'shieldbreak';
+  const st = ctx.kits[v.index].stats;
+  const dmgMul = (opts.dmgMul ?? 1) * CHARGE_DAMAGE_MUL[chargeLevel] * comboScale(inStun0 ? v.comboCount + 1 : 1)
+    * healthToughness(s.settings.mode, st.weight);
   const dmg = Math.round(h.damage * dmgMul * 10) / 10;
   if (a) a.moveHit = true;
-  const st = ctx.kits[v.index].stats;
 
   const armored = (vp?.armor !== undefined && dmg <= vp.armor) || (v.armorT > 0 && dmg <= v.armorPower);
   if (armored) {
@@ -138,8 +190,11 @@ export function applyHit(ctx: Ctx, attacker: number, v: FighterState, h: HitDef,
   }
 
   // combo bookkeeping (counts every hit landed while the victim cannot act)
-  const inStun = v.act === 'hitstun' || v.act === 'tumble' || v.act === 'stunned' || v.act === 'grabbed' || v.act === 'shieldbreak';
+  const inStun = inStun0;
   v.comboCount = inStun ? v.comboCount + 1 : 1;
+  // juggle limit: airborne hits in one combo
+  v.juggle = !v.grounded ? (inStun ? v.juggle + 1 : 1) : inStun ? v.juggle : 0;
+  if (v.juggle >= JUGGLE_MAX) v.juggleLock = true;
   v.comboBy = attacker;
   const key = `${attacker}:${move}:${entity}`;
   v.sameMoveCount = inStun && v.sameMoveKey === key ? v.sameMoveCount + 1 : 1;
@@ -152,7 +207,11 @@ export function applyHit(ctx: Ctx, attacker: number, v: FighterState, h: HitDef,
 
   const pctAfter = s.settings.mode === 'deathmatch' ? DM_FIXED_PERCENT : Math.min(999, v.damage + dmg);
   const kb = knockback(h, pctAfter, st.weight, CHARGE_KB_MUL[chargeLevel]);
-  const hitstun = hitstunFor(kb, v.comboCount, v.sameMoveCount);
+  let hitstun = hitstunFor(kb, v.comboCount, v.sameMoveCount);
+  if (a && melee && v.grounded && v.sameMoveCount <= SAME_MOVE_CHAIN) {
+    const kind = ctx.kits[a.index].moves[move]?.kind;
+    if (kind === 'normal' || kind === 'signature') hitstun = Math.max(hitstun, NORMAL_HITSTUN_MIN);
+  }
   let phi = dir > 0 ? -h.angle : 180 + h.angle;
   let speed = kb * KB_SPEED;
   if (v.grounded && Math.sin((phi * Math.PI) / 180) > 0.05) {
@@ -173,7 +232,8 @@ export function applyHit(ctx: Ctx, attacker: number, v: FighterState, h: HitDef,
   setAct(v, 'hitstun');
   v.hitstun = hitstun;
   v.tumbleKb = kb >= TUMBLE_KB;
-  v.pend = { speed, angle: phi, hitstun, tumble: kb >= TUMBLE_KB };
+  v.pend = { speed, angle: phi, hitstun, tumble: kb >= TUMBLE_KB, knockdown: !!h.knockdown };
+  v.crouching = false;
   v.hitstop = hs;
   v.flashT = 3;
   v.fastFall = false;
@@ -194,15 +254,22 @@ export function applyHit(ctx: Ctx, attacker: number, v: FighterState, h: HitDef,
   return 'hit';
 }
 
+const THROWABLE = new Set(['idle', 'run', 'crouch', 'shield', 'land', 'attack', 'roll']);
+
 function tryGrab(ctx: Ctx, a: FighterState, v: FighterState): boolean {
   if (v.grabbedBy >= 0 || v.grabbing >= 0 || v.act === 'grabbed') return false;
   const m = moveOf(ctx, a);
   if (!m?.onGrab) return false;
+  // a plain throw (L1) only takes grounded rivals who are not already in a combo
+  if (m.kind === 'throw' && (!v.grounded || !THROWABLE.has(v.act))) return false;
+  const inp = ctx.inputs[a.index];
+  const back = !!m.onGrabBack && !!inp && [1, 4, 7].includes(dirOf(inp.moveX, inp.moveY, a.facing));
   if (v.act === 'attack') endMove(ctx, v);
   if (v.heldItem >= 0) dropItem(ctx, v);
   setAct(v, 'grabbed');
   v.pend = null;
-  startMove(ctx, a, m.onGrab);
+  v.crouching = false;
+  startMove(ctx, a, back ? m.onGrabBack! : m.onGrab);
   // link after startMove, which drops any previous hold
   v.grabbedBy = a.index;
   a.grabbing = v.index;

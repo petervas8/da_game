@@ -196,3 +196,87 @@ test('three heats restart cleanly and retain seat numbers in high contrast', asy
   expect(count).toBeLessThanOrEqual(2);
   expect(errors).toEqual([]);
 });
+
+// ---- Update 2: the ladder --------------------------------------------------------------------------
+
+async function reviewShot(page: Page, name: string): Promise<void> {
+  await page.locator('canvas').screenshot({ path: `art_src/review/u2/bridge-brawl/${name}.png` });
+}
+
+async function startLadder(page: Page, startLevel: number, opts: { human?: boolean; levels?: number; steps?: number } = {}): Promise<string[]> {
+  const errors = await boot(page);
+  await page.evaluate(({ startLevel, human, levels, steps }) => {
+    const aa = (window as any).__AA__;
+    if (human) {
+      (window as any).__pad = aa.input.addVirtualDevice('virt0');
+      aa.session.join('virt0');
+    } else {
+      aa.session.addBot(3);
+      aa.session.addBot(2);
+    }
+    aa.flow.launch('bridge-brawl', { levels, steps, arena: 'by_level', startLevel });
+  }, { startLevel, human: opts.human ?? false, levels: opts.levels ?? 1, steps: opts.steps ?? 8 });
+  await waitPhase(page, 'playing');
+  return errors;
+}
+
+const LADDER_SHOTS: { level: number; id: string; map: string; layout: string }[] = [
+  { level: 1, id: 'bb_01', map: 'canyon', layout: 'bb_plain' },
+  { level: 4, id: 'bb_04', map: 'nakatomato', layout: 'nakatomato_roofs' },
+  { level: 7, id: 'bb_07', map: 'nostromop', layout: 'nostromop_gangway' },
+  { level: 9, id: 'bb_09', map: 'nakatomato', layout: 'nakatomato_elevator' },
+  { level: 10, id: 'bb_10', map: 'thunderdump', layout: 'thunderdump_drums' },
+  { level: 11, id: 'bb_11', map: 'volcano_lair', layout: 'volcano_drone' },
+  { level: 12, id: 'bb_12', map: 'volcano_lair', layout: 'volcano_core' },
+];
+
+for (const row of LADDER_SHOTS) {
+  test(`ladder level ${row.level} (${row.layout}) starts from the start level and renders`, async ({ page }) => {
+    const errors = await startLadder(page, row.level);
+    const info = await page.evaluate((k) => {
+      const s: BridgeState = (window as any).__AA__.game.scene.getScene(k).sim.state;
+      return {
+        id: s.ladderId, arena: s.arena, layout: s.layoutId, total: s.ladderTotal, levels: s.levels,
+        wide: s.players[0].paddle.baseH, drones: s.drones.length, movers: s.movers.length, bumpers: s.bumpers.length,
+      };
+    }, KEY);
+    expect(info).toMatchObject({ id: row.id, arena: row.map, layout: row.layout, total: 12, levels: 1 });
+    expect(info.wide).toBe(row.level <= 3 ? 108 : 72);
+    expect(info.drones).toBe(row.level >= 11 ? 1 : 0);
+    expect(info.movers > 0).toBe(row.level === 9 || row.level === 12);
+    // the level banner is up; look at it, then at the rally
+    await page.waitForTimeout(400);
+    await reviewShot(page, `L${String(row.level).padStart(2, '0')}_${row.layout}_banner`);
+    await page.waitForTimeout(2200);
+    await advance(page, 'rally');
+    await reviewShot(page, `L${String(row.level).padStart(2, '0')}_${row.layout}_rally`);
+    if (row.level === 12) {
+      // the finale plays all the way through with the drone and the sliding bands
+      await advance(page, 'finished');
+      await results(page, 2);
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+test('a human plays level 3 and the finished level is saved (next start = level 4)', async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await startLadder(page, 3, { human: true, steps: 6 });
+  await page.evaluate(() => (window as any).__pad.setMove(0, 0.5));
+  await advance(page, 'levelEnd');
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('action-arcade.progress.v1') ?? '{}'));
+  expect(saved.games['bridge-brawl'].last).toBe('bb_03');
+  expect(saved.games['bridge-brawl'].finished).toContain('bb_03');
+  await advance(page, 'card');
+  await page.waitForFunction((k) => (window as any).__AA__.game.scene.getScene(k).card?.revealed === 7, KEY);
+  await reviewShot(page, 'card_ladder_title');
+  expect(errors).toEqual([]);
+});
+
+test('a CPU-only match does not touch the saved progress', async ({ page }) => {
+  const errors = await startLadder(page, 2, { steps: 6 });
+  await advance(page, 'levelEnd');
+  const saved = await page.evaluate(() => localStorage.getItem('action-arcade.progress.v1'));
+  expect(saved === null || !JSON.parse(saved).games?.['bridge-brawl']).toBe(true);
+  expect(errors).toEqual([]);
+});

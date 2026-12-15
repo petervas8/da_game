@@ -26,8 +26,8 @@ it('Bulldog chooses the nearest walker by route and Ambusher cuts off the track 
 it.each([['easy', 0.85], ['normal', 0.95], ['hard', 1.03]] as const)(
   'uses the specified %s speed', (difficulty, fraction) => {
     const sim = createMazeSim({ settings: { difficulty }, seed: 1, players: 2 });
-    expect(sim.state.guardSpeed).toBeCloseTo(2.5 * fraction);
-    expect(sim.state.droneSpeed).toBeCloseTo(1.75);
+    expect(sim.state.guardSpeed).toBeCloseTo(2 * fraction);
+    expect(sim.state.droneSpeed).toBeCloseTo(1.4);
   },
 );
 
@@ -46,7 +46,7 @@ it('Hawk-Eye locks its aim and sweeps straight over walls and crates, then hover
   expect(drone).toMatchObject({ mode: 'sweep', targetPlayer: 0, aimX: centre(9), aimY: centre(3) });
   h.y = centre(1);
   const crossed = new Set<number>();
-  for (let i = 0; i < 192; i++) {
+  for (let i = 0; i < 160; i++) {
     sim.step([]);
     expect(drone.y).toBe(centre(3));
     crossed.add(tileOf(drone.x));

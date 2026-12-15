@@ -21,6 +21,25 @@ describe('grid navigation', () => {
     expect(gridMove(2, 'up', 5, 20)).toBe(17);
     expect(gridMove(17, 'down', 5, 20)).toBe(2);
   });
+  it('reaches every one of the 23 heroes on the 6-column grid and never lands on the spare cell', () => {
+    const COLS = 6;
+    const N = 23;
+    const seen = new Set<number>([0]);
+    // walk right along every row, then down every column
+    for (let start = 0; start < N; start += COLS) {
+      let i = start;
+      const rowLen = Math.min(COLS, N - start); // the last row has 5 heroes
+      for (let k = 0; k < rowLen; k++) { i = gridMove(i, 'right', COLS, N); seen.add(i); }
+      expect(i).toBe(start); // a full lap of the row returns to its start
+    }
+    for (let col = 0; col < COLS; col++) {
+      let i = col;
+      for (let k = 0; k < 5; k++) { i = gridMove(i, 'down', COLS, N); seen.add(i); expect(i).toBeLessThan(N); }
+    }
+    expect(seen.size).toBe(N);
+    expect(gridMove(22, 'right', COLS, N)).toBe(18); // the last row has 5 heroes: it wraps inside them
+    expect(gridMove(17, 'down', COLS, N)).toBe(5);   // column 5 has no hero on row 4: skip to the top
+  });
   it('skips a missing cell on a short last row', () => {
     expect(gridMove(4, 'down', 5, 8)).toBe(4 % 5);
     expect(gridMove(2, 'down', 3, 5)).toBe(2);

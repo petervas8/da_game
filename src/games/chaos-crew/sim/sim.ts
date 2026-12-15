@@ -1,8 +1,9 @@
 import type { GameSim, InputFrame, Placement, SettingValue } from '@/core/contracts';
 import { Rng } from '@/core/rng';
-import { ARENAS, ARENA_IDS } from '../data/arenas';
+import { levelsToPlay, startLevelFrom } from '@/core/progress/ladder';
+import { ARENA_IDS, ARENAS, PICKABLE_ARENAS } from '../data/arenas';
 import { GUEST_TYPES } from '../data/guests';
-import { isDifficulty, levelNumbers, populationTarget, type Difficulty } from '../data/levels';
+import { CHAOS_LADDER, isDifficulty, LEVELS, levelNumbers, populationTarget, type Difficulty } from '../data/levels';
 import { FIELD, TUNING } from '../data/tuning';
 import type { Ctx } from './ctx';
 import { directorStep, fillInitial, updateDancers } from './dancers';
@@ -19,6 +20,7 @@ import {
   steerLeader,
   tickLeaderTimers,
 } from './leaders';
+import { setupMechanics, updateBouncers, updateLightAndSpot, updateMechanics } from './mechanics';
 import { ageFollowers, pathTrim } from './path';
 import { scheduleFirstPickup, updatePickups } from './pickups';
 import { buildCard } from './scoring';
@@ -34,25 +36,40 @@ export interface ChaosConfig {
 }
 
 export interface ChaosSim extends GameSim<ChaosState, ChaosEvent> {
-  /** Parsed settings actually used. */
-  readonly options: { levels: number; difficulty: Difficulty; arena: string };
+  /** Parsed settings actually used. `levels` is the number of levels this match plays. */
+  readonly options: { levels: number; difficulty: Difficulty; arena: string; startLevel: number };
 }
 
-function parseOptions(settings: Record<string, SettingValue>): { levels: number; difficulty: Difficulty; arena: string } {
+type Options = ChaosSim['options'];
+
+/**
+ * Settings -> options. The ladder decides which levels play: `startLevel` (1-based, from the
+ * "Start at level" setting) and then `levels` in a row, clamped at the end of the ladder.
+ */
+function parseOptions(settings: Record<string, SettingValue>): Options {
   const lv = Number(settings.levels);
-  const levels = Number.isFinite(lv) && lv >= 1 ? Math.min(9, Math.floor(lv)) : 3;
+  const count = Number.isFinite(lv) && lv >= 1 ? Math.min(LEVELS.length, Math.floor(lv)) : 3;
+  const startLevel = startLevelFrom(settings, LEVELS.length);
+  const levels = levelsToPlay(CHAOS_LADDER, startLevel, count).length;
   const difficulty: Difficulty = isDifficulty(settings.difficulty) ? settings.difficulty : 'normal';
-  const a = String(settings.arena ?? 'random');
-  const arena = a === 'random' || (ARENA_IDS as readonly string[]).includes(a) ? a : 'random';
-  return { levels, difficulty, arena };
+  const a = String(settings.arena ?? 'ladder');
+  const arena = a === 'random' || a === 'ladder' || (ARENA_IDS as readonly string[]).includes(a) ? a : 'ladder';
+  return { levels, difficulty, arena, startLevel };
 }
 
-/** Arena order for the match: random = shuffled rounds of all three, never the same twice in a row. */
-function buildArenaOrder(c: Ctx, levels: number, arena: string): ArenaId[] {
-  if (arena !== 'random') return Array.from({ length: levels }, () => arena as ArenaId);
+/**
+ * Arena order for the match. 'ladder' = each level's own map; random = shuffled rounds of every
+ * pickable arena, never the same twice in a row; anything else pins one arena.
+ */
+function buildArenaOrder(c: Ctx, opts: Options): ArenaId[] {
+  const levels = opts.levels;
+  if (opts.arena === 'ladder') {
+    return Array.from({ length: levels }, (_, i) => LEVELS[opts.startLevel - 1 + i].arena);
+  }
+  if (opts.arena !== 'random') return Array.from({ length: levels }, () => opts.arena as ArenaId);
   const order: ArenaId[] = [];
   while (order.length < levels) {
-    const round = c.rng.shuffle([...ARENA_IDS]);
+    const round = c.rng.shuffle([...PICKABLE_ARENAS]);
     if (order.length > 0 && round[0] === order[order.length - 1]) round.push(round.shift() as ArenaId);
     order.push(...round);
   }
@@ -70,7 +87,20 @@ export function createChaosSim(config: ChaosConfig): ChaosSim {
     phaseTick: 0,
     level: 1,
     levelCount: opts.levels,
-    plan: { level: 1, arena: 'wedding_hall', bonus: false, vip: 'waiter', quota: 0, hearts: 30, population: 20 },
+    plan: {
+      level: 1,
+      ladderLevel: 1,
+      ladderId: LEVELS[0].id,
+      arena: 'wedding_hall',
+      bonus: false,
+      vip: 'waiter',
+      quota: 0,
+      hearts: 30,
+      population: 20,
+      powerups: true,
+      specials: true,
+      bouncers: 0,
+    },
     playerCount: players,
     field: { ...FIELD },
     obstacles: [],
@@ -97,6 +127,10 @@ export function createChaosSim(config: ChaosConfig): ChaosSim {
     ready: new Array<boolean>(players).fill(false),
     runFailed: false,
     arenaOrder: [],
+    ladderOrder: [],
+    bouncers: [],
+    light: 1,
+    spotlight: null,
   };
 
   const c: Ctx = {
@@ -109,14 +143,18 @@ export function createChaosSim(config: ChaosConfig): ChaosSim {
     nextId: 1,
     directorCooldown: 0,
     pickupTimer: 0,
+    elevatorTimer: 0,
   };
-  state.arenaOrder = buildArenaOrder(c, opts.levels, opts.arena);
+  state.arenaOrder = buildArenaOrder(c, opts);
+  state.ladderOrder = Array.from({ length: opts.levels }, (_, i) => opts.startLevel + i);
 
   let lastVip: GuestType | null = null;
 
   function startLevel(level: number): void {
-    const nums = levelNumbers(level, players, opts.difficulty);
-    const arenaId = state.arenaOrder[level - 1] ?? 'wedding_hall';
+    const ladderLevel = state.ladderOrder[level - 1] ?? 1;
+    const row = LEVELS[ladderLevel - 1];
+    const nums = levelNumbers(row, players, opts.difficulty);
+    const arenaId = state.arenaOrder[level - 1] ?? row.arena;
     let vip: GuestType;
     do {
       vip = c.rng.pick(GUEST_TYPES);
@@ -124,12 +162,17 @@ export function createChaosSim(config: ChaosConfig): ChaosSim {
     lastVip = vip;
     const plan: LevelPlan = {
       level,
+      ladderLevel,
+      ladderId: row.id,
       arena: arenaId,
       bonus: nums.bonus,
       vip,
       quota: nums.quota,
       hearts: nums.hearts,
       population: populationTarget(players, nums.bonus, opts.difficulty),
+      powerups: row.powerups,
+      specials: row.specials,
+      bouncers: row.bouncers,
     };
     c.arena = ARENAS[arenaId];
     state.level = level;
@@ -150,6 +193,7 @@ export function createChaosSim(config: ChaosConfig): ChaosSim {
     state.cards = [];
     state.ready.fill(false);
     c.directorCooldown = 0;
+    setupMechanics(c);
     scheduleFirstPickup(c);
     fillInitial(c);
     setPhase('intro');
@@ -202,6 +246,8 @@ export function createChaosSim(config: ChaosConfig): ChaosSim {
     state.playTick++;
     state.levelTick++;
     updateObstacles(state.obstacles, c.arena, state.levelTick);
+    updateBouncers(c);
+    updateLightAndSpot(c, true);
 
     for (const l of state.leaders) {
       tickLeaderTimers(c, l);
@@ -217,6 +263,7 @@ export function createChaosSim(config: ChaosConfig): ChaosSim {
 
     updateDancers(c);
     directorStep(c);
+    updateMechanics(c);
     catchDancers(c);
 
     for (const l of state.leaders) {
@@ -257,6 +304,7 @@ export function createChaosSim(config: ChaosConfig): ChaosSim {
       case 'intro': {
         state.levelTick++;
         updateObstacles(state.obstacles, c.arena, state.levelTick);
+        updateLightAndSpot(c, false);
         updateDancers(c);
         directorStep(c);
         if (state.phaseTick >= TUNING.introTicks) {

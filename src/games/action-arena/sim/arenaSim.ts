@@ -5,8 +5,10 @@
  * melee hits -> entity hits -> KOs/respawns -> timer -> end check -> animation hints.
  */
 import { type GameSim, type InputFrame, type Placement, type SettingValue } from '@/core/contracts';
+import { startLevelFrom } from '@/core/progress/ladder';
 import { Rng } from '@/core/rng';
 import { ARENA_IDS, getArena } from '../data/arenas';
+import { ARENA_LADDER } from '../data/ladder';
 import { getKit } from '../kits';
 import { ENTRANCE_TICKS } from './constants';
 import { resolveMelee } from './combat';
@@ -17,7 +19,8 @@ import { createHazard, stepHazard, volleyEntity } from './hazards';
 import { createCrane, ITEM_ENTITIES, stepItems } from './items';
 import { checkLastStanding, computePlacements, stepKos, stepSuddenDeath, timeUp } from './match';
 import { createPlatforms, stepPlatforms } from './stage';
-import type { ArenaDef, ArenaEvent, ArenaSettings, ArenaState, EntityDef, KitDef } from './types';
+import { noFinish, stepFinish } from './finisher';
+import type { ArenaDef, ArenaEvent, ArenaRules, ArenaSettings, ArenaState, EntityDef, KitDef } from './types';
 
 export interface ArenaPlayerConfig {
   /** Hero / kit id. Unknown ids use the default kit. */
@@ -30,6 +33,8 @@ export interface ArenaPlayerConfig {
 
 export interface ArenaSimConfig {
   players: ArenaPlayerConfig[];
+  /** Training hook: switches the sim reads every tick (see README "Training hook"). */
+  rules?: Partial<ArenaRules>;
   settings?: Record<string, SettingValue>;
   seed: number;
   /** Ticks of entrance pose before fighters can act (default 30). */
@@ -41,6 +46,8 @@ export interface ArenaSimConfig {
 export type ArenaSim = GameSim<ArenaState, ArenaEvent> & {
   /** Kit per sim player, for the scene and bots. */
   readonly kits: readonly KitDef[];
+  /** Training hook: the live rule switches (same object as state.rules; change fields between steps). */
+  readonly rules: ArenaRules;
 };
 
 const str = (v: SettingValue | undefined, d: string): string => (v === undefined ? d : String(v));
@@ -49,21 +56,42 @@ const num = (v: SettingValue | undefined, d: number): number => {
   return Number.isFinite(n) ? n : d;
 };
 
-/** Reads the MatchSettings record (ids from def.ts) into typed settings. 'random' arena uses the rng. */
+/**
+ * Reads the MatchSettings record (ids from def.ts) into typed settings.
+ * Arena "By level" plays the ladder level `startLevel` (stage, hazard on/off, items, hazard tempo). A
+ * missing `arena` key is the old default, 'random', so older callers and tests keep their behaviour.
+ * Items and Hazards set to "By level" follow the ladder level while the arena is "By level", and fall
+ * back to the old defaults (Low items, hazards on) when an arena was picked by hand.
+ */
 export function resolveSettings(raw: Record<string, SettingValue> = {}, rng: Rng): ArenaSettings {
-  const mode = str(raw.mode, 'knockout') === 'deathmatch' ? 'deathmatch' : 'knockout';
+  // Health ('deathmatch') is the default since Arena v2; Knockout stays a setting
+  const mode = str(raw.mode, 'deathmatch') === 'knockout' ? 'knockout' : 'deathmatch';
   let arena = str(raw.arena, 'random');
-  if (!ARENA_IDS.includes(arena)) arena = rng.pick(ARENA_IDS);
-  const items = str(raw.items, 'low');
+  let row: (typeof ARENA_LADDER)[number] | undefined;
+  let ladderLevel = 0;
+  if (arena === 'by_level') {
+    ladderLevel = startLevelFrom(raw, ARENA_LADDER.length);
+    row = ARENA_LADDER[ladderLevel - 1];
+    arena = row.location;
+  } else if (!ARENA_IDS.includes(arena)) arena = rng.pick(ARENA_IDS);
+  const itemsRaw = str(raw.items, 'by_level');
+  const items = itemsRaw === 'off' || itemsRaw === 'high' || itemsRaw === 'low' ? itemsRaw : row?.items ?? 'low';
   const hz = raw.hazards;
+  const hazards = hz === undefined || hz === 'by_level'
+    ? row?.hazards ?? true
+    : hz === true || hz === 'true' || hz === 'on' || hz === 1;
   return {
     mode,
     lives: Math.max(1, Math.min(5, Math.round(num(raw.lives, 3)))),
     health: [100, 150, 200].includes(num(raw.health, 150)) ? num(raw.health, 150) : 150,
     timeLimit: Math.max(0, num(raw.timeLimit, 0)),
     arena,
-    items: items === 'off' || items === 'high' ? items : 'low',
-    hazards: hz === undefined ? true : hz === true || hz === 'true' || hz === 'on' || hz === 1,
+    items,
+    hazards,
+    ladderLevel,
+    ladderId: row?.id ?? '',
+    hazardTempo: row?.hazardTempo ?? 1,
+    easySpecials: raw.easySpecials === undefined ? true : raw.easySpecials === true || raw.easySpecials === 'true' || raw.easySpecials === 'on' || raw.easySpecials === 1,
   };
 }
 
@@ -100,8 +128,17 @@ export function createArenaSim(cfg: ArenaSimConfig): ArenaSim {
     outCount: 0,
     winner: -1,
     endReason: '',
+    freezeT: 0,
+    freezeBy: -1,
+    finish: noFinish(),
+    rules: {
+      refillHealth: cfg.rules?.refillHealth ?? kits.map(() => false),
+      meterFull: cfg.rules?.meterFull ?? kits.map(() => false),
+      infiniteAmmo: cfg.rules?.infiniteAmmo ?? kits.map(() => false),
+      noFinisher: cfg.rules?.noFinisher ?? false,
+    },
   };
-  state.hazard = createHazard(arena.hazard, settings.hazards, arena.hazard ? arena.hazard.interval[0] : 0, n);
+  state.hazard = createHazard(arena.hazard, settings.hazards, arena.hazard ? Math.round(arena.hazard.interval[0] * settings.hazardTempo) : 0, n);
 
   const ctx: Ctx = {
     state, arena, kits, rng, events: [], inputs: [],
@@ -127,6 +164,11 @@ export function createArenaSim(cfg: ArenaSimConfig): ArenaSim {
     const events: ArenaEvent[] = [];
     ctx.events = events;
     ctx.inputs = inputs;
+    // super freeze-frame: nothing moves while the portrait slides in
+    if (s.freezeT > 0) {
+      s.freezeT--;
+      return finish(events);
+    }
     s.tick++;
     s.phaseT++;
 
@@ -161,6 +203,10 @@ export function createArenaSim(cfg: ArenaSimConfig): ArenaSim {
       resolveMelee(ctx);
       resolveEntities(ctx);
     }
+    if (s.phase === 'finish') {
+      stepFinish(ctx);
+      if ((s.phase as string) === 'over') return finish(events);
+    }
     stepKos(ctx);
     if (s.phase === 'playing' && s.timeLeft > 0) {
       s.timeLeft--;
@@ -182,6 +228,7 @@ export function createArenaSim(cfg: ArenaSimConfig): ArenaSim {
   return {
     state,
     kits,
+    rules: state.rules,
     step,
     get over() { return state.phase === 'over'; },
     placements(): Placement[] {

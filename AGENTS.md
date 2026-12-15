@@ -1,6 +1,6 @@
 # AGENTS.md — how to work in this repo
 
-Action Arcade is a browser party game: six minigames, 20 parody action heroes, up to four local players.
+Action Arcade is a browser party game: six minigames, 23 parody action heroes, up to four local players.
 Read this file first. Then read the doc for your area.
 
 | Doc | Read it when |

@@ -1,0 +1,22 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/gate_nostromop_up_2.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "props/nostromop_gates.png",
+  "chroma": "magenta",
+  "size": [
+    48,
+    48
+  ],
+  "boxes": [
+    [
+      894,
+      147,
+      1279,
+      533
+    ]
+  ],
+  "turns": [
+    0
+  ]
+}

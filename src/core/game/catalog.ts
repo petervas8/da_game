@@ -4,6 +4,7 @@
  * (that would create import cycles: registry -> game -> MatchScene -> registry).
  */
 import type { GameId, MinigameDef, SettingValue } from '@/core/contracts';
+import { isValidStartLevel, START_LEVEL_KEY } from '@/core/progress/ladder';
 
 const defs = new Map<GameId, MinigameDef>();
 
@@ -36,5 +37,10 @@ export function resolveSettings(
     const valid = v !== undefined && s.choices.some((c) => c.value === v);
     out[s.id] = valid ? (v as SettingValue) : s.default;
   }
+  // The ladder start level is not a SettingDef (its choices come from def.ladder), so keep it here
+  // when valid. Key and rules: src/core/progress (UPDATE_2 section 1).
+  const len = def.ladder?.length ?? 0;
+  const start = given?.[START_LEVEL_KEY];
+  if (len > 0 && isValidStartLevel(start, len)) out[START_LEVEL_KEY] = start;
   return out;
 }

@@ -1,0 +1,11 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/portrait_doomas_manor.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "path": "props/doomas_manor.png",
+  "chroma": "green",
+  "boxes": [
+    [38, 732, 321, 1074]
+  ],
+  "size": [48, 48]
+}

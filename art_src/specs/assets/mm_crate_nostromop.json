@@ -1,0 +1,19 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/crate_nostromop.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "props/nostromop.png",
+  "chroma": "magenta",
+  "size": [
+    48,
+    48
+  ],
+  "boxes": [
+    [
+      72,
+      388,
+      293,
+      602
+    ]
+  ]
+}

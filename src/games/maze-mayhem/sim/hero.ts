@@ -1,7 +1,8 @@
 import type { InputFrame } from '@/core/contracts';
 import { tryPush } from './crates';
-import { centre, clamp, DX, DY, inBounds, isHorizontal, isOppositeOrSame, OPPOSITE, tileOf } from './maze';
-import { collectAt } from './tools';
+import { centre, clamp, dirBetween, DX, DY, inBounds, isHorizontal, isOppositeOrSame, OPPOSITE, tileOf } from './maze';
+import { TILE } from '../data/tuning';
+import { collectAt, inSmoke, isDangerous } from './tools';
 import type { Dir, HeroState } from './types';
 import { checkGate, type World } from './world';
 
@@ -29,6 +30,9 @@ export function newHero(index: number): HeroState {
     inPen: true,
     pushCooldown: 0,
     blockedCrate: -1,
+    ventLock: -1,
+    safe: false,
+    hidden: false,
     tracks: 0,
     fooled: 0,
     lured: 0,
@@ -83,6 +87,7 @@ export function heroCanEnter(w: World, h: HeroState, c: number, r: number): bool
   const i = r * g.cols + c;
   const k = g.tiles[i];
   if (k === 'path') return w.crateAt[i] < 0;
+  if (k === 'secret') return true;
   if (k === 'pen') return g.penOwner[i] === h.index;
   if (k === 'exit') return w.s.gateOpen;
   return false;
@@ -153,7 +158,9 @@ function moveHero(w: World, h: HeroState, inp: InputFrame | undefined): void {
   }
   h.dir = moveDir;
   h.moving = true;
-  advanceHero(w, h, t.heroSpeed);
+  const g = w.s.maze;
+  const slow = g.slow[tileOf(h.y) * g.cols + tileOf(h.x)];
+  advanceHero(w, h, slow ? t.heroSpeed * t.slimeSpeedMul : t.heroSpeed);
   afterHeroMove(w, h);
 }
 
@@ -193,11 +200,24 @@ function afterHeroMove(w: World, h: HeroState): void {
   const i = r * g.cols + c;
   const kind = g.tiles[i];
   h.inPen = kind === 'pen';
+  h.safe = g.safe[i];
+  h.hidden = inSmoke(w, i);
+  if (h.ventLock !== i) h.ventLock = -1;
   if (kind === 'exit') {
     heroExit(w, h);
     return;
   }
   if (kind !== 'path') return;
+  stampAndCollect(w, h, c, r);
+  const partner = g.ventPair[i];
+  if (partner >= 0 && h.ventLock !== i && Math.abs(h.x - centre(c)) < 0.01 && Math.abs(h.y - centre(r)) < 0.01) {
+    crawlThroughVent(w, h, c, r, partner);
+  }
+}
+
+function stampAndCollect(w: World, h: HeroState, c: number, r: number): void {
+  const s = w.s;
+  const i = r * s.maze.cols + c;
   if (s.stamps[i] < 0 && w.crateAt[i] < 0) {
     s.stamps[i] = h.index;
     h.tracks++;
@@ -206,6 +226,35 @@ function afterHeroMove(w: World, h: HeroState): void {
     checkGate(w);
   }
   collectAt(w, h, c, r);
+}
+
+/**
+ * Vents are dead ends that come in pairs. Reaching the middle of one puts the hero in its partner,
+ * facing out. A chaser in reach of the far end keeps the vent shut (no free capture on arrival).
+ */
+function crawlThroughVent(w: World, h: HeroState, c: number, r: number, partner: number): void {
+  const s = w.s;
+  const g = s.maze;
+  const pc = partner % g.cols;
+  const pr = Math.floor(partner / g.cols);
+  const px = centre(pc);
+  const py = centre(pr);
+  for (const ch of s.chasers) {
+    if (isDangerous(ch) && (ch.x - px) ** 2 + (ch.y - py) ** 2 < (w.t.captureRadius + TILE / 2) ** 2) return;
+  }
+  h.x = px;
+  h.y = py;
+  h.ventLock = partner;
+  h.moving = false;
+  h.bufDir = null;
+  h.bufTicks = 0;
+  const out = [{ c: pc + 1, r: pr }, { c: pc - 1, r: pr }, { c: pc, r: pr + 1 }, { c: pc, r: pr - 1 }]
+    .find((t) => inBounds(g, t.c, t.r) && g.tiles[t.r * g.cols + t.c] === 'path');
+  if (out) h.dir = dirBetween({ c: pc, r: pr }, out) ?? h.dir;
+  h.safe = g.safe[partner];
+  h.hidden = inSmoke(w, partner);
+  w.emit({ type: 'vent', player: h.index, fromC: c, fromR: r, toC: pc, toR: pr });
+  stampAndCollect(w, h, pc, pr);
 }
 
 /** Walking out ends the level in solo and in versus, so the hero who exits is always the first. */

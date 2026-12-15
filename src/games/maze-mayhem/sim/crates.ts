@@ -75,6 +75,8 @@ export function pushBlockReason(
   if (!inBounds(g, tc, tr)) return 'wall';
   const ti = tr * g.cols + tc;
   if (g.tiles[ti] !== 'path') return 'wall';
+  // A crate in a vent would hide the vent and its stamp.
+  if (g.ventPair[ti] >= 0) return 'item';
   const crateIdx = crateAt ?? buildCrateIndex(s);
   if (crateIdx[ti] >= 0) return 'crate';
   for (const h of s.heroes) {
@@ -98,7 +100,7 @@ export function pushBlockReason(
     const k = g.tiles[i];
     if (k === 'path') return crateIdx[i] < 0;
     if (k === 'pen') return inMatch.has(g.penOwner[i]);
-    return k === 'exit';
+    return k === 'exit' || k === 'secret';
   };
   const d = bfs(g, [{ c: crate.c, r: crate.r }], walk, scratch);
   for (let i = 0; i < d.length; i++) if (walk(i) && d[i] < 0) return 'wouldSplit';

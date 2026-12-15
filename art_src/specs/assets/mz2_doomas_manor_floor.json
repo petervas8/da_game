@@ -1,0 +1,47 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/mz2_doomas_manor_floor.png",
+  "prompt_file": "art_src/prompts/mz2_kits.md",
+  "rows": [
+    {
+      "path": "props/mz2_doomas_manor_tiles.png",
+      "size": [
+        32,
+        32
+      ],
+      "outline": false,
+      "names": [
+        "floor_0",
+        "floor_1",
+        "floor_2",
+        "floor_3"
+      ],
+      "boxes": [
+        [
+          0,
+          0,
+          32,
+          32
+        ],
+        [
+          32,
+          0,
+          64,
+          32
+        ],
+        [
+          64,
+          0,
+          96,
+          32
+        ],
+        [
+          96,
+          0,
+          128,
+          32
+        ]
+      ]
+    }
+  ]
+}

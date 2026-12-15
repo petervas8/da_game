@@ -8,11 +8,10 @@
 import * as Phaser from 'phaser';
 import { CHARACTER_ANIMS, GAME_H, PLAYER_COLORS, type PlayerSlot } from '@/core/contracts';
 import { settings } from '@/core/settings';
-import { atlasKeyFor } from '@/data/characters';
 import { PAL } from '@/core/ui/palette';
 import { ellipseMask, ensureTexture } from '@/core/ui/pixelTex';
 import { PlayerTag } from '@/core/ui/PlayerTag';
-import { animKey, registerCharacterAnims, type CharacterAnim } from './anims';
+import { CHARACTER_SCALES, animKey, atlasKeyAt, registerCharacterAnims, type CharacterAnim, type CharacterScale } from './anims';
 
 export interface CharacterSpriteOptions {
   /** Head tag (P-number + shape). Default true for seats, false for plain characters. */
@@ -25,19 +24,26 @@ export interface CharacterSpriteOptions {
   bob?: boolean;
   /** Override the y-sort band. */
   depthBase?: number;
+  /**
+   * `'mini'` uses the 64 px hero atlas (`<id>_mini`) with a smaller shadow, ring and tag height
+   * (Maze Mayhem, Chaos Crew). Default `'full'`. The mini atlas must be loaded with
+   * `loadMiniCharacterAssets`; a missing one gets a stand-in.
+   */
+  scale?: CharacterScale;
 }
 
-const SHADOW_W = 30;
-const SHADOW_H = 8;
-const RING_W = 40;
-const RING_H = 12;
-/** Pointer tip of the head tag above the feet (standing height is 52-60 px). */
-const TAG_ABOVE_FEET = 66;
+/** Ground marks per scale. The mini sizes are 2/3 of the full ones, on whole pixels. */
+const MARKS = {
+  full: { shadowW: 30, shadowH: 8, ringW: 40, ringH: 12, tagAbove: 66 },
+  mini: { shadowW: 20, shadowH: 6, ringW: 28, ringH: 8, tagAbove: 46 },
+} as const;
 const FLASH_MS = 34; // 2 ticks
 const BOB_MS = 900;
 
-function shadowTexture(scene: Phaser.Scene, playerIndex: number | null): string {
-  const key = playerIndex === null ? 'aa_shadow' : `aa_shadow_${playerIndex}`;
+function shadowTexture(scene: Phaser.Scene, playerIndex: number | null, scale: CharacterScale): string {
+  const { shadowW: SHADOW_W, shadowH: SHADOW_H } = MARKS[scale];
+  const tail = scale === 'mini' ? '_mini' : '';
+  const key = (playerIndex === null ? 'aa_shadow' : `aa_shadow_${playerIndex}`) + tail;
   return ensureTexture(scene, key, SHADOW_W, SHADOW_H, (p) => {
     const m = ellipseMask(SHADOW_W, SHADOW_H);
     // flat ink at 35% (ART_BIBLE 4) with a 1 px player-colour rim (ART_BIBLE 7)
@@ -54,8 +60,9 @@ function shadowTexture(scene: Phaser.Scene, playerIndex: number | null): string 
   });
 }
 
-function ringTexture(scene: Phaser.Scene, playerIndex: number): string {
-  return ensureTexture(scene, `aa_ring_${playerIndex}`, RING_W, RING_H, (p) => {
+function ringTexture(scene: Phaser.Scene, playerIndex: number, scale: CharacterScale): string {
+  const { ringW: RING_W, ringH: RING_H } = MARKS[scale];
+  return ensureTexture(scene, `aa_ring_${playerIndex}${scale === 'mini' ? '_mini' : ''}`, RING_W, RING_H, (p) => {
     const outer = ellipseMask(RING_W, RING_H);
     const inner = ellipseMask(RING_W - 4, RING_H - 4);
     for (let y = 0; y < RING_H; y++) {
@@ -79,6 +86,7 @@ export class CharacterSprite {
   readonly ring: Phaser.GameObjects.Image | null;
   readonly tag: PlayerTag | null;
   readonly playerIndex: number | null;
+  readonly scale: CharacterScale;
   characterId: string;
   variant: number;
   x = 0;
@@ -103,20 +111,22 @@ export class CharacterSprite {
     this.playerIndex = seat ? who.index : null;
     this.characterId = who.characterId;
     this.variant = seat ? who.variant : who.variant ?? 0;
+    this.scale = opts.scale ?? 'full';
     this.bob = opts.bob ?? true;
     this.depthBase = opts.depthBase ?? 20;
-    registerCharacterAnims(scene); // no-op after the first call; covers scenes started without Preload
-    this.texKey = atlasKeyFor(this.characterId, this.variant);
+    registerCharacterAnims(scene, this.scale); // no-op after the first call; covers scenes started without Preload
+    this.texKey = atlasKeyAt(this.scale, this.characterId, this.variant);
 
     this.shadow = opts.shadow ?? true
-      ? scene.add.image(0, 0, shadowTexture(scene, this.playerIndex)).setDepth(18)
+      ? scene.add.image(0, 0, shadowTexture(scene, this.playerIndex, this.scale)).setDepth(18)
       : null;
     this.ring = this.playerIndex !== null && (opts.ring ?? true)
-      ? scene.add.image(0, 0, ringTexture(scene, this.playerIndex)).setDepth(17)
+      ? scene.add.image(0, 0, ringTexture(scene, this.playerIndex, this.scale)).setDepth(17)
       : null;
     this.body = scene.add.sprite(0, 0, this.texKey, 'idle_0');
-    // Feet anchor: (48, 88) inside the 96 px cell.
-    this.body.setOrigin(0.5, 88 / 96);
+    // Feet anchor inside the cell: (48, 88) of 96 px, or (32, 59) of 64 px for the mini hero.
+    const cell = CHARACTER_SCALES[this.scale];
+    this.body.setOrigin(cell.feetX / cell.cell, cell.feetY / cell.cell);
     this.tag = this.playerIndex !== null && (opts.tag ?? true) ? new PlayerTag(scene, this.playerIndex) : null;
     this.play('idle');
     this.setDepthByY();
@@ -193,7 +203,7 @@ export class CharacterSprite {
   setCharacter(characterId: string, variant = 0): this {
     this.characterId = characterId;
     this.variant = variant;
-    this.texKey = atlasKeyFor(characterId, variant);
+    this.texKey = atlasKeyAt(this.scale, characterId, variant);
     const anim = this.current ?? 'idle';
     this.current = null;
     this.body.setTexture(this.texKey, 'idle_0');
@@ -204,7 +214,7 @@ export class CharacterSprite {
     this.body.setPosition(this.x, this.y - this.lift - this.bobOffset);
     this.shadow?.setPosition(this.x, this.y);
     this.ring?.setPosition(this.x, this.y);
-    this.tag?.setPosition(this.x, this.y - this.lift - TAG_ABOVE_FEET);
+    this.tag?.setPosition(this.x, this.y - this.lift - MARKS[this.scale].tagAbove);
   }
 
   private update(time: number, delta: number): void {

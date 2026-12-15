@@ -1,0 +1,21 @@
+{
+  "mode": "block",
+  "output": "games/action-arena/arena_thunderdump_roof.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "env/thunderdump_wall.png",
+  "size": [
+    700,
+    160
+  ],
+  "top": [
+    "fdcbb0",
+    "cd683d",
+    "45293f"
+  ],
+  "joint": 70,
+  "tile": [
+    700,
+    150
+  ],
+  "gain": 0.64
+}

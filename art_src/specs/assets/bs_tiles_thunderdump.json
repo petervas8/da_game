@@ -1,0 +1,174 @@
+{
+  "mode": "sprite",
+  "output": "games/bomb-squad/tiles_thunderdump.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "rows": [
+    {
+      "path": "props/bomb-squad/fixed_code.png",
+      "outline": false,
+      "size": [
+        48,
+        48
+      ],
+      "boxes": [
+        [
+          0,
+          96,
+          48,
+          144
+        ],
+        [
+          48,
+          96,
+          96,
+          144
+        ],
+        [
+          96,
+          96,
+          144,
+          144
+        ],
+        [
+          144,
+          96,
+          192,
+          144
+        ],
+        [
+          192,
+          96,
+          240,
+          144
+        ],
+        [
+          240,
+          96,
+          288,
+          144
+        ]
+      ],
+      "names": [
+        "floor_a",
+        "floor_b",
+        "floor_c",
+        "floor_spawn",
+        "ice_a",
+        "ice_b"
+      ],
+      "remap": {
+        "c7dcd0": "ab947a",
+        "9babb2": "966c6c",
+        "ffffff": "c7dcd0",
+        "8fd3ff": "625565",
+        "4d9be6": "484a77"
+      }
+    },
+    {
+      "path": "props/thunderdump.png",
+      "chroma": "magenta",
+      "size": [
+        48,
+        48
+      ],
+      "boxes": [
+        [
+          37,
+          79,
+          294,
+          309
+        ],
+        [
+          358,
+          42,
+          621,
+          308
+        ]
+      ],
+      "names": [
+        "wall_border",
+        "pillar"
+      ]
+    },
+    {
+      "path": "props/thunderdump.png",
+      "chroma": "magenta",
+      "size": [
+        48,
+        48
+      ],
+      "boxes": [
+        [
+          64,
+          386,
+          282,
+          587
+        ],
+        [
+          379,
+          386,
+          595,
+          587
+        ],
+        [
+          654,
+          360,
+          956,
+          588
+        ],
+        [
+          987,
+          356,
+          1265,
+          589
+        ],
+        [
+          1301,
+          361,
+          1596,
+          593
+        ]
+      ],
+      "names": [
+        "crate",
+        "crate_burn_0",
+        "crate_burn_1",
+        "crate_burn_2",
+        "crate_burn_3"
+      ]
+    },
+    {
+      "path": "props/thunderdump.png",
+      "chroma": "magenta",
+      "size": [
+        48,
+        48
+      ],
+      "boxes": [
+        [
+          14,
+          714,
+          302,
+          958
+        ],
+        [
+          696,
+          55,
+          914,
+          326
+        ],
+        [
+          37,
+          79,
+          294,
+          309
+        ]
+      ],
+      "names": [
+        "oil_slick",
+        "oil_drum",
+        "tyre_wall"
+      ]
+    }
+  ]
+}

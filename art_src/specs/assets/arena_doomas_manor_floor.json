@@ -1,0 +1,17 @@
+{
+  "mode": "block",
+  "output": "games/action-arena/arena_doomas_manor_floor.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "path": "env/doomas_manor_wall.png",
+  "size": [860, 140],
+  "tile": [860, 131],
+  "crop": [0, 109, 1672, 389],
+  "height": 6,
+  "joint": 86,
+  "top": [
+    "fdcbb0",
+    "ab947a",
+    "45293f"
+  ],
+  "gain": 0.62
+}

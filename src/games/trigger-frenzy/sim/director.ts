@@ -60,7 +60,7 @@ function spawnRow(c: Ctx, st: StreamDef, gold: boolean): boolean {
   const sub = gold ? 'gold' : c.rng.pick(DISC_SUBS);
   const row: Row = {
     id: s.nextId++, rail: rail.id, lane, discIds: [], size, cx: c.rng.range(minCx, maxCx),
-    vx: slide ? dir * speedBase * s.wave.speedMul : 0, minCx, maxCx, hitters: [], open: size,
+    vx: slide ? dir * speedBase * s.wave.speedMul * theme.slideMul : 0, minCx, maxCx, hitters: [], open: size,
     lastX: 0, lastY: 0, checked: false, done: false,
   };
   for (let k = 0; k < size; k++) {
@@ -100,6 +100,12 @@ function spawnCritter(c: Ctx, st: StreamDef): boolean {
     sub, x: spot.x, y: spot.y, r: T.radius.critter[lane], slot: spot.id, life: Math.round(show),
     points: T.points.critter[sub] ?? 10,
   });
+  // Convoy map: critters ride the trucks, drifting a little each side of their spot.
+  if (theme.drift && !(lane === 2)) {
+    th.x0 = spot.x - theme.drift.range;
+    th.x1 = spot.x + theme.drift.range;
+    th.vx = (c.rng.chance(0.5) ? 1 : -1) * theme.drift.speed * s.wave.speedMul;
+  }
   s.things.push(th);
   s.busy[spot.id] = true;
   emitSpawn(c, th);

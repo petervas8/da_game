@@ -19,21 +19,29 @@ export interface PadReading {
 }
 
 const STANDARD: [number, keyof ButtonMap][] = [
-  [0, 'a'], [1, 'b'], [2, 'x'], [3, 'y'], [4, 'l'], [5, 'r'], [8, 'select'], [9, 'start'],
+  [0, 'a'], [1, 'b'], [2, 'x'], [3, 'y'], [4, 'l'], [5, 'r'], [6, 'l2'], [7, 'r2'], [8, 'select'], [9, 'start'],
   [12, 'up'], [13, 'down'], [14, 'left'], [15, 'right'],
 ];
 
-// Non-standard pads: face buttons usually come first; shoulders and start/select vary a lot.
+// Non-standard pads: face buttons usually come first; shoulders, triggers and start/select vary a lot.
 const FALLBACK: [number, keyof ButtonMap][] = [
-  [0, 'a'], [1, 'b'], [2, 'x'], [3, 'y'], [4, 'l'], [5, 'r'], [8, 'select'], [9, 'start'],
+  [0, 'a'], [1, 'b'], [2, 'x'], [3, 'y'], [4, 'l'], [5, 'r'], [6, 'l2'], [7, 'r2'], [8, 'select'], [9, 'start'],
 ];
+
+/**
+ * Analog triggers count as pressed from this value up. The browser's own `pressed` flag is also
+ * honoured. Low enough for a light squeeze (block is a held button), high enough that a resting
+ * finger on a worn trigger does not fire it.
+ */
+export const TRIGGER_THRESHOLD = 0.35;
+const TRIGGERS = new Set([6, 7]);
 
 /** Axis index commonly used for a DirectInput hat switch (Firefox / Linux). */
 const HAT_AXIS = 9;
 
 function btn(p: GamepadSnapshot, i: number): boolean {
   const b = p.buttons[i];
-  return !!b && (b.pressed || b.value > 0.5);
+  return !!b && (b.pressed || b.value > (TRIGGERS.has(i) ? TRIGGER_THRESHOLD : 0.5));
 }
 
 export function readPad(p: GamepadSnapshot): PadReading {

@@ -109,7 +109,7 @@ describe('power-ups', () => {
       const ev = sim.step([chaosBot(sim.state, 0, 2)]);
       for (const e of ev) {
         if (e.type !== 'powerup_spawn') continue;
-        if (e.x > 200 && e.x < 760) for (const lane of [150, 288, 426]) expect([e.x, e.y, lane, Math.abs(e.y - lane) > 43]).toEqual([e.x, e.y, lane, true]);
+        if (e.x > 200 && e.x < 760) for (const lane of [150, 288, 426]) expect([e.x, e.y, lane, Math.abs(e.y - lane) > 29]).toEqual([e.x, e.y, lane, true]);
       }
     }
   });

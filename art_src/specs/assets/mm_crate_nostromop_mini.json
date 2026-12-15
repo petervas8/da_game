@@ -1,0 +1,6 @@
+{
+  "mini_of": "mm_crate_nostromop",
+  "output": "games/maze-mayhem/crate_nostromop_mini.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "scale": 0.666667
+}

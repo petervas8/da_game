@@ -7,9 +7,11 @@ import * as Phaser from 'phaser';
 import { GAME_W, PLAYER_COLORS, type InputFrame } from '@/core/contracts';
 import { audio } from '@/core/audio';
 import { MatchScene } from '@/core/game/MatchScene';
+import { quietBackdrop } from '@/core/fx';
 import { flags } from '@/core/game/flags';
 import { t } from '@/core/i18n';
 import { input } from '@/core/input';
+import { progress } from '@/core/progress';
 import { settings } from '@/core/settings';
 import { Banner } from '@/core/ui/Banner';
 import { PAL } from '@/core/ui/palette';
@@ -50,7 +52,7 @@ export class TriggerFrenzyScene extends MatchScene {
   private seats!: PlayerViews;
   private hud!: Hud;
   private card: ScoreCard | null = null;
-  private bg: Phaser.GameObjects.Image[] = [];
+  private bg: (Phaser.GameObjects.Image | Phaser.GameObjects.Rectangle)[] = [];
   private lamps: { r: Phaser.GameObjects.Rectangle; period: number }[] = [];
   private slotCrates: Phaser.GameObjects.Image[] = [];
   private slotSteals: number[] = [];
@@ -59,6 +61,7 @@ export class TriggerFrenzyScene extends MatchScene {
   private banner: Banner | null = null;
   private theme: ThemeId | null = null;
   private overAt = -1;
+  private levelId = '';
   private hurried = false;
   private nowMs = 0;
   private xhairPos: { x: number; y: number }[] = [];
@@ -85,6 +88,7 @@ export class TriggerFrenzyScene extends MatchScene {
     this.banner = null;
     this.theme = null;
     this.overAt = -1;
+    this.levelId = '';
     this.hurried = false;
     this.nowMs = 0;
     this.xhairPos = cfg.players.map(() => ({ x: 0, y: 0 }));
@@ -119,6 +123,9 @@ export class TriggerFrenzyScene extends MatchScene {
       this.add.image(0, 0, backdropKey(theme, 'mid')).setOrigin(0, 0).setDepth(5),
       this.add.image(0, 0, backdropKey(theme, 'play')).setOrigin(0, 0).setDepth(10),
       this.add.image(0, FRONT_Y, backdropKey(theme, 'front')).setOrigin(0, 0).setDepth(50),
+      // UPDATE_2 pop: sky and set recede, the lane set a little; targets and bandits keep full strength
+      quietBackdrop(this, { depth: 8, amount: 0.3 }),
+      quietBackdrop(this, { depth: 12, amount: 0.12, h: FRONT_Y }),
     ];
     this.lamps = STAGE_LAMPS[theme].map((l) => ({ r: this.add.rectangle(l.x, l.y, 3, 3, l.c).setDepth(6), period: l.period }));
     const slots = THEMES[theme].counterSlots;
@@ -224,8 +231,9 @@ export class TriggerFrenzyScene extends MatchScene {
         this.seats.seats.forEach((_, i) => this.seats.setHeroBase(i, 'idle'));
         const n = e.level;
         const total = this.sim.state.levelCount;
-        const sub = t(e.bandits === 1 ? 'trigger.level_sub_one' : 'trigger.level_sub', { bandits: e.bandits, set: t(`trigger.set_${e.theme}`) });
-        this.showBanner(t('trigger.level', { n }), { subtitle: sub, ms: 1250, sfx: 'drumroll', y: 178 });
+        this.levelId = e.levelId;
+        const sub = t('trigger.level_sub', { intro: e.intro, set: t(`trigger.set_${e.theme}`) });
+        this.showBanner(t('trigger.level_named', { n: e.ladderLevel, name: e.name.toUpperCase() }), { subtitle: sub, ms: 1500, sfx: 'drumroll', y: 178 });
         if (n === total && total > 1) audio.announce('final_round', { priority: 1 });
         else if (n > 1 && n <= 5) audio.announce(`round_${n}`, { priority: 1 });
         if (n === 1) {
@@ -340,6 +348,8 @@ export class TriggerFrenzyScene extends MatchScene {
         break;
       case 'level_end': {
         const cleared = e.reason === 'cleared';
+        // A finished level counts for the ladder only when it was cleared, never on a timeout or a quit.
+        if (cleared && this.levelId && triggerFrenzyDef.ladder) progress.recordFinished(triggerFrenzyDef.id, triggerFrenzyDef.ladder, this.levelId);
         this.showBanner(t(cleared ? 'trigger.cleared' : 'trigger.time_up'), { ms: 1100, sfx: cleared ? 'cheer' : 'lose', color: cleared ? PAL.focus : PAL.danger });
         const best = Math.max(...e.cards.map((c) => c.levelTotal));
         e.cards.forEach((c, i) => this.seats.setHeroBase(i, c.levelTotal === best && e.cards.length > 1 ? 'victory' : 'idle'));

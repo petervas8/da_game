@@ -1,0 +1,19 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/crate_incontinental.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "props/incontinental.png",
+  "chroma": "green",
+  "size": [
+    48,
+    48
+  ],
+  "boxes": [
+    [
+      828,
+      57,
+      1156,
+      372
+    ]
+  ]
+}

@@ -20,7 +20,7 @@ export function makeSim(
   settings: Record<string, SettingValue> = {},
   seed = 1,
 ): TriggerSim {
-  return createTriggerSim({ players, seed, settings: { levels: 3, difficulty: 'normal', theme: 'studio', ...settings } });
+  return createTriggerSim({ players, seed, settings: { levels: 3, difficulty: 'normal', theme: 'studio', startLevel: 8, ...settings } });
 }
 
 /** Steps with neutral inputs until the phase is 'play' (skips the level intro). */

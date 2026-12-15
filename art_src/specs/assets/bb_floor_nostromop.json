@@ -1,0 +1,19 @@
+{
+  "mode": "sprite",
+  "output": "games/bridge-brawl/floor_nostromop.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "env/nostromop_rails.png",
+  "size": [
+    960,
+    460
+  ],
+  "boxes": [
+    [
+      0,
+      0,
+      960,
+      460
+    ]
+  ],
+  "outline": false
+}

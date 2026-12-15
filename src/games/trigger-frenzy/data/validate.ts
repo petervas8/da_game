@@ -1,7 +1,8 @@
 import { GAME_H, GAME_W } from '@/core/contracts';
 import { LANES, THEMES, THEME_IDS, spotRadius, type ThemeDef } from './themes';
 import { TUNING } from './tuning';
-import { CRITTER_SUBS, FRIENDLY_SUBS, LEVELS_IN_TABLE, STREAM_KINDS, WAVES, type WaveDef } from './waves';
+import { LADDER, LEVEL_SPECS } from './ladder';
+import { CRITTER_SUBS, FRIENDLY_SUBS, STREAM_KINDS, WAVES, type WaveDef } from './waves';
 
 /** Every function returns a list of problems. An empty list means the data is fine. */
 
@@ -30,6 +31,14 @@ export function validateTheme(t: ThemeDef): string[] {
     if (!t.spots.some((s) => s.lane === lane && s.use === 'critter')) tag(`no critter spot in lane ${lane}`);
   }
   if (!t.spots.some((s) => s.use === 'shelf')) tag('no shelf spots');
+  if (t.drift) {
+    if (t.drift.range > 40 || t.drift.speed <= 0) tag('drift range/speed out of bounds');
+    for (const a of t.spots) for (const b of t.spots) {
+      if (a.id >= b.id || a.lane !== b.lane || a.use !== 'critter' || b.use !== 'critter') continue;
+      if (Math.abs(a.x - b.x) < 2 * t.drift.range + 2 * spotRadius(a) + 4 && Math.abs(a.y - b.y) < 10) tag(`drifting spots ${a.id} and ${b.id} can touch`);
+    }
+    for (const s of t.spots) if (s.use === 'critter' && (s.x - t.drift.range < 30 || s.x + t.drift.range > GAME_W - 30)) tag(`drifting spot ${s.id} reaches the edge`);
+  }
   if (t.rails.length < 4) tag('fewer than 4 rails: not enough room for 4 players');
   for (const s of t.spots) {
     const band = LANES[s.lane];
@@ -76,7 +85,8 @@ export function validateWave(w: WaveDef): string[] {
   const bad: string[] = [];
   const th = THEMES[w.theme];
   const tag = (m: string): void => { bad.push(`${w.theme} L${w.level}: ${m}`); };
-  if (w.bandits.length < 1) tag('needs at least one bandit');
+  if (w.bandits.length < 1 && !(w.goal > 0)) tag('needs a bandit or a target goal');
+  if (w.bandits.length > 0 && w.goal > 0) tag('a goal level has no bandits');
   let prev = -1;
   for (const b of w.bandits) {
     if (b.atS < 0 || b.atS < prev) tag('bandit times must be sorted and >= 0');
@@ -87,7 +97,8 @@ export function validateWave(w: WaveDef): string[] {
   }
   const last = w.bandits[w.bandits.length - 1];
   if (last && w.limitS < last.atS + 15) tag('limitS leaves no time for the last bandit');
-  if (!(w.limitS <= 75)) tag('limitS above the 75 s safety timer');
+  if (!(w.limitS <= 75) || !(w.limitS >= 30)) tag('limitS must be 30..75 s');
+  if (w.goal > 0 && w.limitS < 35) tag('goal levels need at least 35 s');
   const seen = new Set<string>();
   for (const s of w.streams) {
     seen.add(s.kind);
@@ -110,9 +121,11 @@ export function validateWave(w: WaveDef): string[] {
     if (s.showS && (s.showS[0] < 0.8 || s.showS[1] < s.showS[0])) tag('showS too short or unordered');
     if (s.lifeS && (s.lifeS[0] < 3 || s.lifeS[1] < s.lifeS[0])) tag('lifeS too short or unordered');
   }
-  for (const need of ['row', 'critter', 'crate', 'bucket', 'friendly'] as const) {
+  for (const need of ['row', 'critter', 'crate', 'bucket'] as const) {
     if (!seen.has(need)) tag(`missing ${need} stream`);
   }
+  if (w.level === 1 && (seen.has('friendly') || seen.has('drone') || w.bandits.length > 0)) tag('level 1 must be targets only');
+  if (w.level > 1 && !seen.has('friendly')) tag('missing friendly stream');
   return bad;
 }
 
@@ -121,15 +134,38 @@ export function validateTables(): string[] {
   const bad: string[] = [];
   for (const id of THEME_IDS) {
     const list = WAVES[id];
-    if (list.length < 7) bad.push(`${id}: needs at least 7 levels`);
+    if (list.length !== LADDER.length) bad.push(`${id}: ${list.length} waves for ${LADDER.length} ladder levels`);
     for (let i = 1; i < list.length; i++) {
       if (list[i].bandits.length < list[i - 1].bandits.length) bad.push(`${id}: L${i + 1} has fewer bandits than L${i}`);
-      if (list[i].bandits[0].sneakSpeed < list[i - 1].bandits[0].sneakSpeed) bad.push(`${id}: L${i + 1} slower sneak than L${i}`);
+      const sp = (w: WaveDef): number => w.bandits[0]?.sneakSpeed ?? 0;
+      if (sp(list[i]) < sp(list[i - 1])) bad.push(`${id}: L${i + 1} slower sneak than L${i}`);
       const f = (w: WaveDef): number => w.streams.find((s) => s.kind === 'friendly')?.max ?? 0;
-      if (f(list[i]) < f(list[i - 1]) - 0) bad.push(`${id}: L${i + 1} has fewer friendlies than L${i}`);
+      if (f(list[i]) < f(list[i - 1])) bad.push(`${id}: L${i + 1} has fewer friendlies than L${i}`);
     }
   }
-  if (LEVELS_IN_TABLE < 7) bad.push('base table shorter than 7 levels');
+  return bad;
+}
+
+/** The ladder itself: ids unique and stable, stars rise, every location exists, level 1 is gentle. */
+export function validateLadder(): string[] {
+  const bad: string[] = [];
+  if (LADDER.length !== LEVEL_SPECS.length) bad.push('ladder and level specs differ in length');
+  const ids = new Set<string>();
+  let prevStars = 0;
+  LADDER.forEach((l, i) => {
+    if (ids.has(l.id)) bad.push(`duplicate ladder id ${l.id}`);
+    ids.add(l.id);
+    if (!(THEME_IDS as readonly string[]).includes(l.location)) bad.push(`${l.id}: unknown location ${l.location}`);
+    if (l.stars < prevStars) bad.push(`${l.id}: stars drop`);
+    prevStars = l.stars;
+    if (l.name.length > 16) bad.push(`${l.id}: name too long`);
+    if (!l.intro) bad.push(`${l.id}: no intro`);
+    const spec = LEVEL_SPECS[i];
+    if (i === 0 && (spec.bandits.length > 0 || spec.friendly || spec.drones || spec.gold || spec.rows.flip > 0)) bad.push('level 1 must have no enemies, crew or hazards');
+    if (i === 1 && (spec.bandits.length > 0 || !spec.friendly)) bad.push('level 2 adds the crew and nothing else');
+    if (i === 2 && spec.bandits.length !== 1) bad.push('level 3 adds exactly one raccoon');
+  });
+  if (new Set(LADDER.map((l) => l.location)).size < 6) bad.push('the ladder should visit at least 6 places');
   return bad;
 }
 
@@ -140,5 +176,6 @@ export function validateAll(): string[] {
     for (const w of WAVES[id]) out.push(...validateWave(w));
   }
   out.push(...validateTables());
+  out.push(...validateLadder());
   return out;
 }

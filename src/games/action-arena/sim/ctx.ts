@@ -1,7 +1,7 @@
 /** Shared per-tick context and small helpers used by every engine module. */
 import type { InputFrame } from '@/core/contracts';
 import type { Rng } from '@/core/rng';
-import { AIR_DODGE_INVULN, ROLL_INVULN } from './constants';
+import { AIR_DODGE_INVULN, CROUCH_HEIGHT, ROLL_INVULN } from './constants';
 import type { ArenaDef, ArenaEvent, ArenaState, Box, EntityDef, FighterState, KitDef, MoveDef, PhaseDef, Rect } from './types';
 
 export interface Ctx {
@@ -36,6 +36,7 @@ export function hurtbox(ctx: Ctx, f: FighterState): Rect {
   let h = st.height;
   const p = phaseOf(ctx, f);
   if (p?.low || f.act === 'knockdown') h = Math.round(h / 2);
+  else if (f.crouching) h = Math.round(h * CROUCH_HEIGHT);
   return { x: f.x - st.width / 2, y: f.y - h, w: st.width, h };
 }
 
@@ -47,9 +48,9 @@ export function worldBox(f: { x: number; y: number; facing: 1 | -1 }, b: Box): R
 
 /** True while nothing can hurt the fighter. */
 export function isInvuln(ctx: Ctx, f: FighterState): boolean {
-  if (f.invulnT > 0) return true;
+  if (f.invulnT > 0 || f.juggleLock) return true;
   switch (f.act) {
-    case 'out': case 'ko': case 'respawn': case 'entrance': case 'knockdown': return true;
+    case 'out': case 'ko': case 'respawn': case 'entrance': case 'knockdown': case 'dazed': case 'finisher': return true;
     case 'roll': return f.actT >= ROLL_INVULN[0] && f.actT < ROLL_INVULN[1];
     case 'airdodge': return f.actT >= AIR_DODGE_INVULN[0] && f.actT < AIR_DODGE_INVULN[1];
     case 'attack': return !!phaseOf(ctx, f)?.invuln;

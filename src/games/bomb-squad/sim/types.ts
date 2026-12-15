@@ -12,6 +12,10 @@ export const G_NORMAL = 0;
 export const G_ICE = 1;
 export const G_MUD = 2;
 export const G_PAD = 3;
+/** Conveyor belt (direction in `flow`), lava crack (timer in `lava`), air vent (direction in `flow`). */
+export const G_BELT = 4;
+export const G_LAVA = 5;
+export const G_VENT = 6;
 
 /** Flame shape bits, for picking the flame sprite. */
 export const F_UP = 1;
@@ -139,8 +143,19 @@ export interface BombState {
   flameId: number[];
   /** F_* bits for the flame sprite. */
   flameShape: number[];
-  /** Teleport pad tile indices (empty if the arena has none). */
+  /** Teleport pad tile indices (empty if the arena has none). Pads pair up in order: 0<->1, 2<->3. */
   pads: number[];
+  /** Direction of a conveyor belt or air vent on each tile, else null. */
+  flow: (Dir | null)[];
+  /** Lava crack: ticks until the next eruption (erupts at 0, then resets). -1 = not lava. */
+  lava: number[];
+  /** Explosive drum standing on a tile (it is also a T_SOFT tile). */
+  drum: boolean[];
+  /** 1-based ladder level of this round (0 when the arena setting is not "By level"). */
+  level: number;
+  /** Ladder level id ('' when the arena setting is not "By level"). */
+  levelId: string;
+  ladderTotal: number;
   players: BombPlayer[];
   bombs: Bomb[];
   nextBombId: number;
@@ -154,7 +169,7 @@ export interface FlameTile {
 }
 
 export type BombEvent =
-  | { type: 'round_start'; round: number; arena: ArenaId; corners: number[] }
+  | { type: 'round_start'; round: number; arena: ArenaId; corners: number[]; level: number; levelId: string }
   | { type: 'round_go'; round: number }
   | { type: 'bomb_placed'; id: number; player: number; x: number; y: number }
   | { type: 'bomb_exploded'; id: number; player: number; x: number; y: number; flames: FlameTile[]; chained: boolean }
@@ -169,6 +184,8 @@ export type BombEvent =
   | { type: 'kick'; player: number; bomb: number; dir: Dir }
   | { type: 'bomb_stopped'; bomb: number; x: number; y: number }
   | { type: 'teleport'; who: 'player' | 'bomb'; id: number; fromX: number; fromY: number; toX: number; toY: number }
+  | { type: 'vent_push'; bomb: number; dir: Dir; x: number; y: number }
+  | { type: 'lava_erupt'; x: number; y: number }
   | { type: 'hurry_up' }
   | { type: 'sudden_death' }
   | { type: 'time_up' }

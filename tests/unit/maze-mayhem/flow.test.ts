@@ -175,12 +175,31 @@ it('is deterministic: same seed and inputs give the same match, a new seed a dif
   expect(run(43)).not.toBe(first);
 }, 60_000);
 
-it('reads the level count, difficulty and theme settings with safe fallbacks', () => {
-  const s = createMazeSim({ players: 1, settings: { levels: 5, difficulty: 'easy', theme: 'snow' }, seed: 3 }).state;
-  expect(s).toMatchObject({ levelCount: 5, difficulty: 'easy' });
-  expect(s.maze.theme).toBe('snow');
-  expect(s.maze.tier).toBe(1);
-  const bad = createMazeSim({ players: 9, settings: { levels: 7, difficulty: 'insane' }, seed: 3 }).state;
-  expect(bad).toMatchObject({ levelCount: 3, difficulty: 'normal', mode: 'versus' });
+it('reads the level count, start level, difficulty and theme settings with safe fallbacks', () => {
+  const s = createMazeSim({ players: 2, settings: { levels: 5, difficulty: 'easy', theme: 'tropic_blunder', startLevel: 17 }, seed: 3 }).state;
+  expect(s).toMatchObject({ levelCount: 5, difficulty: 'easy', ladderNo: 17, ladderTotal: 40, levelId: 'maze_17' });
+  expect(s.maze.theme).toBe('tropic_blunder');
+  expect(s.maze.name).toBe('Cargo Bay');
+  const byLevel = createMazeSim({ players: 2, settings: { levels: 3, startLevel: 17 }, seed: 3 }).state;
+  expect(byLevel.maze.theme).toBe('nostromop');
+  const bad = createMazeSim({ players: 9, settings: { levels: 7, difficulty: 'insane', startLevel: 'oops' }, seed: 3 }).state;
+  expect(bad).toMatchObject({ levelCount: 3, difficulty: 'normal', mode: 'versus', ladderNo: 1 });
   expect(bad.heroes).toHaveLength(4);
+  // Versus near the top of the ladder plays what is left.
+  expect(createMazeSim({ players: 2, settings: { levels: 5, startLevel: 38 }, seed: 3 }).state.levelCount).toBe(3);
 });
+
+it('solo is a run up the ladder: it ignores the level count and goes on until the lives run out', () => {
+  const sim = createMazeSim({ players: 1, settings: { levels: 1, startLevel: 37 }, seed: 9 });
+  const s = sim.state;
+  expect(s.levelCount).toBe(4);
+  const starts: number[] = [];
+  while (!sim.over && s.tick < 200000) {
+    for (const e of sim.step([mazeBot(s, 0, 3)])) if (e.type === 'levelStart') starts.push(s.ladderNo);
+  }
+  expect(sim.over).toBe(true);
+  // Either it cleared 37..40, or it stopped where the third life was lost.
+  if (s.lastReason === 'outOfLives') expect(s.lives).toBe(0);
+  else expect(s.history).toHaveLength(4);
+  expect(starts).toEqual([37, 38, 39, 40].slice(0, s.history.length));
+}, 60_000);

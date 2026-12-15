@@ -1,0 +1,93 @@
+{
+  "frames": {
+    "obs_tree": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 75
+      }
+    },
+    "obs_copier": {
+      "frame": {
+        "x": 0,
+        "y": 75,
+        "w": 37,
+        "h": 43
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 37,
+        "h": 43
+      },
+      "sourceSize": {
+        "w": 37,
+        "h": 43
+      }
+    },
+    "obs_cubicle": {
+      "frame": {
+        "x": 0,
+        "y": 118,
+        "w": 43,
+        "h": 37
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 43,
+        "h": 37
+      },
+      "sourceSize": {
+        "w": 43,
+        "h": 37
+      }
+    },
+    "obs_gifts": {
+      "frame": {
+        "x": 0,
+        "y": 155,
+        "w": 27,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 35
+      }
+    }
+  },
+  "meta": {
+    "image": "obs_nakatomato_mini.png",
+    "format": "RGBA8888",
+    "scale": "1",
+    "size": {
+      "w": 64,
+      "h": 190
+    }
+  }
+}

@@ -3,6 +3,7 @@ import { LAYOUTS } from './layouts';
 import { TUNING } from './tuning';
 import {
   ARENA_IDS,
+  CLASSIC_ARENAS,
   type ArenaSetting,
   type BrickType,
   type ExpandedLayout,
@@ -62,7 +63,9 @@ export function expandLayout(def: LayoutDef, opts: { flipV?: boolean; remix?: nu
   }
   const cells = rows.map((r) => r + mirror(r));
   const bumpers = (def.bumpers ?? []).map((b) => ({ ...b }));
-  return { id: def.id, arena: def.arena, name: def.name, cols: COLS, rows: ROWS, cells, bumpers };
+  const movers = (def.movers ?? []).map((m) => ({ ...m }));
+  const drones = (def.drones ?? []).map((d) => ({ ...d }));
+  return { id: def.id, arena: def.arena, name: def.name, cols: COLS, rows: ROWS, cells, bumpers, movers, drones };
 }
 
 export function countChars(layout: ExpandedLayout, pred: (type: BrickType) => boolean): number {
@@ -198,6 +201,45 @@ export function validateLayout(def: LayoutDef): string[] {
       problems.push(`${tag}: bumper ${i} is outside the brick area`);
     }
   }
+
+  // Sliding bands (Update 2). They must be on real rows, wide enough to look like a belt, free of
+  // stone (stone never moves) and must not be so quick that a ball cannot follow them.
+  const movers = def.movers ?? [];
+  for (const [i, m] of movers.entries()) {
+    if (m.row < 0 || m.row >= ROWS || m.c0 < 0 || m.c1 >= COLS || m.c1 - m.c0 < 3) {
+      problems.push(`${tag}: mover ${i} is outside the grid or narrower than 4 cells`);
+      continue;
+    }
+    if (m.every < 20 || m.every > 120) problems.push(`${tag}: mover ${i} every=${m.every} is outside 20..120 ticks`);
+    const band = lay.cells[m.row].slice(m.c0, m.c1 + 1);
+    if (band.includes('#')) problems.push(`${tag}: mover ${i} carries stone`);
+    if (!/[^.]/.test(band)) problems.push(`${tag}: mover ${i} row ${m.row} is empty (nothing to slide)`);
+    if (!band.includes('.')) problems.push(`${tag}: mover ${i} row ${m.row} is full (a full band cannot visibly slide)`);
+  }
+  // Point symmetry (a half turn of the field swaps the players): every mover has a partner on row 21-r
+  // that slides the other way, so neither player gets the easier belt.
+  for (const [i, m] of movers.entries()) {
+    const twin = movers.find((o) => o.row === ROWS - 1 - m.row && o.c0 === COLS - 1 - m.c1 && o.c1 === COLS - 1 - m.c0);
+    if (!twin || twin.dir !== -m.dir || twin.every !== m.every) {
+      problems.push(`${tag}: mover ${i} (row ${m.row}) has no mirrored partner`);
+    }
+  }
+
+  // Drones: whole patrol path inside the brick area (never near a shield), a bounded speed.
+  for (const [i, d] of (def.drones ?? []).entries()) {
+    const r = TUNING.drone.radius;
+    const x0 = d.x - d.ampX - r;
+    const x1 = d.x + d.ampX + r;
+    if (x0 < TUNING.drone.minX || x1 > TUNING.drone.maxX) problems.push(`${tag}: drone ${i} patrols outside x ${TUNING.drone.minX}..${TUNING.drone.maxX}`);
+    if (d.y - d.ampY - r < TUNING.field.top + 10 || d.y + d.ampY + r > TUNING.field.bottom - 10) {
+      problems.push(`${tag}: drone ${i} leaves the field`);
+    }
+    // Speed of a triangle wave = 4 * amp / period px per tick on each axis.
+    const sx = (4 * d.ampX) / d.periodX * 60;
+    const sy = (4 * d.ampY) / d.periodY * 60;
+    if (Math.hypot(sx, sy) > TUNING.drone.maxSpeed) problems.push(`${tag}: drone ${i} is too fast (${Math.hypot(sx, sy).toFixed(0)} px/s)`);
+    if (d.periodX < 60 || d.periodY < 60) problems.push(`${tag}: drone ${i} has a period under 60 ticks`);
+  }
   return problems;
 }
 
@@ -210,7 +252,9 @@ export function validateAllLayouts(): string[] {
     out.push(...validateLayout(l));
   }
   for (const arena of ARENA_IDS) {
-    if (LAYOUTS.filter((l) => l.arena === arena).length < 3) out.push(`arena ${arena} has fewer than 3 layouts`);
+    const need = (CLASSIC_ARENAS as readonly string[]).includes(arena) ? 3 : 2;
+    const n = LAYOUTS.filter((l) => l.arena === arena && !l.ladderOnly).length;
+    if (n < need) out.push(`arena ${arena} has fewer than ${need} layouts`);
   }
   return out;
 }
@@ -221,7 +265,9 @@ export function validateAllLayouts(): string[] {
  * from every arena.
  */
 export function pickLayouts(arena: ArenaSetting, count: number, rng: Rng): LayoutPick[] {
-  const pool = arena === 'random' ? LAYOUTS.slice() : LAYOUTS.filter((l) => l.arena === arena);
+  // `by_level` never reaches here (the sim builds ladder picks); treat a stray one like random.
+  const open = LAYOUTS.filter((l) => !l.ladderOnly);
+  const pool = arena === 'random' || arena === 'by_level' ? open : open.filter((l) => l.arena === arena);
   rng.shuffle(pool);
   const picks: LayoutPick[] = [];
   for (let i = 0; i < count; i++) {

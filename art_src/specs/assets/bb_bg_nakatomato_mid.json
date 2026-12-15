@@ -1,0 +1,26 @@
+{
+  "mode": "backdrop",
+  "output": "games/bridge-brawl/bg_nakatomato_mid.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "path": "env/nakatomato_roof.png",
+  "depth": "mid",
+  "size": [960, 540],
+  "levels": [16, 184],
+  "ramp": [
+    "2e222f",
+    "323353",
+    "484a77",
+    "0b5e65",
+    "547e64",
+    "7f708a"
+  ],
+  "warm": [
+    "2e222f",
+    "45293f",
+    "753c54",
+    "694f62",
+    "966c6c"
+  ],
+  "threshold": 15,
+  "chroma": "green"
+}

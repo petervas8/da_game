@@ -16,4 +16,6 @@ export interface Ctx {
   directorCooldown: number;
   /** Ticks until the next power-up spawn (counts only while playing). */
   pickupTimer: number;
+  /** Ticks until the next elevator group (Nakatomato Plaza). */
+  elevatorTimer: number;
 }

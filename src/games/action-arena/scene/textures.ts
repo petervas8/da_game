@@ -6,7 +6,7 @@
  */
 import type * as Phaser from 'phaser';
 import type { EntityKind, PlatformState, TrapEffect } from '../sim/types';
-import { backdropKey } from '../assets';
+import { backdropKey, STORY_FRAMES } from '../assets';
 import { C } from './art/colors';
 import { buildImage, buildSheet, INK, Pix } from './art/pix';
 import { arenaSpriteFrames, hash, star } from './art/sprites';
@@ -34,7 +34,9 @@ export class ArenaTextures {
     let r = this.cache.get(name);
     if (r !== undefined) return r;
     const tm = this.scene.textures;
-    if (tm.exists(SHIPPED_ATLAS) && tm.get(SHIPPED_ATLAS).has(name)) r = { key: SHIPPED_ATLAS, frame: name };
+    const story = STORY_FRAMES[name];
+    if (story && tm.exists(story[0]) && tm.get(story[0]).has(story[1])) r = { key: story[0], frame: story[1] };
+    else if (tm.exists(SHIPPED_ATLAS) && tm.get(SHIPPED_ATLAS).has(name)) r = { key: SHIPPED_ATLAS, frame: name };
     else if (tm.exists(name) && tm.get(name).key === name && !tm.get(CODE_ATLAS).has(name)) r = { key: name, frame: undefined };
     else if (tm.get(CODE_ATLAS).has(name)) r = { key: CODE_ATLAS, frame: name };
     else r = null;

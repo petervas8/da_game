@@ -1,0 +1,23 @@
+{
+  "mode": "backdrop",
+  "output": "games/chaos-crew/floor_nakatomato.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "path": "env/nakatomato_floor.png",
+  "depth": "far",
+  "size": [960, 540],
+  "levels": [5, 173],
+  "ramp": [
+    "323353",
+    "484a77",
+    "625565",
+    "7f708a"
+  ],
+  "warm": [
+    "45293f",
+    "694f62",
+    "753c54",
+    "966c6c"
+  ],
+  "threshold": 15,
+  "smooth": true
+}

@@ -174,6 +174,10 @@ export function glyphSpec(family: GlyphFamily, button: HintButton): GlyphSpec {
       return { kind: 'shoulder', label: ps ? 'L1' : 'LB' };
     case 'r':
       return { kind: 'shoulder', label: ps ? 'R1' : 'RB' };
+    case 'l2':
+      return { kind: 'shoulder', label: ps ? 'L2' : 'LT' };
+    case 'r2':
+      return { kind: 'shoulder', label: ps ? 'R2' : 'RT' };
     case 'start':
       return { kind: 'pill', label: ps ? 'OPT' : 'START' };
     case 'select':

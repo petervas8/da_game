@@ -1,0 +1,33 @@
+{
+  "mode": "backdrop",
+  "output": "games/chaos-crew/floor_doomas_manor.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "path": "env/doomas_manor_floor.png",
+  "depth": "far",
+  "size": [
+    960,
+    540
+  ],
+  "levels": [
+    3,
+    147
+  ],
+  "ramp": [
+    "2e222f",
+    "45293f",
+    "694f62",
+    "625565",
+    "7f708a",
+    "7f708a"
+  ],
+  "warm": [
+    "2e222f",
+    "45293f",
+    "694f62",
+    "753c54",
+    "966c6c",
+    "ab947a"
+  ],
+  "threshold": 22,
+  "smooth": true
+}

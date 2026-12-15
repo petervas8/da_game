@@ -4,7 +4,8 @@ import type { PlayerSlot } from '@/core/contracts';
 import { t } from '@/core/i18n';
 import { settings } from '@/core/settings';
 import { PAL, ui, type Banner, type ButtonHints } from '@/core/ui';
-import { ARENAS } from '../data/arenas';
+import { arenaNameKey } from '../data/arenas';
+import { LEVELS } from '../data/levels';
 import { GUESTS } from '../data/guests';
 import { TUNING } from '../data/tuning';
 import type { ChaosPhase, ChaosState } from '../sim';
@@ -58,18 +59,21 @@ export class Cards {
 
   private intro(s: ChaosState): void {
     const scene = this.scene, plan = s.plan;
-    const p = this.root = ui.panel(scene, 256, 150, 448, 235, { cut: 9 }).setDepth(90);
+    const p = this.root = ui.panel(scene, 236, 134, 488, 268, { cut: 9 }).setDepth(90);
     const guest = t('chaos.' + GUESTS[plan.vip].nameKey);
-    const level = t('chaos.level', { n: s.level, total: s.levelCount });
-    p.add(ui.text(scene, 224, 13, level, 'title', { align: 'center', color: PAL.textDim }));
-    p.add(ui.text(scene, 224, 42, t('chaos.' + ARENAS[plan.arena].nameKey), 'display', { align: 'center', color: PAL.focus, outline: true }));
-    p.add(scene.add.image(85, 133, 'vip_' + plan.vip));
-    this.sparkle = scene.add.image(85, 133, 'vip_sparkle', 0);
+    const row = LEVELS[plan.ladderLevel - 1];
+    const level = t('chaos.level', { n: plan.ladderLevel, total: LEVELS.length }) + '  •  ' + row.name;
+    p.add(ui.text(scene, 244, 13, level, 'title', { align: 'center', color: PAL.textDim }));
+    p.add(ui.text(scene, 244, 40, t('chaos.' + arenaNameKey(plan.arena)), 'display', { align: 'center', color: PAL.focus, outline: true }));
+    // What is new on this level (UPDATE_2: the level card says what is new).
+    p.add(ui.text(scene, 244, 84, row.intro, 'body', { align: 'center', color: 0x8ff8e2 }));
+    p.add(scene.add.image(105, 166, 'vip_' + plan.vip));
+    this.sparkle = scene.add.image(105, 166, 'vip_sparkle', 0);
     p.add(this.sparkle);
-    p.add(ui.text(scene, 137, 107, t('chaos.vip_is', { guest }), 'title', { color: PAL.focus }));
-    p.add(ui.text(scene, 137, 139, t('chaos.vip_hint', { guest }), 'body'));
+    p.add(ui.text(scene, 157, 140, t('chaos.vip_is', { guest }), 'title', { color: PAL.focus }));
+    p.add(ui.text(scene, 157, 172, t('chaos.vip_hint', { guest }), 'body'));
     const rule = plan.quota ? t('chaos.quota', { n: plan.quota }) : t('chaos.row_vip') + '  +' + TUNING.pointsVip;
-    p.add(ui.text(scene, 224, 188, plan.bonus ? t('chaos.level_bonus') : rule, 'title', { align: 'center', color: 0x8ff8e2 }));
+    p.add(ui.text(scene, 244, 222, plan.bonus ? t('chaos.level_bonus') : rule, 'title', { align: 'center', color: 0x8ff8e2 }));
   }
 
   private scores(s: ChaosState): void {
@@ -80,8 +84,8 @@ export class Cards {
     const y = card ? 70 : 164;
     const p = this.root = ui.panel(scene, 480 - width / 2, y, width, h, { cut: 10 }).setDepth(90);
     const next = s.arenaOrder[s.level];
-    const title = card ? t('chaos.level_n', { n: s.level }) + '   /   ' + t('chaos.' + ARENAS[s.plan.arena].nameKey)
-      : t('chaos.next', { arena: t('chaos.' + ARENAS[next].nameKey) });
+    const title = card ? t('chaos.level_n', { n: s.plan.ladderLevel }) + '   /   ' + t('chaos.' + arenaNameKey(s.plan.arena))
+      : t('chaos.next', { arena: t('chaos.' + arenaNameKey(next)) });
     p.add(ui.text(scene, width / 2, 12, title, 'title', { align: 'center', color: PAL.focus }));
     const inset = Math.round((width - w) / 2);
     const rows = s.cards[0].rows;

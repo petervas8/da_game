@@ -1,0 +1,27 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/mz2_incontinental_trick.png",
+  "prompt_file": "art_src/prompts/mz2_kits.md",
+  "rows": [
+    {
+      "path": "props/mz2_incontinental.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          962,
+          968,
+          1200,
+          1208
+        ]
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "names": [
+        "coin"
+      ],
+      "padding": 4
+    }
+  ]
+}

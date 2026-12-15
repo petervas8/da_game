@@ -1,0 +1,27 @@
+{
+  "mode": "block",
+  "output": "games/action-arena/arena_nostromop_lift.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "env/nostromop_wall.png",
+  "size": [
+    100,
+    12
+  ],
+  "top": [
+    "8ff8e2",
+    "0b8a8f",
+    "323353"
+  ],
+  "joint": 25,
+  "tile": [
+    100,
+    5
+  ],
+  "crop": [
+    147,
+    0,
+    361,
+    98
+  ],
+  "height": 4
+}

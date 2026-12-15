@@ -54,17 +54,18 @@ export const GAME_IDS: readonly GameId[] = [
  *  b      back / block-dodge / secondary action
  *  x      attack / use
  *  y      special
- *  l, r   shoulder buttons (game specific, always optional)
+ *  l, r   shoulder buttons L1/R1 (game specific, always optional)
+ *  l2, r2 triggers L2/R2 (game specific, always optional; Action Arena v2: Super / Block)
  *  start  pause
  *  select reserved (unused in gameplay)
  *  up/down/left/right  digital directions (d-pad, keys, or stick past 0.5)
  */
 export type ButtonId =
-  | 'a' | 'b' | 'x' | 'y' | 'l' | 'r' | 'start' | 'select'
+  | 'a' | 'b' | 'x' | 'y' | 'l' | 'r' | 'l2' | 'r2' | 'start' | 'select'
   | 'up' | 'down' | 'left' | 'right';
 
 export const BUTTON_IDS: readonly ButtonId[] = [
-  'a', 'b', 'x', 'y', 'l', 'r', 'start', 'select', 'up', 'down', 'left', 'right',
+  'a', 'b', 'x', 'y', 'l', 'r', 'l2', 'r2', 'start', 'select', 'up', 'down', 'left', 'right',
 ];
 
 export type ButtonMap = Record<ButtonId, boolean>;
@@ -87,7 +88,7 @@ export interface InputFrame {
 
 export function emptyButtons(): ButtonMap {
   return {
-    a: false, b: false, x: false, y: false, l: false, r: false,
+    a: false, b: false, x: false, y: false, l: false, r: false, l2: false, r2: false,
     start: false, select: false, up: false, down: false, left: false, right: false,
   };
 }
@@ -231,10 +232,15 @@ export interface LadderLevel {
   intro?: string;
 }
 
-/** One picture-and-words line on the rules card. `icon` is a texture key (plus frame). */
+/**
+ * One picture-and-words line on the rules card. `icon` is a texture key (plus frame) of a real game
+ * sprite. `fallback` (`'pg:<name>'`, a drawn pictogram) is used when that texture is not loaded yet,
+ * which happens for art the game paints in code only when its scene starts.
+ */
 export interface HowToItem {
   icon: string;
   frame?: string | number;
+  fallback?: string;
   text: string;
 }
 
@@ -283,9 +289,39 @@ export const CHARACTER_FRAMES = [
 ] as const;
 export type CharacterFrame = (typeof CHARACTER_FRAMES)[number];
 
+/**
+ * Optional 4th sheet ("combat", Action Arena v2). A hero atlas MAY carry these six extra frames in a
+ * fourth row (576x384 instead of 576x288). Heroes without the sheet still ship the 18 required frames,
+ * so code must ask through `resolveCharacterFrame` (src/core/characters), never assume they exist.
+ * tools/sprite_pipeline.py reads this list. Full-size atlases only: the mini atlases never have them.
+ */
+export const COMBAT_FRAMES = [
+  'crouch_0', 'low_0', 'kick_0', 'kick_1', 'uppercut_0', 'throw_0',
+] as const;
+export type CombatFrame = (typeof COMBAT_FRAMES)[number];
+/** Any frame a hero atlas can hold: 18 required plus 6 optional combat frames. */
+export type HeroFrame = CharacterFrame | CombatFrame;
+
 export const CHAR_CELL = 96;
 export const CHAR_FEET_X = 48;
 export const CHAR_FEET_Y = 88;
+
+/**
+ * Mini scale (about 2/3) for Maze Mayhem and Chaos Crew. Same 18 frame names, same 3 palettes, but
+ * reduced offline from the raw art (`tools/sprite_pipeline.py --mini`), never scaled at runtime.
+ * Atlas keys are `<id>_mini` and `<id>_mini_v1..v3`. tools/sprite_pipeline.py reads these four numbers.
+ */
+export const CHAR_MINI_CELL = 64;
+export const CHAR_MINI_FEET_X = 32;
+export const CHAR_MINI_FEET_Y = 59;
+/** Standing height from feet to top of head (the full size is 56). */
+export const CHAR_MINI_HEIGHT = 38;
+
+/** Chaos Crew guest atlases `guests_mini` and `guest_sash_mini`: 48 px cell, feet at row 40, figures about 36 px. */
+export const GUEST_MINI_CELL = 48;
+export const GUEST_MINI_FEET_Y = 40;
+/** Maze Mayhem mini tile, in logical pixels (the full tile is 48). Chasers and tools are drawn for it. */
+export const MAZE_MINI_TILE = 32;
 
 /** Shared animation table: name -> frames, fps, loop. Registered once per character atlas. */
 export const CHARACTER_ANIMS: Record<

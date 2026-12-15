@@ -1,0 +1,139 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/mz2_nostromop_furn.png",
+  "prompt_file": "art_src/prompts/mz2_kits.md",
+  "rows": [
+    {
+      "path": "props/mz2_nostromop.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          47,
+          90,
+          295,
+          313
+        ],
+        [
+          365,
+          62,
+          581,
+          320
+        ],
+        [
+          648,
+          92,
+          919,
+          308
+        ],
+        [
+          975,
+          74,
+          1212,
+          314
+        ]
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "names": [
+        "cargo",
+        "reactor",
+        "medkit",
+        "locker"
+      ]
+    },
+    {
+      "path": "props/mz2_nostromop.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          47,
+          372,
+          295,
+          616
+        ],
+        [
+          336,
+          374,
+          610,
+          609
+        ],
+        [
+          659,
+          391,
+          900,
+          609
+        ],
+        [
+          977,
+          370,
+          1196,
+          616
+        ]
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "names": [
+        "fan",
+        "pipes",
+        "cat",
+        "seat"
+      ]
+    },
+    {
+      "path": "props/mz2_nostromop.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          26,
+          698,
+          371,
+          891
+        ],
+        [
+          388,
+          698,
+          685,
+          891
+        ],
+        [
+          709,
+          704,
+          1012,
+          891
+        ]
+      ],
+      "size": [
+        64,
+        32
+      ],
+      "names": [
+        "console",
+        "mess_table",
+        "bunk"
+      ]
+    },
+    {
+      "path": "props/mz2_nostromop.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          1040,
+          650,
+          1205,
+          921
+        ]
+      ],
+      "size": [
+        32,
+        64
+      ],
+      "names": [
+        "cryo_pod"
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@
  * becomes a steady red rim when flashes are off.
  */
 import type * as Phaser from 'phaser';
+import { popActor } from '@/core/fx';
 import { settings } from '@/core/settings';
 import { TUNING } from '../data/tuning';
 import type { Bandit } from '../sim/types';
@@ -78,6 +79,7 @@ export class BanditViews {
   private make(): View {
     const s = this.scene;
     const body = s.add.image(0, 0, SHEET.bandit, 'bandit_sneak_walk_0');
+    popActor(s, body, { rim: { frames: (name) => !name.endsWith('_rim') } });
     const rim = s.add.image(0, 0, SHEET.bandit, 'bandit_counter_idle_0_rim');
     const alarm = s.add.image(0, 0, SHEET.hud, 'alarm_0').setDepth(53);
     const paws = [0, 1, 2].map(() => s.add.image(0, 0, SHEET.hud, 'paw_full').setDepth(53));

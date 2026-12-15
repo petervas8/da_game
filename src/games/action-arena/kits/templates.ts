@@ -8,6 +8,7 @@ import type {
   AnimName, Box, CueDef, EntityDef, HitboxDef, HitDef, KitDef, KitStats, MoveDef, MoveSlot, MoveTag, PhaseDef,
   StatusDef, TrapEffect,
 } from '../sim/types';
+import { deriveV2 } from './v2';
 
 /** A move plus the entities it spawns. */
 export interface Built {
@@ -618,30 +619,11 @@ export interface KitSpec {
   botUse?: KitDef['botUse'];
 }
 
-/** Puts the pieces together, giving each special its slot id and namespacing entity keys. */
+/**
+ * A v1 kit spec. Since Arena v2 every v1 kit is converted automatically to a v2 kit (`deriveV2` in
+ * v2.ts): its specials become motion specials, its up special the recovery, its Heavy the forward +
+ * heavy punch signature. Content agents replace these files with `buildKitV2` kits.
+ */
 export function buildKit(s: KitSpec): KitDef {
-  const moves: Record<string, MoveDef> = { ...normals(s.normals), heavy: heavy(s.heavy) };
-  const entities: Record<string, EntityDef> = {};
-  const slots: [MoveSlot, Built][] = [['nspec', s.nspec], ['sspec', s.sspec], ['uspec', s.uspec], ['dspec', s.dspec]];
-  for (const [slot, b] of slots) {
-    const rename = (k: string): string => `${slot}_${k}`;
-    const fixPhases = (m: MoveDef): MoveDef => ({
-      ...m,
-      onGrab: m.onGrab ? `${slot}_${m.onGrab}` : undefined,
-      phases: m.phases.map((p) => ({
-        ...p,
-        spawn: p.spawn?.map((sp) => ({ ...sp, entity: rename(sp.entity) })),
-        counter: p.counter ? { ...p.counter, move: `${slot}_${p.counter.move}` } : undefined,
-      })),
-    });
-    moves[slot] = { ...fixPhases(b.move), id: slot };
-    for (const ex of b.extra ?? []) moves[`${slot}_${ex.id}`] = { ...fixPhases(ex), id: `${slot}_${ex.id}` };
-    for (const [k, e] of Object.entries(b.entities ?? {})) {
-      entities[rename(k)] = { ...e, explode: e.explode ? rename(e.explode) : undefined };
-    }
-  }
-  return {
-    id: s.id, name: s.name, weightClass: s.weightClass, speed: s.speed,
-    stats: statsFor(s.weightClass, s.speed, s.stats), moves, entities, botHints: s.botHints, botUse: s.botUse,
-  };
+  return deriveV2(s);
 }

@@ -59,9 +59,12 @@ export function checkGate(w: World): void {
   w.emit({ type: 'gateOpen', c: s.maze.exit.c, r: s.maze.exit.r });
 }
 
-/** Heroes a chaser may hunt: out of the pen, not blinking after a capture, not disguised. */
+/**
+ * Heroes a chaser may hunt: out of the pen, off coin floor, out of live smoke, not blinking after a
+ * capture, not disguised.
+ */
 export function targetable(h: HeroState): boolean {
-  return h.status === 'active' && !h.inPen && h.graceTicks === 0 && h.disguiseTicks === 0;
+  return h.status === 'active' && !h.inPen && !h.safe && !h.hidden && h.graceTicks === 0 && h.disguiseTicks === 0;
 }
 
 /**

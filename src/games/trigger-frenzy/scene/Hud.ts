@@ -13,6 +13,7 @@ import { drawPanel } from '@/core/ui/panel';
 import { PlayerBadge } from '@/core/ui/PlayerBadge';
 import { text } from '@/core/ui/text';
 import { TUNING } from '../data/tuning';
+import { triggerFrenzyDef } from '../def';
 import type { TriggerState } from '../sim/types';
 import { C } from './art/colors';
 import { SHEET } from './textures';
@@ -47,6 +48,8 @@ export class Hud {
   private readonly plate: Phaser.GameObjects.Graphics;
   private readonly levelText: Phaser.GameObjects.BitmapText;
   private readonly banditPaws: Phaser.GameObjects.Image[] = [];
+  private readonly goalText: Phaser.GameObjects.BitmapText;
+  private lastGoal = -1;
   private readonly timeText: Phaser.GameObjects.BitmapText;
   private lastLevel = -1;
   private lastChased = -1;
@@ -66,6 +69,7 @@ export class Hud {
     }
     this.plate = scene.add.graphics().setDepth(80);
     this.levelText = text(scene, GAME_W / 2, 6, '', 'body', { align: 'center' }).setDepth(81);
+    this.goalText = text(scene, GAME_W / 2, 24, '', 'small', { align: 'center', color: PAL.focus }).setDepth(82).setVisible(false);
     for (let k = 0; k < 8; k++) this.banditPaws.push(scene.add.image(0, 0, SHEET.hud, 'paw_full').setDepth(81).setVisible(false));
     this.timeText = text(scene, GAME_W / 2, 40, '', 'body', { align: 'center', color: PAL.danger }).setDepth(81).setVisible(false);
   }
@@ -147,19 +151,22 @@ export class Hud {
   }
 
   private updatePlate(s: TriggerState): void {
-    const level = s.levelIndex;
+    const level = s.ladderLevel;
     const left = s.timeLeft;
     const secs = Math.ceil(left / 60);
     const showTime = s.phase === 'play' && secs <= 15;
-    if (level === this.lastLevel && s.banditsChased === this.lastChased && s.banditsTotal === this.lastTotal && (showTime ? secs : -1) === this.lastTime) return;
+    if (level === this.lastLevel && s.banditsChased === this.lastChased && s.banditsTotal === this.lastTotal && s.goalDone === this.lastGoal && (showTime ? secs : -1) === this.lastTime) return;
     this.lastLevel = level;
     this.lastChased = s.banditsChased;
     this.lastTotal = s.banditsTotal;
+    this.lastGoal = s.goalDone;
     this.lastTime = showTime ? secs : -1;
-    this.levelText.setText(t('trigger.level_hud', { n: level + 1, total: s.levelCount }));
+    this.levelText.setText(t('trigger.level_hud', { n: level, total: triggerFrenzyDef.ladder?.length ?? s.levelCount }));
     const n = Math.min(this.banditPaws.length, s.banditsTotal);
     const pw = 14;
-    const w = Math.max(this.levelText.width + 16, n * pw + 16);
+    const goalOn = s.goal > 0;
+    this.goalText.setVisible(goalOn).setText(goalOn ? t('trigger.goal_hud', { done: Math.min(s.goalDone, s.goal), goal: s.goal }) : '');
+    const w = Math.max(this.levelText.width + 16, n * pw + 16, goalOn ? this.goalText.width + 16 : 0);
     const g = this.plate;
     g.clear();
     drawPanel(g, Math.round(GAME_W / 2 - w / 2), 2, Math.round(w), 38, { cut: 4, alpha: 0.85 });

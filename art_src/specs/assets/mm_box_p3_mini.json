@@ -1,0 +1,6 @@
+{
+  "mini_of": "mm_box_p3",
+  "output": "games/maze-mayhem/box_p3_mini.png",
+  "prompt_file": "art_src/prompts/props.md",
+  "scale": 0.666667
+}

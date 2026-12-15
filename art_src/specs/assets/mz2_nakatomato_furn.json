@@ -1,0 +1,139 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/mz2_nakatomato_furn.png",
+  "prompt_file": "art_src/prompts/mz2_kits.md",
+  "rows": [
+    {
+      "path": "props/mz2_nakatomato.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          55,
+          66,
+          289,
+          297
+        ],
+        [
+          361,
+          40,
+          580,
+          307
+        ],
+        [
+          648,
+          70,
+          922,
+          297
+        ],
+        [
+          1000,
+          64,
+          1198,
+          295
+        ]
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "names": [
+        "copier",
+        "tree",
+        "mail",
+        "server"
+      ]
+    },
+    {
+      "path": "props/mz2_nakatomato.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          48,
+          379,
+          270,
+          609
+        ],
+        [
+          340,
+          387,
+          595,
+          603
+        ],
+        [
+          656,
+          390,
+          911,
+          602
+        ],
+        [
+          994,
+          377,
+          1201,
+          614
+        ]
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "names": [
+        "planter",
+        "gifts",
+        "ac_unit",
+        "chair"
+      ]
+    },
+    {
+      "path": "props/mz2_nakatomato.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          15,
+          702,
+          302,
+          900
+        ],
+        [
+          324,
+          729,
+          617,
+          889
+        ],
+        [
+          637,
+          687,
+          931,
+          900
+        ]
+      ],
+      "size": [
+        64,
+        32
+      ],
+      "names": [
+        "cubicle",
+        "sofa",
+        "reception"
+      ]
+    },
+    {
+      "path": "props/mz2_nakatomato.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          1006,
+          650,
+          1189,
+          939
+        ]
+      ],
+      "size": [
+        32,
+        64
+      ],
+      "names": [
+        "car"
+      ]
+    }
+  ]
+}

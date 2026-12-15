@@ -27,6 +27,26 @@ ART_NEEDS also lists split border pieces (`wall_border_top/_left/…`, corners) 
 `floor_shadow_n`: not used by the scene yet (one `wall_border` frame for all edges; the floor
 shadow under walls is painted by the scene).
 
+## Story places (Update 2) — `bs_tiles_<place>`, `bs_bg_<place>_far/_mid`
+
+Places: `nakatomato`, `nostromop`, `thunderdump`, `volcano_lair`. All four atlases and backgrounds are
+shipped (see `art_src/specs/story_kits_a.md` / `_b.md`). The scene checks every optional frame and
+falls back to a plain floor or crate when one is missing; `scene/art/tiles.ts` has code stand-ins.
+
+| Place | Frame | Status | Used for |
+|---|---|---|---|
+| nakatomato | `pad_0..3`, `elevator` | final-art | lift stops; `elevator` is the floor under a stop. The second lift shaft is tinted orange in code |
+| nakatomato | `crate` (glass) | final-art | breakable glass block |
+| nostromop | `vent` | final-art | air vent floor; the scene draws a pixel arrow over it for the push direction |
+| nostromop | `pad_0..3`, `airlock`, `slime_pod` | awaiting-use | not used: Airlock Run has vents only (one new thing per level) |
+| thunderdump | `ice_a`, `ice_b` | final-art | oil slick (slippery, same rules as ice) |
+| thunderdump | `oil_drum` | final-art | explosive drum |
+| thunderdump | `tyre_wall` | final-art | the pillars |
+| thunderdump | `oil_slick` | awaiting-use | not used: `ice_a/b` already draw the slick |
+| volcano_lair | `lava_crack` | final-art | lava crack floor; the scene adds an orange warning glow (code) |
+| volcano_lair | `conveyor_right/down/left/up` | final-art | belt floor |
+| volcano_lair | `laser_grid` | awaiting-use | not used |
+
 ## Sprites — `bs_sprites` from `games/bomb-squad/bs_sprites.png/.json`
 
 | Frame | Size | Frames | Status | For the artist |

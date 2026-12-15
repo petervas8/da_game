@@ -162,6 +162,34 @@ export interface FrameDef {
 }
 
 /**
+ * Nearest-neighbour copy of a frame at `ratio` (2/3 for the mini props, 3/4 for the bouncer), sampled
+ * at pixel centres. Only the code-drawn STAND-INS use it, so a missing `_mini` atlas still gives
+ * props that match the mini footprints. Painted atlases never go through here. `dy` moves the result
+ * down (negative: up) after sampling.
+ */
+export function shrinkFrame(f: FrameDef, ratio: number, w = Math.round(f.w * ratio), h = Math.round(f.h * ratio), dy = 0): FrameDef {
+  return {
+    name: f.name,
+    w,
+    h,
+    paint(p) {
+      const src = new Pix(f.w, f.h);
+      f.paint(src);
+      for (let y = 0; y < h; y++) {
+        const sy = Math.floor((y - dy + 0.5) / ratio);
+        if (sy < 0 || sy >= f.h) continue;
+        for (let x = 0; x < w; x++) {
+          const sx = Math.min(f.w - 1, Math.floor((x + 0.5) / ratio));
+          const i = (sy * f.w + sx) * 4;
+          if (src.data[i + 3] === 0) continue;
+          p.px(x, y, (src.data[i] << 16) | (src.data[i + 1] << 8) | src.data[i + 2], src.data[i + 3] / 255);
+        }
+      }
+    },
+  };
+}
+
+/**
  * Builds one canvas texture holding all frames (shelf packing, 1 px gutter). If `key` already
  * exists (a shipped atlas, or built by an earlier match) nothing is painted.
  * Returns false when the texture already existed.

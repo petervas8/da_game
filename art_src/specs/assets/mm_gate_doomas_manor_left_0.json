@@ -1,0 +1,14 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/gate_doomas_manor_left_0.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "path": "props/doomas_manor_gates.png",
+  "chroma": "green",
+  "boxes": [
+    [28, 138, 431, 561]
+  ],
+  "size": [48, 48],
+  "turns": [
+    3
+  ]
+}

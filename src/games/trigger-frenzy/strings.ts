@@ -3,8 +3,9 @@ import { registerStrings } from '@/core/i18n';
 /** Trigger Frenzy UI text. Keys live under `trigger.` (ARCHITECTURE 4.3). */
 export const TRIGGER_STRINGS: Record<string, string> = {
   level: 'LEVEL {n}',
-  level_sub: '{bandits} RACCOON BANDITS  -  {set}',
-  level_sub_one: '1 RACCOON BANDIT  -  {set}',
+  level_named: 'LEVEL {n}: {name}',
+  level_sub: '{intro}  -  {set}',
+  goal_hud: 'TARGETS {done}/{goal}',
   level_hud: 'LEVEL {n}/{total}',
   cleared: 'WAVE CLEARED!',
   time_up: 'TIME UP!',
@@ -42,6 +43,10 @@ export const TRIGGER_STRINGS: Record<string, string> = {
   set_studio: 'Studio Range',
   set_desert: 'Desert Outpost',
   set_city: 'City Street',
+  set_nakatomato: 'Nakatomato Plaza',
+  set_doomas_manor: 'Le Doomas Manor',
+  set_volcano_lair: "Dr. Nope's Lair",
+  set_thunderdump: 'Thunderdump',
 };
 
 registerStrings('trigger', TRIGGER_STRINGS);

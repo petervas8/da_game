@@ -1,0 +1,140 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/mz2_incontinental_furn.png",
+  "prompt_file": "art_src/prompts/mz2_kits.md",
+  "rows": [
+    {
+      "path": "props/mz2_incontinental.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          72,
+          40,
+          288,
+          313
+        ],
+        [
+          368,
+          79,
+          583,
+          306
+        ],
+        [
+          684,
+          66,
+          871,
+          311
+        ],
+        [
+          986,
+          61,
+          1177,
+          310
+        ]
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "names": [
+        "bell_cart",
+        "puppy",
+        "speaker",
+        "washer"
+      ]
+    },
+    {
+      "path": "props/mz2_incontinental.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          63,
+          356,
+          292,
+          612
+        ],
+        [
+          375,
+          367,
+          581,
+          606
+        ],
+        [
+          672,
+          352,
+          879,
+          607
+        ],
+        [
+          962,
+          371,
+          1192,
+          603
+        ]
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "names": [
+        "palm",
+        "safe",
+        "mannequin",
+        "armchair"
+      ],
+      "solid": true
+    },
+    {
+      "path": "props/mz2_incontinental.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          41,
+          692,
+          336,
+          883
+        ],
+        [
+          360,
+          668,
+          649,
+          890
+        ],
+        [
+          670,
+          701,
+          994,
+          879
+        ]
+      ],
+      "size": [
+        64,
+        32
+      ],
+      "names": [
+        "coin_counter",
+        "bar",
+        "sofa"
+      ]
+    },
+    {
+      "path": "props/mz2_incontinental.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          1038,
+          639,
+          1183,
+          908
+        ]
+      ],
+      "size": [
+        32,
+        64
+      ],
+      "names": [
+        "bath"
+      ]
+    }
+  ]
+}

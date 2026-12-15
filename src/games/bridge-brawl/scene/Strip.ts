@@ -7,7 +7,8 @@
 import type * as Phaser from 'phaser';
 import type { PlayerSlot } from '@/core/contracts';
 import { CharacterSprite } from '@/core/characters';
-import type { Fx } from '@/core/fx';
+import { popActor, quietBackdrop, type Fx } from '@/core/fx';
+import { TUNING } from '../data/tuning';
 import { settings } from '@/core/settings';
 import { hasAsset } from '@/core/assets';
 import { audio } from '@/core/audio';
@@ -79,8 +80,11 @@ export class StripView {
     this.heroes = slots.map((slot, side) => {
       const h = new CharacterSprite(scene, slot);
       h.setFacing(side === 0 ? 1 : -1);
+      popActor(scene, h.body);
       return h;
     });
+    // UPDATE_2 pop: the skyline behind the race strip recedes (deck, planks and heroes stay)
+    quietBackdrop(scene, { depth: D_BG + 0.5, amount: 0.28, h: TUNING.field.top });
   }
 
   /** New level: arena look, cliff lengths and empty bridges. */

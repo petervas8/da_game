@@ -1,0 +1,6 @@
+{
+  "mini_of": "mm_crate_nakatomato",
+  "output": "games/maze-mayhem/crate_nakatomato_mini.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "scale": 0.666667
+}

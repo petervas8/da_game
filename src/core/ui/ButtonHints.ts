@@ -6,7 +6,7 @@ import * as Phaser from 'phaser';
 import { GAME_H, GAME_W, type ControlHint } from '@/core/contracts';
 import { input } from '@/core/input';
 import { FONT_LINE } from './fonts';
-import { familyFor, glyphSpec, makeGlyph, GLYPH_H, type GlyphFamily } from './glyphs';
+import { familyFor, glyphSpec, makeGlyph, GLYPH_H, type GlyphFamily, type GlyphSpec } from './glyphs';
 import { PAL } from './palette';
 import { text } from './text';
 
@@ -73,22 +73,34 @@ export class ButtonHints extends Phaser.GameObjects.Container {
 
   private rebuild(): this {
     this.family = this.currentFamily();
-    this.row.removeAll(true);
-    let x = 0;
     const gy = Math.floor((HINTS_H - GLYPH_H) / 2);
     const ty = Math.floor((HINTS_H - FONT_LINE.body) / 2);
-    for (const h of this.hints) {
-      const g = makeGlyph(this.scene, x, gy, glyphSpec(this.family, h.button));
+    const spec = this.hints.map((h) => glyphSpec(this.family!, h.button));
+    // Nine hints (move, four face buttons, L1 R1 L2 R2) do not fit with the roomy gaps, so close up the
+    // gaps (never scale: ART_BIBLE needs whole pixels) when the bar would run off the screen.
+    let total = 0;
+    for (const gap of [14, 8]) {
+      total = this.layout(spec, gap, gy, ty);
+      if (total <= GAME_W - 24) break;
+    }
+    const align = this.opts.align ?? 'center';
+    this.row.x = align === 'left' ? 12 : align === 'right' ? GAME_W - 12 - total : Math.round((GAME_W - total) / 2);
+    return this;
+  }
+
+  /** Lays the hints out with `gap` px between them. Returns the row width. */
+  private layout(spec: GlyphSpec[], gap: number, gy: number, ty: number): number {
+    this.row.removeAll(true);
+    let x = 0;
+    this.hints.forEach((h, i) => {
+      const g = makeGlyph(this.scene, x, gy, spec[i]);
       this.row.add(g);
       x += (g.getData('w') as number) + 4;
       const label = text(this.scene, x, ty, h.label, 'body', { color: PAL.textDim });
       this.row.add(label);
-      x += Math.ceil(label.width) + 14;
-    }
-    const total = Math.max(0, x - 14);
-    const align = this.opts.align ?? 'center';
-    this.row.x = align === 'left' ? 12 : align === 'right' ? GAME_W - 12 - total : Math.round((GAME_W - total) / 2);
-    return this;
+      x += Math.ceil(label.width) + gap;
+    });
+    return Math.max(0, x - gap);
   }
 }
 

@@ -1,0 +1,27 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/mz2_nakatomato_trick.png",
+  "prompt_file": "art_src/prompts/mz2_kits.md",
+  "rows": [
+    {
+      "path": "props/mz2_nakatomato.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          979,
+          981,
+          1217,
+          1223
+        ]
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "names": [
+        "vent"
+      ],
+      "padding": 2
+    }
+  ]
+}

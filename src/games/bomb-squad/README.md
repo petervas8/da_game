@@ -155,6 +155,22 @@ During 'end' flames and crumbling blocks keep burning down (and may reveal power
 and the result are frozen. Placements rank by round wins, then KOs, then fewer self-KOs
 (`score` = round wins, `detail` = "n KOs"). Ties share a rank.
 
+## Update 2: ladder, story arenas and hazards
+
+- `data/ladder.ts`: 10 levels (`bs_01`..`bs_10`). A match is rounds: round r plays level
+  `startLevel + r - 1` (clamped at 10) when the arena setting is **By level** (default). The sim reads
+  `settings.startLevel`; the scene records each finished round with `progress.recordFinished`
+  (human seated only). Any other arena setting ignores the ladder (`state.level` = 0).
+- New arenas `nakatomato`, `nostromop`, `thunderdump`, `volcano_lair` (`data/arenas.ts` legend lists the
+  new map characters). All maps are the same after a half turn, so every corner is equal.
+- Hazards, all in the pure sim: **belts** (`G_BELT`, carry a hero 0.6 px/tick, never a bomb), **lava
+  cracks** (`G_LAVA`, `state.lava[i]` ticks to eruption, 75 tick warning glow, fire like a flame with no
+  killer), **air vents** (`G_VENT`, shove a resting bomb along `state.flow[i]`; `ventPush` in `slide.ts`),
+  **explosive drums** (`state.drum[i]`, a `T_SOFT` tile that blasts for range 2 when it has crumbled;
+  credit goes to who lit it), **four pads** (pairs 0<->1, 2<->3, `padPartner`). Oil slicks reuse ice.
+- The CPU forecast (`sim/danger.ts`) knows lava, vents and drums; bots never settle on pads, belts or lava.
+- Events added: `vent_push`, `lava_erupt`; `round_start` carries `level` and `levelId`.
+
 ## Design choices beyond GAME_DESIGN
 
 - **Corner assist has no distance cap** (GAME_DESIGN says up to 14 px). The hero's centre is always inside

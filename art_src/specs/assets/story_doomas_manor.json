@@ -1,0 +1,106 @@
+{
+  "mode": "sprite",
+  "output": "env/doomas_manor/props.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "rows": [
+    {
+      "path": "props/doomas_manor.png",
+      "chroma": "green",
+      "boxes": [
+        [1122, 12, 1413, 337]
+      ],
+      "size": [48, 48],
+      "names": [
+        "bookcase"
+      ]
+    },
+    {
+      "path": "props/doomas_manor.png",
+      "chroma": "green",
+      "boxes": [
+        [45, 375, 318, 702]
+      ],
+      "size": [48, 48],
+      "names": [
+        "cake"
+      ]
+    },
+    {
+      "path": "props/doomas_manor.png",
+      "chroma": "green",
+      "boxes": [
+        [384, 386, 694, 697]
+      ],
+      "size": [48, 48],
+      "names": [
+        "candles"
+      ]
+    },
+    {
+      "path": "props/doomas_manor.png",
+      "chroma": "green",
+      "boxes": [
+        [773, 390, 1032, 689]
+      ],
+      "size": [48, 48],
+      "names": [
+        "goat"
+      ]
+    },
+    {
+      "path": "props/doomas_manor.png",
+      "chroma": "green",
+      "boxes": [
+        [1120, 369, 1419, 694]
+      ],
+      "size": [48, 48],
+      "names": [
+        "dumbwaiter"
+      ]
+    },
+    {
+      "path": "props/doomas_manor.png",
+      "chroma": "green",
+      "boxes": [
+        [38, 732, 321, 1074]
+      ],
+      "size": [48, 48],
+      "names": [
+        "portrait"
+      ]
+    },
+    {
+      "path": "props/doomas_manor.png",
+      "chroma": "green",
+      "boxes": [
+        [389, 755, 682, 1058]
+      ],
+      "size": [48, 48],
+      "names": [
+        "trophy"
+      ]
+    },
+    {
+      "path": "props/doomas_manor.png",
+      "chroma": "green",
+      "boxes": [
+        [751, 733, 1056, 1058]
+      ],
+      "size": [48, 48],
+      "names": [
+        "chandelier"
+      ]
+    },
+    {
+      "path": "props/doomas_manor.png",
+      "chroma": "green",
+      "boxes": [
+        [1101, 748, 1430, 1069]
+      ],
+      "size": [48, 48],
+      "names": [
+        "hideout"
+      ]
+    }
+  ]
+}

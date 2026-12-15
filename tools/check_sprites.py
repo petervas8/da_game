@@ -6,11 +6,13 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageSequence
 
 from palette import INK, is_palette_only
-from sprite_pipeline import ART, ASSETS, MANIFEST, ROOT, CELL, X, Y, contract
+from sprite_pipeline import ART, ASSETS, MANIFEST, ROOT, CELL, X, Y, FULL, MINI, combat_frames, contract
 from sprite_pixels import outline
 
 
-def check(hero):
+def check(hero, prof=FULL):
+    CELL, X, Y, sfx = prof.cell, prof.x, prof.y, prof.suffix
+    stand = prof.height
     names, anims = contract()
     manifest = json.loads(MANIFEST.read_text())
     rows = {e["path"]: e for e in manifest}
@@ -28,12 +30,17 @@ def check(hero):
         assert image.tobytes() == outline(image).tobytes(), image.filename
         return image
 
-    atlas_json = shipped(ASSETS / f"characters/{hero}.json")
+    atlas_json = shipped(ASSETS / f"characters/{hero}{sfx}.json")
     frames = json.loads(atlas_json.read_text())["frames"]
-    assert list(frames) == names
-    png("icons", hero, (48, 48))
-    png("portraits", hero, (160, 160))
-    atlases = [png("characters", hero + suffix, (576, 288)) for suffix in ("", "_v1", "_v2", "_v3")]
+    # The combat sheet is optional: all six extra frames in a 4th row, or none (and always none for mini).
+    extra = combat_frames() if prof is FULL and combat_frames()[0] in frames else []
+    assert list(frames) == names + extra
+    names = names + extra
+    atlas_rows = 3 + bool(extra)
+    if prof is FULL:
+        png("icons", hero, (48, 48))
+        png("portraits", hero, (160, 160))
+    atlases = [png("characters", hero + sfx + suffix, (CELL * 6, CELL * atlas_rows)) for suffix in ("", "_v1", "_v2", "_v3")]
     assert len({im.tobytes() for im in atlases}) == 4
     for v in atlases[1:]:
         assert v.getchannel("A").tobytes() == atlases[0].getchannel("A").tobytes()
@@ -46,11 +53,11 @@ def check(hero):
         l, t, r, b = poses[0].getbbox()
         assert 0 < l < r < CELL and 0 < t < b <= Y, name
         if name.startswith("idle"):
-            assert b == Y and b - t == (56 if name == "idle_0" else 55)
+            assert b == Y and b - t == (stand if name == "idle_0" else stand - 1)
             feet = np.flatnonzero(np.asarray(poses[0])[Y - 4:Y, :, 3].any(axis=0))
             assert abs((int(feet[0]) + int(feet[-1]) + 1) / 2 - X) <= 1
 
-    with Image.open(ART / f"review/{hero}_anims.gif") as preview:
+    with Image.open(ART / f"review/{hero}{sfx}_anims.gif") as preview:
         assert preview.size == (384, 384)
         it = iter(ImageSequence.Iterator(preview))
         for group, repeats in [("idle", 2), ("run", 5), ("attack", 4), ("special", 3), ("victory", 4)]:
@@ -60,7 +67,7 @@ def check(hero):
                 ms += next(it).info["duration"]
                 assert abs(ms - 1000 * (i + 1) / fps) <= 5.01, frame
         assert next(it, None) is None
-    print(f"{hero}: atlas, anchors, colours, variants, outline, timing and provenance passed")
+    print(f"{hero}{sfx}: atlas, anchors, colours, variants, outline, timing and provenance passed")
 
 
 def mockup(first, second):
@@ -84,10 +91,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("heroes", nargs="+")
     parser.add_argument("--mockup", action="store_true", help="use first two heroes in the size test")
+    parser.add_argument("--mini", action="store_true", help="check the <id>_mini atlases instead of the full ones")
     args = parser.parse_args()
     for hero in args.heroes:
-        check(hero)
-    if args.mockup:
+        check(hero, MINI if args.mini else FULL)
+    if args.mockup and not args.mini:
         if len(args.heroes) < 2:
             parser.error("--mockup needs two heroes")
         mockup(*args.heroes[:2])

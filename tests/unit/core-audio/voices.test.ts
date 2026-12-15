@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GAME_IDS } from '@/core/contracts';
+import { CHARACTERS } from '@/data/characters';
 import { ANNOUNCER, ANNOUNCER_REPEAT_MS, BARK_GAP_MS, VOICES, VOICE_EVENT_RULES, announceKey } from '@/data/voices';
 import type { VoiceLine } from '@/data/voices';
 import { VoiceDirector, estimateMs } from '@/core/audio/voiceDirector';
@@ -55,7 +56,8 @@ describe('voice data', () => {
   });
 
   it('every character from the roster has an entry and tuxinator has samples', () => {
-    expect(Object.keys(VOICES).length).toBe(21);
+    expect(Object.keys(VOICES).length).toBe(CHARACTERS.length + 1); // heroes + announcer
+    for (const c of CHARACTERS) expect(VOICES[c.id]?.length, c.id).toBeGreaterThan(20);
     expect(VOICES.tuxinator.length).toBeGreaterThan(5);
   });
 });

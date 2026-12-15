@@ -203,6 +203,12 @@ export interface TriggerState {
   phaseTick: number;
   levelIndex: number;
   levelCount: number;
+  /** 1-based ladder number of the first level of this match, and of the current level. */
+  startLevel: number;
+  ladderLevel: number;
+  /** Targets popped this level and the goal of a targets-only level (0 = raccoons decide). */
+  goalDone: number;
+  goal: number;
   difficulty: Difficulty;
   /** Setting as chosen ('random' allowed). */
   themeSetting: string;
@@ -237,7 +243,7 @@ export interface TriggerState {
 }
 
 export type TriggerEvent =
-  | { type: 'level_start'; level: number; theme: ThemeId; bandits: number }
+  | { type: 'level_start'; level: number; ladderLevel: number; levelId: string; name: string; intro: string; stars: number; theme: ThemeId; bandits: number; goal: number }
   | { type: 'go'; level: number }
   | { type: 'spawn'; id: number; kind: ThingKind | 'bandit'; sub: string; lane: Lane; x: number; y: number }
   | { type: 'despawn'; id: number; kind: ThingKind | 'bandit' }

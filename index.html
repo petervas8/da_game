@@ -3,12 +3,22 @@
   <head>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#0b0b12" />
     <title>Action Arcade</title>
     <style>
-      html, body { margin: 0; height: 100%; background: #0b0b12; overflow: hidden; }
+      html, body {
+        margin: 0; height: 100%; background: #0b0b12; overflow: hidden;
+        /* A phone must never scroll, pull-to-refresh, zoom or select text while playing. */
+        overscroll-behavior: none; touch-action: none;
+        -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+        -webkit-text-size-adjust: 100%;
+      }
       /* Phaser's FIT mode sizes and centres the canvas inside #game (letterboxed). */
-      #game { width: 100vw; height: 100vh; }
+      /* The touch layer is a child of #game, so it stays visible in fullscreen. dvh = the visible height on phones. */
+      #game { position: relative; width: 100vw; height: 100vh; height: 100dvh; }
       canvas {
         display: block;
         image-rendering: pixelated;

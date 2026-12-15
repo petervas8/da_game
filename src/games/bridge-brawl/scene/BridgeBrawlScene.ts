@@ -13,6 +13,7 @@ import { session } from '@/core/session';
 import { MatchScene } from '@/core/game/MatchScene';
 import { t } from '@/core/i18n';
 import { input } from '@/core/input';
+import { progress } from '@/core/progress';
 import { Banner } from '@/core/ui/Banner';
 import { PAL } from '@/core/ui/palette';
 import { bridgeBrawlDef } from '../def';
@@ -124,11 +125,21 @@ export class BridgeBrawlScene extends MatchScene {
     const s = this.state;
     if (s.phase === 'card' && !this.card && s.card) {
       const last = s.level >= s.levels;
-      this.card = new ScoreCardView(this, this.frames, s.card, this.seats, s.levels, last);
+      this.card = new ScoreCardView(this, this.frames, s.card, this.seats, s.levels, last, this.cardTitle(s));
     } else if (s.phase !== 'card' && this.card) {
       this.card.destroy();
       this.card = null;
     }
+  }
+
+  /** Card header: the ladder level and its name when the ladder picked the level. */
+  private cardTitle(s: BridgeState): string | undefined {
+    const row = this.ladderRow(s.ladderId);
+    return row ? t('bb.card_title_ladder', { n: s.ladderNumber, total: s.ladderTotal, name: row.name }) : undefined;
+  }
+
+  private ladderRow(id: string) {
+    return id ? bridgeBrawlDef.ladder?.find((l) => l.id === id) : undefined;
   }
 
   private checkHurry(): void {
@@ -156,6 +167,14 @@ export class BridgeBrawlScene extends MatchScene {
     switch (e.type) {
       case 'level_start':
         this.onLevelStart(e.level, e.levels, e.name);
+        break;
+      case 'drone_hit':
+        audio.sfx('bounce', { volume: 0.8, rate: 1.5 });
+        this.field.droneHit(e.drone);
+        this.fx.burst(e.x, e.y, 'spark', { count: 5 });
+        break;
+      case 'row_shift':
+        this.field.shiftRow(e.row, e.c0, e.c1, e.dir);
         break;
       case 'launch':
         audio.sfx('whoosh', { volume: 0.45, pan: e.owner === 0 ? -0.6 : 0.6 });
@@ -278,10 +297,18 @@ export class BridgeBrawlScene extends MatchScene {
     const s = this.state;
     if (level !== this.builtLevel) this.buildLevel(s);
     const arena = t(`bb.arena_${s.arena}`);
-    const title = level === levels && levels > 1 ? t('bb.final_level') : t('bb.level', { n: level, total: levels });
+    const row = this.ladderRow(s.ladderId);
+    let title = level === levels && levels > 1 ? t('bb.final_level') : t('bb.level', { n: level, total: levels });
     let sub = t('bb.arena_layout', { arena, layout: layoutName });
+    if (row) {
+      // Ladder level: its number on the ladder, its name, and one honest line about what is new.
+      title = t('bb.ladder_title', { level: t('bb.ladder_level', { n: s.ladderNumber, total: s.ladderTotal }), name: row.name });
+      sub = t('bb.ladder_sub', { arena, intro: row.intro ?? '' });
+    }
     if (level === 1 && this.matchConfig.heatLabel) sub = `${this.matchConfig.heatLabel}  -  ${sub}`;
-    new Banner(this, title, { subtitle: sub, ms: level === 1 ? 1300 : 1600, y: level === 1 ? 400 : 300, sfx: level === 1 ? null : 'whoosh' });
+    new Banner(this, title, {
+      subtitle: sub, ms: row ? 2400 : level === 1 ? 1300 : 1600, y: level === 1 ? 400 : 300, sfx: level === 1 ? null : 'whoosh',
+    });
     const key = level === levels && levels > 1 ? 'final_round' : `round_${Math.min(5, level)}`;
     if (level > 1 || levels > 1) audio.announce(key, { priority: 1 });
     if (!this.introVoiced) {
@@ -325,6 +352,9 @@ export class BridgeBrawlScene extends MatchScene {
   }
 
   private onLevelEnd(reason: 'trophy' | 'timeout' | 'timeout_tie', winner: number | null): void {
+    // A finished ladder level counts for the player's saved progress (not when the match is quit).
+    const id = this.state.ladderId;
+    if (id && this.humanSeated && bridgeBrawlDef.ladder) progress.recordFinished(bridgeBrawlDef.id, bridgeBrawlDef.ladder, id);
     this.strip.finishRace(winner, reason === 'trophy');
     const name = winner !== null ? PLAYER_LABELS[this.seats[winner].index] : '';
     const title = reason === 'trophy' ? t('bb.trophy') : reason === 'timeout' ? t('bb.time_up') : t('bb.tie');

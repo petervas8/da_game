@@ -1,10 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { hitstunFor, knockback } from '@/games/action-arena/sim/combat';
 import {
-  COMBO_DECAY_MIN, DI_MAX_DEG, GETUP_TICKS, HITSTUN_CAP, ROLL_INVULN, SHIELD_MAX,
+  COMBO_DECAY_MIN, DI_MAX_DEG, GETUP_TICKS, HITSTUN_CAP, ROLL_INVULN,
 } from '@/games/action-arena/sim/constants';
 import type { HitDef } from '@/games/action-arena/sim/types';
-import { makeSim, place, step, tap } from './helpers';
+import { makeSim, place, step, tap, type Pad } from './helpers';
+import type { ArenaSim } from '@/games/action-arena/sim/arenaSim';
+
+/** Forward + heavy punch (the signature overhead) from player `who`, who faces right. */
+function signature(sim: ArenaSim, pads: Pad[], who: number): void {
+  pads[who].stick(1, 0);
+  tap(sim, pads, who, 'y');
+  pads[who].stick(0, 0);
+}
 
 const H: HitDef = { damage: 10, kbBase: 30, kbGrowth: 100, angle: 45 };
 
@@ -43,9 +51,8 @@ describe('hits in the sim', () => {
       const { sim, pads } = makeSim({ kits: ['default', kit] });
       place(sim, 0, 400, 1); place(sim, 1, 440, -1);
       sim.state.fighters[1].damage = 80;
-      pads[0].hold('x');
-      step(sim, pads, 70);
-      pads[0].release('x');
+      signature(sim, pads, 0);
+      step(sim, pads, 30);
       const x0 = sim.state.fighters[1].x;
       step(sim, pads, 40);
       return sim.state.fighters[1].x - x0;
@@ -80,11 +87,11 @@ describe('hits in the sim', () => {
       const { sim, pads } = makeSim();
       place(sim, 0, 400, 1); place(sim, 1, 440, -1);
       sim.state.fighters[1].damage = 60;
-      pads[0].hold('x');
-      step(sim, pads, 30);
-      pads[0].release('x');
-      pads[1].stick(sx, sy);
+      signature(sim, pads, 0);
       const v = sim.state.fighters[1];
+      // DI is read in hit-stop: tilt only once the hit lands (Up before it would just jump)
+      for (let i = 0; i < 40 && v.hitstop === 0; i++) step(sim, pads);
+      pads[1].stick(sx, sy);
       for (let i = 0; i < 40 && !(v.lvx || v.lvy); i++) step(sim, pads);
       return (Math.atan2(v.lvy, v.lvx) * 180) / Math.PI;
     };
@@ -100,7 +107,7 @@ describe('hits in the sim', () => {
   it('combo counter grows while the victim is stunned and the stats keep the longest combo', () => {
     const { sim, pads } = makeSim();
     place(sim, 0, 400, 1); place(sim, 1, 430, -1);
-    for (let i = 0; i < 3; i++) { tap(sim, pads, 0, 'x'); step(sim, pads, 5); }
+    for (const b of ['x', 'x', 'y'] as const) { tap(sim, pads, 0, b); step(sim, pads, 6); }
     step(sim, pads, 20);
     expect(sim.state.fighters[0].stats.longestCombo).toBeGreaterThanOrEqual(2);
   });
@@ -119,67 +126,104 @@ describe('hits in the sim', () => {
   });
 });
 
-describe('shield, shield break and dodges', () => {
-  it('shield blocks a jab, shrinks, and regenerates when dropped', () => {
+describe('block, guard crush and dodges (ARENA_V2 1)', () => {
+  /** Player 1 blocks (R2), crouching when `low`; player 0 then does `attack`. */
+  function blocked(attack: (sim: ArenaSim, pads: Pad[]) => void, low = false, gap = 30) {
     const { sim, pads } = makeSim();
-    place(sim, 0, 400, 1); place(sim, 1, 430, -1);
-    pads[1].hold('b');
-    step(sim, pads, 2);
-    const ev = [...tap(sim, pads, 0, 'x'), ...step(sim, pads, 8)];
-    const v = sim.state.fighters[1];
-    expect(ev.some((e) => e.type === 'shieldHit')).toBe(true);
+    place(sim, 0, 400, 1); place(sim, 1, 400 + gap, -1);
+    pads[1].hold('r2');
+    if (low) pads[1].stick(0, 1);
+    step(sim, pads, 3);
+    const ev = [];
+    attack(sim, pads);
+    ev.push(...step(sim, pads, 30));
+    return { sim, pads, ev, v: sim.state.fighters[1] };
+  }
+  const jab = (sim: ArenaSim, pads: Pad[]) => { tap(sim, pads, 0, 'x'); };
+  const shin = (sim: ArenaSim, pads: Pad[]) => { pads[0].stick(0, 1); step(sim, pads, 2); tap(sim, pads, 0, 'a'); };
+
+  it('holding R2 blocks a mid hit: no damage, a block event, a little pushback', () => {
+    const { ev, v } = blocked(jab);
+    expect(ev.some((e) => e.type === 'block' && e.victim === 1)).toBe(true);
     expect(v.damage).toBe(0);
-    expect(v.shieldHp).toBeLessThan(SHIELD_MAX - 4);
-    const low = v.shieldHp;
-    pads[1].clear();
-    step(sim, pads, 60);
-    expect(v.shieldHp).toBeGreaterThan(low + 5);
+    expect(v.act).toBe('shield');
   });
 
-  it('a charged Heavy breaks a shield into a long stun', () => {
-    const { sim, pads } = makeSim();
-    place(sim, 0, 400, 1); place(sim, 1, 440, -1);
-    pads[1].hold('b');
-    pads[0].hold('x');
-    step(sim, pads, 20);
-    pads[0].release('x');
-    const ev = step(sim, pads, 30);
-    expect(ev.some((e) => e.type === 'shieldBreak')).toBe(true);
-    expect(sim.state.fighters[1].act).toBe('shieldbreak');
+  it('a low hit beats a standing block; a crouching block stops it', () => {
+    const stand = blocked(shin);
+    expect(stand.v.damage).toBeGreaterThan(0);
+    const crouch = blocked(shin, true);
+    expect(crouch.v.crouching).toBe(true);
+    expect(crouch.v.damage).toBe(0);
+    expect(crouch.ev.some((e) => e.type === 'block' && e.crouching)).toBe(true);
   });
 
-  it('holding shield until it empties breaks it', () => {
+  it('the signature overhead crushes a guard into a long stun', () => {
+    const { ev, v } = blocked((sim, pads) => signature(sim, pads, 0), false, 40);
+    expect(ev.some((e) => e.type === 'guardCrush')).toBe(true);
+    expect(v.act).toBe('shieldbreak');
+  });
+
+  it('a crouching block loses to an overhead (jump-in heavy punch)', () => {
+    const { v } = blocked((sim, pads) => {
+      const a = sim.state.fighters[0];
+      a.grounded = false; a.act = 'air'; a.groundId = -1; a.y = 380; a.vy = 1;
+      tap(sim, pads, 0, 'y');
+    }, true, 34);
+    expect(v.damage).toBeGreaterThan(0);
+  });
+
+  it('blocking never runs out: holding R2 for ten seconds is fine', () => {
     const { sim, pads } = makeSim();
     place(sim, 1, 430, -1);
-    pads[1].hold('b');
+    pads[1].hold('r2');
     const ev = step(sim, pads, 600);
-    expect(ev.some((e) => e.type === 'shieldBreak')).toBe(true);
+    expect(ev.some((e) => e.type === 'guardCrush' || e.type === 'shieldBreak')).toBe(false);
+    expect(sim.state.fighters[1].act).toBe('shield');
   });
 
-  it('projectiles die on shields', () => {
+  it('specials chip a blocker but chip can never finish anyone in Health', () => {
+    const { sim, pads } = makeSim({ settings: { mode: 'deathmatch' } });
+    place(sim, 0, 300, 1); place(sim, 1, 340, -1);
+    const v = sim.state.fighters[1];
+    v.hp = 3;
+    pads[1].hold('r2');
+    step(sim, pads, 3);
+    // a rush super is all chip hits
+    sim.state.fighters[0].meter = 100;
+    tap(sim, pads, 0, 'l2');
+    const ev = step(sim, pads, 120);
+    expect(ev.some((e) => e.type === 'block' && e.victim === 1 && e.chip > 0)).toBe(true);
+    expect(v.hp).toBeGreaterThanOrEqual(1);
+    expect(v.eliminated).toBe(false);
+  });
+
+  it('projectiles die on a block', () => {
     const { sim, pads } = makeSim();
     place(sim, 0, 300, 1); place(sim, 1, 480, -1);
-    pads[1].hold('b');
-    const ev = [...tap(sim, pads, 0, 'y'), ...step(sim, pads, 60)];
+    pads[1].hold('r2');
+    const ev = [...tap(sim, pads, 0, 'r'), ...step(sim, pads, 60)];
     expect(ev.some((e) => e.type === 'entityEnd' && e.reason === 'shield')).toBe(true);
-    expect(sim.state.fighters[1].damage).toBe(0);
+    // a shot chips a fifth of its damage
+    expect(sim.state.fighters[1].damage).toBeLessThan(1);
   });
 
-  it('dodge roll has invulnerable frames and moves the fighter', () => {
+  it('block + left or right rolls with invulnerable frames', () => {
     const { sim, pads } = makeSim();
     place(sim, 1, 430, -1);
     const v = sim.state.fighters[1];
-    pads[1].hold('b').stick(1, 0);
+    pads[1].hold('r2');
+    step(sim, pads, 2);
+    pads[1].stick(1, 0);
     step(sim, pads, 1);
     expect(v.act).toBe('roll');
     step(sim, pads, ROLL_INVULN[0] + 1);
-    // a hit during the invulnerable window misses
     place(sim, 0, v.x - 30, 1);
     const ev = [...tap(sim, pads, 0, 'x'), ...step(sim, pads, 5)];
     expect(ev.some((e) => e.type === 'hit' && e.victim === 1)).toBe(false);
     pads[1].clear();
     step(sim, pads, 30);
-    expect(v.x).toBeGreaterThan(500);
+    expect(v.x).toBeGreaterThan(470);
   });
 
   it('air dodge has invulnerable frames', () => {
@@ -187,7 +231,7 @@ describe('shield, shield break and dodges', () => {
     place(sim, 1, 430, -1, 300);
     const v = sim.state.fighters[1];
     v.grounded = false; v.act = 'air'; v.groundId = -1;
-    tap(sim, pads, 1, 'b');
+    tap(sim, pads, 1, 'r2');
     step(sim, pads, 3);
     place(sim, 0, v.x - 30, 1, v.y);
     const a = sim.state.fighters[0];

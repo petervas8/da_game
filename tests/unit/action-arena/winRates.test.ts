@@ -1,5 +1,5 @@
 /**
- * Kit balance with level-3 bots (Knockout, 3 lives, every pairing played from both sides, all arenas).
+ * Kit balance with level-3 bots (Health mode, 150 HP, the default; every pairing played from both sides, all arenas).
  *
  * Default run: every kit plays a fixed reference set. Fails if a kit's overall win rate is outside
  * 35-65% or any single pairing is outside 25-75%.
@@ -29,7 +29,7 @@ function playPairing(t: Table, a: number, b: number, seeds: number): void {
       const [x, y] = swap ? [b, a] : [a, b];
       const r = runBotMatch({
         kits: [KIT_IDS[x], KIT_IDS[y]], levels: [3, 3], seed: 20_000 + a * 1000 + b * 50 + s,
-        settings: { mode: 'knockout', lives: 3, arena: ARENA_IDS[(s + a + b) % ARENA_IDS.length], items: 'low', hazards: true },
+        settings: { mode: 'deathmatch', health: 150, arena: ARENA_IDS[(s + a + b) % ARENA_IDS.length], items: 'low', hazards: true },
       });
       t.games[x][y]++;
       t.games[y][x]++;
@@ -73,8 +73,8 @@ const emptyTable = (): Table => ({
   games: KIT_IDS.map(() => KIT_IDS.map(() => 0)),
 });
 
-describe('kit win rates (level 3 bots, Knockout, 3 lives, every arena)', () => {
-  it.skipIf(FULL)(`every kit vs the reference set (${REFERENCE.join(', ')}): kits 35-65%, pairings 25-75%`, { timeout: 600_000 }, () => {
+describe('kit win rates (level 3 bots, Health 150, every arena)', () => {
+  it.skipIf(FULL)(`every kit vs the reference set (${REFERENCE.join(', ')}): kits 35-65%, pairings 25-75%`, { timeout: 1_800_000 }, () => {
     const t = emptyTable();
     const refs = REFERENCE.map((id) => KIT_IDS.indexOf(id));
     const done = new Set<string>();

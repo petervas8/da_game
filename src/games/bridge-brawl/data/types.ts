@@ -1,6 +1,13 @@
-export type ArenaId = 'canyon' | 'rooftop' | 'mansion';
-export type ArenaSetting = ArenaId | 'random';
-export const ARENA_IDS: readonly ArenaId[] = ['canyon', 'rooftop', 'mansion'];
+export type ArenaId =
+  | 'canyon' | 'rooftop' | 'mansion'
+  | 'nakatomato' | 'nostromop' | 'volcano_lair' | 'thunderdump';
+/** `by_level` = the ladder picks the map and the layout (default). `random` = any layout. */
+export type ArenaSetting = ArenaId | 'random' | 'by_level';
+export const ARENA_IDS: readonly ArenaId[] = [
+  'canyon', 'rooftop', 'mansion', 'nakatomato', 'nostromop', 'volcano_lair', 'thunderdump',
+];
+/** The three original arenas (they keep their own 3-layout rule). */
+export const CLASSIC_ARENAS: readonly ArenaId[] = ['canyon', 'rooftop', 'mansion'];
 
 export type BrickType =
   | 'color' | 'big' | 'plank' | 'stone'
@@ -21,6 +28,34 @@ export interface BumperDef {
   phase: number;
 }
 
+/**
+ * A sliding band of bricks ("elevator", "convoy"). Every `every` ticks the cells of row `row`
+ * between columns c0..c1 (inclusive, full 24-column grid) rotate one cell in direction `dir`
+ * (+1 right, -1 left) and wrap around. Grid coordinates, not pixels.
+ */
+export interface MoverDef {
+  row: number;
+  c0: number;
+  c1: number;
+  dir: 1 | -1;
+  every: number;
+}
+
+/**
+ * The security drone: a round enemy that patrols the field and bounces every ball it meets.
+ * Triangle-wave patrol (exact, no trig) around (x, y): +-ampX / +-ampY, one period in ticks per axis.
+ */
+export interface DroneDef {
+  x: number;
+  y: number;
+  ampX: number;
+  ampY: number;
+  periodX: number;
+  periodY: number;
+  /** 0..1 start offset within the period. */
+  phase: number;
+}
+
 export interface LayoutDef {
   id: string;
   arena: ArenaId;
@@ -32,6 +67,12 @@ export interface LayoutDef {
    */
   rows: readonly string[];
   bumpers?: readonly BumperDef[];
+  /** Sliding brick bands (full-grid rows / columns). */
+  movers?: readonly MoverDef[];
+  /** Security drones. */
+  drones?: readonly DroneDef[];
+  /** Only the ladder uses it: left out of the Random pool and of its arena's fixed pool. */
+  ladderOnly?: boolean;
 }
 
 /** A fully expanded layout: `cells` is `rows` strings of `cols` characters. */
@@ -43,6 +84,8 @@ export interface ExpandedLayout {
   rows: number;
   cells: string[];
   bumpers: BumperDef[];
+  movers: MoverDef[];
+  drones: DroneDef[];
 }
 
 export interface LayoutPick {
@@ -51,4 +94,8 @@ export interface LayoutPick {
   flipV: boolean;
   /** 0 = original. 1+ rotates the special brick kinds so a reused layout plays differently. */
   remix: number;
+  /** Ladder level this pick belongs to (by-level matches only). */
+  ladderId?: string;
+  /** True when the shields start wide on this level (gentle levels). */
+  wideShields?: boolean;
 }

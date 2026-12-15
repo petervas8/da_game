@@ -1,0 +1,33 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/mz2_nostromop_door.png",
+  "prompt_file": "art_src/prompts/mz2_kits.md",
+  "rows": [
+    {
+      "path": "props/mz2_nostromop_tiles.png",
+      "size": [
+        32,
+        32
+      ],
+      "outline": false,
+      "names": [
+        "ns",
+        "ew"
+      ],
+      "boxes": [
+        [
+          0,
+          160,
+          32,
+          192
+        ],
+        [
+          32,
+          160,
+          64,
+          192
+        ]
+      ]
+    }
+  ]
+}

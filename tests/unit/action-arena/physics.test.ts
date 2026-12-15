@@ -90,20 +90,15 @@ describe('physics: fighters on the stage', () => {
     expect(sim.state.stage.platforms[f.groundId].kind).toBe('thin');
   });
 
-  it('holding down drops through a thin platform; down+A too', () => {
+  it('down twice drops through a thin platform', () => {
     const { sim, pads } = makeSim();
     const f = sim.state.fighters[0];
     place(sim, 0, 295, 1, 320);
     f.groundId = 1;
-    pads[0].stick(0, 1);
-    step(sim, pads, 40);
-    expect(f.y).toBe(420);
-    pads[0].clear();
-    place(sim, 0, 295, 1, 320);
-    f.groundId = 1;
     step(sim, pads, 2);
-    pads[0].stick(0, 1).hold('a');
-    step(sim, pads, 1);
+    pads[0].stick(0, 1); step(sim, pads, 2);
+    pads[0].stick(0, 0); step(sim, pads, 2);
+    pads[0].stick(0, 1); step(sim, pads, 1);
     pads[0].clear();
     expect(f.grounded).toBe(false);
     step(sim, pads, 40);

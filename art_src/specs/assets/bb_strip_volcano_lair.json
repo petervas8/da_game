@@ -1,0 +1,61 @@
+{
+  "mode": "sprite",
+  "output": "games/bridge-brawl/strip_volcano_lair.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "rows": [
+    {
+      "path": "env/volcano_lair_wall.png",
+      "size": [
+        36,
+        8
+      ],
+      "boxes": [
+        [
+          0,
+          0,
+          440,
+          83
+        ]
+      ],
+      "names": [
+        "strip_volcano_lair_ledge"
+      ]
+    },
+    {
+      "path": "env/volcano_lair_wall.png",
+      "size": [
+        12,
+        16
+      ],
+      "boxes": [
+        [
+          438,
+          0,
+          570,
+          178
+        ]
+      ],
+      "names": [
+        "strip_volcano_lair_ledge_end"
+      ]
+    },
+    {
+      "path": "env/volcano_lair_wall.png",
+      "size": [
+        48,
+        24
+      ],
+      "boxes": [
+        [
+          24,
+          186,
+          225,
+          323
+        ]
+      ],
+      "names": [
+        "strip_volcano_lair_rock"
+      ]
+    }
+  ]
+}

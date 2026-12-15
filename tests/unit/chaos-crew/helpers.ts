@@ -27,7 +27,8 @@ export function makeSim(
   settings: Record<string, SettingValue> = {},
   seed = 1,
 ): ChaosSim {
-  return createChaosSim({ players, settings: { levels: 3, difficulty: 'normal', arena: 'wedding_hall', ...settings }, seed });
+  // Ladder level 4 by default: a plain level with power-ups and special guests switched on.
+  return createChaosSim({ players, settings: { levels: 3, difficulty: 'normal', arena: 'wedding_hall', startLevel: 4, ...settings }, seed });
 }
 
 export function neutrals(n: number): InputFrame[] {
@@ -104,6 +105,7 @@ export function addDancer(
     anchorX: o.x,
     anchorY: o.y,
     frozen: false,
+    groove: 0,
   };
   sim.state.dancers.push(d);
   return d;
@@ -153,6 +155,8 @@ export interface MatchReport {
   byKind: Record<string, number>;
   /** Every leader's stuck-ness: longest run of ticks where a leader stayed within 4 px of a spot (play only). */
   stuckMax: number;
+  /** Biggest one-tick move of any leader during play (a safety-net set-down would show here). */
+  jumpMax: number;
   nanSeen: boolean;
   levelsPlayed: number;
   events: Record<string, number>;
@@ -172,6 +176,8 @@ export function runBotMatch(
   const lines: number[][] = [];
   let nanSeen = false;
   let stuckMax = 0;
+  let jumpMax = 0;
+  const last = botLevels.map((_, i) => ({ x: s.leaders[i].x, y: s.leaders[i].y, play: false }));
   const anchor = botLevels.map((_, i) => ({ x: s.leaders[i].x, y: s.leaders[i].y, t: 0 }));
   let ticks = 0;
   while (!sim.over && ticks < maxTicks) {
@@ -187,6 +193,10 @@ export function runBotMatch(
       for (let i = 0; i < players; i++) {
         const l = s.leaders[i];
         if (!Number.isFinite(l.x) || !Number.isFinite(l.y) || !Number.isFinite(l.heading)) nanSeen = true;
+        if (last[i].play) jumpMax = Math.max(jumpMax, Math.hypot(l.x - last[i].x, l.y - last[i].y));
+        last[i].x = l.x;
+        last[i].y = l.y;
+        last[i].play = true;
         const a = anchor[i];
         if (Math.hypot(l.x - a.x, l.y - a.y) > 4) {
           a.x = l.x;
@@ -196,6 +206,7 @@ export function runBotMatch(
       }
     } else {
       for (let i = 0; i < players; i++) {
+        last[i].play = false;
         anchor[i].t = 0;
         anchor[i].x = s.leaders[i].x;
         anchor[i].y = s.leaders[i].y;
@@ -213,6 +224,7 @@ export function runBotMatch(
     catches: [...ms.catches],
     byKind,
     stuckMax,
+    jumpMax,
     nanSeen,
     levelsPlayed: s.history.length,
     events,

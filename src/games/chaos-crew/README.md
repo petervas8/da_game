@@ -7,13 +7,14 @@ Pure rules for the conga game (after "Conga Longa"). No Phaser, no DOM, no `Math
 def.ts                 chaosCrewDef: MinigameDef (1-4 players, 3 settings)
 data/tuning.ts         every number (speeds, radii, times). FIELD rectangle.
 data/guests.ts         five guest types, three power-ups, chaosStrings (English UI text)
-data/levels.ts         level table (hearts, quota, bonus), difficulty, population target
-data/arenas.ts         Wedding Hall, Rooftop Party, Street Parade (props, spawns, floats)
+data/levels.ts         the 12-level ladder (map, hearts, quota, bonus, bouncers), difficulty, population
+data/arenas.ts         Wedding Hall (+ empty L1 hall), Rooftop, Street Parade + 4 story maps
 data/validate.ts       validateArena / validateAllArenas
 sim/sim.ts             createChaosSim(config): ChaosSim
 sim/bot.ts             chaosBot: BotFn<ChaosState>
 sim/view.ts            helpers for scenes (followerDrawPos, livePoints, heartsView, blinkOff)
 sim/types.ts           ChaosState, ChaosEvent and friends
+sim/mechanics.ts       story mechanics (elevator, lights out, spotlight) and the bouncer
 sim/{leaders,dancers,pickups,scoring,path,geometry,ctx}.ts   internals
 ```
 
@@ -24,7 +25,7 @@ sim/{leaders,dancers,pickups,scoring,path,geometry,ctx}.ts   internals
 | Screen | 960 x 540 logical px |
 | HUD strip | y 0..48 |
 | **Playable rectangle** | **x 24..936, y 48..528 (912 x 480)**. `state.field`, `FIELD` in `data/tuning.ts`. |
-| Walls | the rectangle edge. A leader's head centre stays 8 px inside it. |
+| Walls | the rectangle edge. A leader's head centre stays 5 px inside it. |
 | Guest doors | guests spawn 14 px OUTSIDE the rectangle and walk in. Top-edge guests come out from under the HUD strip: draw the HUD (depth 80+) over them. Bottom-edge guests are off screen (y > 540). |
 
 ## Using the sim
@@ -111,14 +112,26 @@ Solo quota (normal): 4, 5, bonus 0, 6, 7, bonus 0, 8 ... Easy x0.75 (min 3), Har
 
 ## Rules as built (numbers in `data/tuning.ts`)
 
-* Leaders move at 150 px/s always. The stick sets a desired heading, turn rate 3.6 rad/s (radius
-  ~42 px, U-turn ~0.87 s). Stick under 0.2 keeps the heading. A 180-degree request keeps turning
-  the way the leader last turned. After a bounce, steering is locked for 14 ticks.
+* UPDATE_3 (mini sprites): heroes, guests and props are the `_mini` art, 2/3 of the old size, so the same
+  field is about twice as roomy. Old -> new: speed 165 -> 120, head radius 8 -> 5, follower hit radius
+  11 -> 6, line spacing 30 -> 21, catch radius 26 -> 17, guest radius 12 -> 8, pickup radius 20 -> 16,
+  bouncer radius 14 -> 10 (speed 44 -> 33, cut radius 24 -> 16), power-up and guest speeds x0.75, turn rates
+  unchanged (5.6 and 11 rad/s: the turning circle is 22 px and 11 px, was 29 and 15). Guests on the floor:
+  13 + 5 per player (was 8 + 3), bonus 32 + 8 per player (was 20 + 5). Props are 2/3 sized (cake r 44 ->
+  29, table r 24 -> 16, speaker stack 64x28 -> 44x18, pool 220x120 -> 148x80, floats 104x46 -> 70x30,
+  lasers 10x120 -> 8x80) and every arena is re-laid for them. Floats and lasers move 25 % slower.
+  A grazing hit on a MOVING prop (a sweeping laser) now turns the leader away, so it cannot be nudged
+  along the side of a laser until the safety net sets it down.
+* Leaders move at 120 px/s always (was 165). The stick sets a desired heading. Turn rate 5.6 rad/s for small
+  corrections, rising to 11 rad/s when the stick asks for 90 degrees or more (`maxTurnFor`): a
+  U-turn takes ~0.35 s, a right angle under 0.25 s (UPDATE_2 "not floaty"). Stick under 0.2 keeps
+  the heading. A 180-degree request keeps turning the way the leader last turned. After a bounce,
+  steering is locked for 10 ticks.
 * Hot Sauce x1.45, Syrup x0.62 (6 s, the newest replaces the older). Turn rate follows speed a
   little, so Hot Sauce is still steerable. Freeze Frame stops all free guests for 6 s.
-* Followers sit at fixed ARC LENGTH (22 px) behind the head on its path history. Speed changes never
+* Followers sit at fixed ARC LENGTH (21 px, mini guests) behind the head on its path history. Speed changes never
   bunch or stretch the line.
-* Catch radius 19 px head-to-guest. New guests join the end.
+* Catch radius 17 px head-to-guest; follower hit radius 6 px. New guests join the end.
 * Crashes (then 90 ticks of blinking, no crash of any kind during it):
   * wall or prop: always solid; bounce to the clearest open heading, last 2 followers freed;
   * own line: cut at the hit follower, the rest freed. The first 3 followers behind the head can
@@ -131,9 +144,10 @@ Solo quota (normal): 4, 5, bonus 0, 6, 7, bonus 0, 8 ... Easy x0.75 (min 3), Har
   The validator forbids the pockets that would cause it, and tests prove it never triggers.
 * Score card (counted from the line when the clock runs out): 25 per guest, +100 per speedy,
   +25 per dancing, +25 per VIP-type guest, +25 per guest inside a same-type run of 3 or more.
-* Free guests: director keeps `plan.population` guests on the floor (12 + 4 per player, 30 + 8 per
-  player in a bonus round), spawns one at the door nearest to any leader who has fewer than 2 guests
-  within 260 px. Speedy 10 %, dancing 12 % (4 % each in a bonus round). Bonus round: 88 % of new
+* Free guests: director keeps `plan.population` guests on the floor (13 + 5 per player, 32 + 8 per
+  player in a bonus round; was 8 + 3 and 20 + 5 before the mini sprites). Wandering guests stop
+  to do their own dance now and then (`groove`, 45 % per new heading, 1.2-2.8 s), spawns one at the door nearest to any leader who has fewer than 2 guests
+  within 195 px (was 260). Speedy 10 %, dancing 12 % (4 % each in a bonus round). Bonus round: 88 % of new
   guests are the VIP type, spawn rate x2.2.
 * Power-ups: first at 6-10 s, then every 8-13 s, max 2 on the floor, at most one per kind, never on a
   float lane, gone after 14 s.
@@ -147,22 +161,25 @@ FX 60-69, player tags 70-79, HUD 80-89, intro/card overlays 90+.
 followers and heads. Heads get `+0.4` so the leader stays above the guest right behind it.
 
 **Followers.** One sprite per follower at `followerDrawPos(f, out)` (whole pixels). Face by the
-sign of `cos(f.angle)` (flipX). Frame = conga step from a shared line clock
-(`(tick / 7 + index) % 4`) so the line ripples. Over each guest draw the **sash overlay**: the
-guest's sash frame tinted with `PLAYER_COLORS[slot]` and, at the sash anchor (see `ART_NEEDS.md`),
-the player's shape glyph (circle, diamond, triangle, square) drawn by the shared ui kit. Same
+sign of `cos(f.angle)` (flipX). Frame = ONE shared conga step for every follower
+(`floor(tick / 8) % 4`, lifted 1 px on the kicks), so the line moves together (UPDATE_2). Over each guest draw the **sash overlay**: the
+guest's sash frame tinted with `PLAYER_COLORS[slot]` and, at the sash anchor (`SASH_ANCHORS` in `scene/guestArt.ts`),
+the player's shape glyph (circle, diamond, triangle, square). The mini sash has a flat 6x6 patch (5x5 on the flower kid's
+odd frames), so the glyph is a solid 5x5 ink silhouette, not the 9x9 tag shape. Same
 colour AND shape on every sash of a line, so lines never get mixed up even in greyscale. Place the
 sash and glyph on the same depth as the guest, `+0.01`.
 
 **Fly-in.** `followerDrawPos` lerps a new guest from where it was caught to its slot over
 `JOIN_TICKS` (12) with a small hop. Fire a `squash` on the leader on `catch`.
 
-**Leader.** The seat's hero (`CharacterSprite`, run anim) at the head, facing by `cos(heading)`,
+**Leader.** The seat's mini hero (`CharacterSprite` with `scale: 'mini'`, `<id>_mini` atlas, run anim; a hero without
+mini art, such as the new smirk / bossman / slayclaus until their art is made, gets the core stand-in) at the head, facing by `cos(heading)`,
 with tag and ring. `blinkOff(l.invulnTicks)` -> alpha 0.35 for the blink. Hot Sauce: red speed
 streaks and flame puffs behind; Syrup: blue drips and a slower run anim rate.
 
-**Free guests.** Choose the frame by `mode`: `enter/wander/leave` walk (run for `speedy`), `dance`
-front-facing dance loop, `dazed` stars over the head. `frozen`: hold the pose frame with an ice
+**Free guests.** Choose the frame by `mode`: `enter/wander/leave` walk (run for `speedy`), `dance` (and
+`groove > 0`) plays the type's own dance (`DANCES` in `data/guests.ts`: waiter tray spin, granny
+twist, DJ headphone pump, flower kid hop, dog spin) with its hop and sway, `dazed` stars over the head. `frozen`: hold the pose frame with an ice
 tint. Speedy gets a lightning badge, dancing gets a music-note badge. VIP-type guests get a small
 gold star over the head during play so players can find them.
 
@@ -184,6 +201,20 @@ with `livePoints(state, i)`. Freeze Frame: thin ice-blue border while `freezeTic
 (`hit_heavy`/`break`), `bounce` `bounce`, `powerup_pickup` `powerup`, `heart_lost` `ui_tick`
 (alarm under 5), `quota_reached` `cheer`, `time_up` `alarm`, `invuln_end` nothing.
 Voice: hero `pickup` on VIP catch, `hurt` on own crash, `laugh` when `other === me` on `line`.
+
+## Update 2: ladder and story maps
+
+* `def.ladder` = `CHAOS_LADDER` (12 levels, `data/levels.ts`). The sim reads `settings.startLevel`
+  via `startLevelFrom` and plays `levels` in a row (`levelsToPlay`). The scene records each
+  finished level with `progress.recordFinished` (a solo run that misses its quota does not count).
+* Arena setting: "By level" (default) uses each level's map; the others pin or shuffle a map.
+* Ramp: L1 empty hall, L2 props, L3 power-ups + specials, L4 elevator, L5 bonus, L6 lights out,
+  L7 floats, L8 spotlight, L9 lasers, L10 bouncer, L11 bonus + bouncer, L12 two bouncers.
+* Story maps: Nakatomato Plaza (elevator doors let out a same-type group), Le Doomas Manor (lights
+  out for 4 s every 15 s; lanterns round the heroes), The Incontinental (a moving spotlight makes
+  plain guests dance, +25), Dr. Nope's Volcano Lair (two laser fences sweep the floor).
+* Bouncer: walks the floor between props; any follower within 16 px of him is cut (the rest go
+  free). Blinking lines pass. A leader bounces off him like off a prop.
 
 ## Tests
 

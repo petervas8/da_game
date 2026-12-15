@@ -1,0 +1,6 @@
+{
+  "mini_of": "cc_obs_volcano_lair",
+  "output": "games/chaos-crew/obs_volcano_lair_mini.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "scale": 0.666667
+}

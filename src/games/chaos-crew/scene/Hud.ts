@@ -4,7 +4,7 @@ import { t } from '@/core/i18n';
 import { settings } from '@/core/settings';
 import { PAL, ui } from '@/core/ui';
 import { POWER_UPS } from '../data/guests';
-import { MAX_HEARTS } from '../data/levels';
+import { LEVELS, MAX_HEARTS } from '../data/levels';
 import { TUNING } from '../data/tuning';
 import { heartsView, livePoints, type ChaosState, type PowerUpKind } from '../sim';
 
@@ -88,7 +88,7 @@ export class Hud {
     const warn = animate && full <= 5 && s.playTick % 60 < 19;
     const name = warn ? 'heart_warn' : 'heart_full';
     const key = warn ? LOCAL : HUD;
-    this.level.setText(t('chaos.level', { n: s.level, total: s.levelCount }));
+    this.level.setText(t('chaos.level', { n: s.plan.ladderLevel, total: LEVELS.length }));
     this.vip.setFrame('head_' + s.plan.vip);
     this.ice.setVisible(s.freezeTicks > 0);
     for (let i = 0; i < this.hearts.length; i++) {

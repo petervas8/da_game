@@ -1,0 +1,36 @@
+{
+  "mode": "backdrop",
+  "output": "env/incontinental/mid.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "env/incontinental.png",
+  "size": [
+    960,
+    540
+  ],
+  "depth": "mid",
+  "levels": [
+    0,
+    200
+  ],
+  "ramp": [
+    "2e222f",
+    "323353",
+    "484a77",
+    "6b3e75",
+    "7f708a"
+  ],
+  "warm": [
+    "2e222f",
+    "45293f",
+    "6b3e75",
+    "753c54",
+    "966c6c"
+  ],
+  "crop": [
+    0,
+    629,
+    1254,
+    1254
+  ],
+  "chroma": "green"
+}

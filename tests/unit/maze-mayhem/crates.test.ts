@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { MAZES } from '@/games/maze-mayhem/data/mazes';
+import { ALL_MAZES } from '@/games/maze-mayhem/sim/levels';
 import { pushBlockReason } from '@/games/maze-mayhem/sim/crates';
 import { centre, DIRS, DX, DY, tileOf } from '@/games/maze-mayhem/sim/maze';
 import { advance, fixture, guard, LOOP, place, walk } from './fixtures';
@@ -88,9 +88,9 @@ it('forces a guard to route around the moved crate instead of pushing through it
   expect(sim.state.heroes[0].captures).toBe(1);
 });
 
-it('keeps all exposed paths, four pens and gate connected after legal pushes on every set', () => {
+it('keeps all exposed paths, four pens and gate connected after legal pushes on every floor', () => {
   let checked = 0;
-  for (const map of MAZES) {
+  for (const map of ALL_MAZES) {
     const sim = fixture([...map.rows], 4);
     const s = sim.state;
     const g = s.maze;

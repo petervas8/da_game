@@ -8,7 +8,7 @@
  *    the engine mirrors it when the fighter faces left.
  *  - Angles are degrees in "facing space": 0 = straight forward, 90 = straight up, -90 = straight down.
  */
-import type { VoiceEvent } from '@/core/contracts';
+import type { HeroFrame, VoiceEvent } from '@/core/contracts';
 
 // ---------------------------------------------------------------------------
 // Basic shapes
@@ -79,6 +79,13 @@ export interface HitDef {
   status?: StatusDef;
   /** Knockback that ignores percent (wind, pushes). Still divided by weight. */
   fixedKb?: number;
+  /** v2 block rules: 'mid' (default) is blocked standing or crouching, 'low' only crouching,
+   *  'overhead' only standing, 'unblockable' never. Throws are grabs and ignore block anyway. */
+  level?: HitLevel;
+  /** Grounded victims go straight into a knockdown (sweeps, throws). */
+  knockdown?: boolean;
+  /** Damage taken through a block. Default: 0 for normals, 20% for specials, weapons, supers and entities. */
+  chip?: number;
   /** Optional scene hints. */
   sfx?: string;
   fx?: string;
@@ -112,6 +119,11 @@ export interface SpawnDef {
 export interface PhaseDef {
   ticks: number;
   anim: AnimName;
+  /** Exact hero frame for this phase (v2 combat frames like 'kick_1'). The scene asks for it through
+   *  resolveCharacterFrame, so heroes without the combat sheet fall back to a base frame. */
+  pose?: HeroFrame;
+  /** Turn around at phase start (back throws). */
+  turn?: boolean;
   /** Optional frame hint (0 = wind-up pose, 1 = release pose). */
   frame?: 0 | 1;
   hitboxes?: HitboxDef[];
@@ -174,6 +186,129 @@ export interface MoveDef {
   airOnce?: boolean;
   /** The hero's one recovery move: refreshed on landing or when hit. */
   recovery?: boolean;
+  /** v2: what kind of move this is (chip damage, meter, damage scaling, bot reads). Default 'special'. */
+  kind?: MoveKind;
+  /** v2 cancel window (move ticks, from inclusive .. to exclusive): the next string step may start here,
+   *  and a special may cancel it here when the move made contact (hit or block). */
+  cancel?: { from: number; to: number };
+  /** Move started instead of `onGrab` when the grabber holds back (back throw). */
+  onGrabBack?: string;
+  /** Throws: a grabbed victim who presses Throw within this many ticks of the grab breaks free. */
+  breakable?: number;
+}
+
+export type MoveKind = 'normal' | 'special' | 'weapon' | 'super' | 'throw' | 'signature' | 'recovery';
+export type HitLevel = 'mid' | 'low' | 'overhead' | 'unblockable';
+
+// ---------------------------------------------------------------------------
+// v2 kit data (Mortal Kombat-style controls; see KIT_AUTHORING.md)
+// ---------------------------------------------------------------------------
+
+/** The four attack buttons: X punch, Y heavy punch, A kick, B heavy kick. */
+export type AttackButton = 'lp' | 'hp' | 'lk' | 'hk';
+export const ATTACK_BUTTONS: readonly AttackButton[] = ['lp', 'hp', 'lk', 'hk'];
+
+/** Shared normals: standing, crouching (cr_hp = uppercut, cr_hk = sweep), air, plus two directional ones. */
+export type NormalSlot =
+  | 'lp' | 'hp' | 'lk' | 'hk'
+  | 'cr_lp' | 'cr_hp' | 'cr_lk' | 'cr_hk'
+  | 'j_lp' | 'j_hp' | 'j_lk' | 'j_hk'
+  | 'f_hp' | 'b_hk';
+export const NORMAL_SLOTS: readonly NormalSlot[] = [
+  'lp', 'hp', 'lk', 'hk', 'cr_lp', 'cr_hp', 'cr_lk', 'cr_hk', 'j_lp', 'j_hp', 'j_lk', 'j_hk', 'f_hp', 'b_hk',
+];
+
+/** Two-direction motions, relative to facing: back-forward, down-back, down-forward. */
+export type Motion = 'bf' | 'db' | 'df';
+export const MOTIONS: readonly Motion[] = ['bf', 'db', 'df'];
+/** Which attack buttons finish a motion: any punch, any kick, any button, or one exact button. */
+export type MotionButton = 'p' | 'k' | 'any' | AttackButton;
+
+export interface ComboStringDef {
+  name: string;
+  /** Button presses in order; each step names the move it starts. Step 0 is the standing normal. */
+  steps: { button: AttackButton; move: string }[];
+}
+
+export interface SpecialDef {
+  /** Move id in `moves`. */
+  move: string;
+  name: string;
+  motion: Motion;
+  button: MotionButton;
+  /** Easy specials: forward / back / down + R1. */
+  easy: 'f' | 'b' | 'd';
+  /** How the CPU uses it (see BotUse). */
+  botUse: BotUse;
+}
+
+export interface WeaponDef {
+  move: string;
+  name: string;
+  /** Shots when full. */
+  ammo: number;
+  /** Ticks to refill one shot. */
+  refill: number;
+  botUse: BotUse;
+}
+
+/** Passive ability types. Engine code reads only the resolved `AbilityMods`, never the hero. */
+export type AbilityType =
+  | 'none' | 'tripleJump' | 'wallJump' | 'glide' | 'airDash' | 'heavyArmor' | 'meterGain' | 'extraAmmo'
+  | 'regen' | 'lightLanding';
+export const ABILITY_TYPES: readonly AbilityType[] = [
+  'none', 'tripleJump', 'wallJump', 'glide', 'airDash', 'heavyArmor', 'meterGain', 'extraAmmo', 'regen', 'lightLanding',
+];
+
+export interface AbilityDef {
+  type: AbilityType;
+  name: string;
+  /** Strength, meaning per type (see KIT_AUTHORING.md). Omit for the default. */
+  value?: number;
+}
+
+/** What an ability does, as plain numbers and switches. */
+export interface AbilityMods {
+  extraAirJumps: number;
+  wallJump: boolean;
+  /** Max fall speed while gliding (hold up while falling with no jumps left), 0 = no glide. */
+  glideFall: number;
+  /** Air dodge speed multiplier with a direction (air dash). */
+  airDashMul: number;
+  meterMul: number;
+  ammoMul: number;
+  refillMul: number;
+  /** HP per second after 3 s without being hit, up to 60% of max HP (Health mode). */
+  regen: number;
+  landLagMul: number;
+}
+
+/** One beat of a comic finisher. Plain scene hints: the sim only times the steps. */
+export interface FinisherStep {
+  ticks: number;
+  /** Frame of the winner during this step. */
+  winner?: HeroFrame;
+  /** Frame of the loser, or 'hidden' (stuffed in a sack, flattened under a safe...). */
+  loser?: HeroFrame | 'hidden';
+  /** Prop sprite drawn over the loser (code-drawn stand-in until art exists). */
+  prop?: string;
+  /** Where the prop sits: on the loser, over the winner's hand, or dropping from above. */
+  propAt?: 'loser' | 'winner' | 'above';
+  /** Generic FX burst preset ('confetti', 'smoke', 'sparkle', 'dust', 'explosion') at the loser. */
+  fx?: string;
+  sfx?: string;
+  shake?: boolean;
+  /** Loser slides by this offset (px, facing space) over the step. */
+  loserMove?: Vec;
+}
+
+export interface FinisherDef {
+  name: string;
+  motion: Motion;
+  button: MotionButton;
+  /** i18n key of the caption shown at the end ("arena.gag.<hero>"). */
+  caption: string;
+  steps: FinisherStep[];
 }
 
 export type EntityKind = 'proj' | 'arc' | 'wave' | 'boom' | 'trap' | 'blast';
@@ -267,6 +402,24 @@ export interface KitDef {
   botHints?: Partial<Record<MoveSlot, 'near' | 'mid' | 'far' | 'react' | 'never'>>;
   /** What the CPU uses each special FOR (see BotUse). Without it the bot falls back to the range hint. */
   botUse?: Partial<Record<MoveSlot, BotUse>>;
+
+  // ---- v2 (every kit in the registry is v2; see kits/v2.ts) ----
+  /** Move id per normal slot. */
+  normals: Record<NormalSlot, string>;
+  strings: ComboStringDef[];
+  /** Exactly three. */
+  specials: SpecialDef[];
+  /** Move id of the recovery (Up in the air when no jumps are left). */
+  recovery: string;
+  /** Move id of the throw attempt (L1). */
+  throwMove: string;
+  weapon: WeaponDef;
+  ability: AbilityDef;
+  mods: AbilityMods;
+  superMove: { move: string; name: string };
+  finisher: FinisherDef;
+  /** True while the kit is an automatic conversion of a v1 kit (content agents replace these). */
+  derived: boolean;
 }
 
 // ---------------------------------------------------------------------------
@@ -315,6 +468,14 @@ export type HazardDef =
       kind: 'volley'; id: string; interval: [number, number]; warn: number; duration: number;
       origins: Vec[]; count: number; speed: number; angles: [number, number]; w: number; h: number;
       gravity: number; hit: HitDef; sprite: string;
+    }
+  | {
+      /**
+       * A steam jet: a fixed column that erupts from one vent (chosen at random) for `duration` ticks.
+       * `vents` are floor points (x = centre, y = bottom of the column). Nostromop steam pipes.
+       */
+      kind: 'jet'; id: string; interval: [number, number]; warn: number; duration: number;
+      w: number; h: number; vents: Vec[]; hit: HitDef; sprite: string;
     };
 
 export interface ArenaDef {
@@ -340,7 +501,8 @@ export type FighterAct =
   | 'entrance' | 'idle' | 'run' | 'land' | 'air' | 'attack'
   | 'shield' | 'shieldbreak' | 'roll' | 'airdodge'
   | 'hitstun' | 'tumble' | 'knockdown' | 'getup' | 'stunned' | 'grabbed'
-  | 'respawn' | 'ko' | 'out';
+  | 'respawn' | 'ko' | 'out'
+  | 'crouch' | 'dazed' | 'finisher';
 
 export interface FighterStats {
   kos: number;
@@ -412,7 +574,7 @@ export interface FighterState {
   hitstun: number;
   hitstop: number;
   /** Knockback waiting for hit-stop to end. */
-  pend: { speed: number; angle: number; hitstun: number; tumble: boolean } | null;
+  pend: { speed: number; angle: number; hitstun: number; tumble: boolean; knockdown?: boolean } | null;
   tumbleKb: boolean;
   invulnT: number;
   /** Respawn / get-up protection that makes the sprite blink. */
@@ -457,6 +619,68 @@ export interface FighterState {
   outTick: number;
   /** Standing at time-up for fighters ranked by time-up (higher is better). */
   standing: number;
+
+  // ---- v2 runtime ----
+  /** Exact frame hint for the scene ('' = use anim / animFrame). Ask through resolveCharacterFrame. */
+  pose: HeroFrame | '';
+  /** Crouching (down on the ground). Also set while crouch-blocking. */
+  crouching: boolean;
+  /** Last MOTION_HIST stick directions in numpad notation relative to facing (6 = forward), newest last. */
+  dirHist: number[];
+  upPrev: boolean;
+  downPrev: boolean;
+  /** Ticks left to complete a down double-tap (drop through thin platforms). */
+  downTapT: number;
+  /** Buffered attack button ('' = none) and its ticks left. */
+  btnBuf: AttackButton | '';
+  btnBufT: number;
+  /** Throw (L1), weapon (R1), super (L2) buffers. */
+  throwBuf: number;
+  weaponBuf: number;
+  /** Easy specials direction held when R1 was pressed ('' = the weapon). */
+  weaponEasy: 'f' | 'b' | 'd' | '';
+  superBuf: number;
+  /** Combo string in progress: index into kit.strings and the step reached (-1 = none). */
+  strIdx: number;
+  strStep: number;
+  /** Super meter 0..SUPER_MAX. */
+  meter: number;
+  ammo: number;
+  ammoT: number;
+  /** Airborne hits taken in the current combo (juggle limit). */
+  juggle: number;
+  /** Juggle limit reached: cannot be hit again until landing or recovering. */
+  juggleLock: boolean;
+  /** Wall contact this tick: -1 left wall, 1 right wall, 0 none (wall cling ability). */
+  wallSide: number;
+  wallT: number;
+  /** Combo string name the fighter just landed (for the HUD), '' when none. */
+  lastString: string;
+  /** Ticks the fighter has held a throw victim (break window). */
+  grabT: number;
+}
+
+/** Training mode switches (another agent builds the mode on these; see README "Training hook"). */
+export interface ArenaRules {
+  /** Fighters whose HP / damage refills after every combo (by sim index). */
+  refillHealth: boolean[];
+  /** Fighters whose meter is always full. */
+  meterFull: boolean[];
+  /** Fighters with unlimited ammo. */
+  infiniteAmmo: boolean[];
+  /** No finisher window (training, tests). */
+  noFinisher: boolean;
+}
+
+export interface FinishState {
+  /** 'window': "FINISH 'EM!" waiting for the input; 'gag': the finisher plays. */
+  phase: 'none' | 'window' | 'gag';
+  winner: number;
+  victim: number;
+  /** Ticks left in the window, or ticks into the gag. */
+  t: number;
+  step: number;
+  stepT: number;
 }
 
 export interface PlatformState {
@@ -563,6 +787,14 @@ export interface ArenaSettings {
   arena: string;
   items: 'off' | 'low' | 'high';
   hazards: boolean;
+  /** 1-based ladder level this match plays, 0 when the arena was picked by hand (not "By level"). */
+  ladderLevel: number;
+  /** Ladder level id ('' when not played from the ladder). */
+  ladderId: string;
+  /** Multiplier on the wait between hazards (1 = normal, below 1 = more often). */
+  hazardTempo: number;
+  /** Easy specials: forward / back / down + R1 fire the three specials. */
+  easySpecials: boolean;
 }
 
 export interface ArenaState {
@@ -571,7 +803,7 @@ export interface ArenaState {
   rngState: number;
   settings: ArenaSettings;
   arenaId: string;
-  phase: 'entrance' | 'playing' | 'suddenDeathIntro' | 'suddenDeath' | 'over';
+  phase: 'entrance' | 'playing' | 'suddenDeathIntro' | 'suddenDeath' | 'finish' | 'over';
   phaseT: number;
   /** Ticks left, -1 when there is no time limit. */
   timeLeft: number;
@@ -584,7 +816,12 @@ export interface ArenaState {
   nextId: number;
   outCount: number;
   winner: number;
-  endReason: '' | 'last-standing' | 'time' | 'sudden-death';
+  endReason: '' | 'last-standing' | 'time' | 'sudden-death' | 'finisher';
+  /** Super freeze-frame: ticks left while the whole sim waits, and who triggered it. */
+  freezeT: number;
+  freezeBy: number;
+  finish: FinishState;
+  rules: ArenaRules;
 }
 
 // ---------------------------------------------------------------------------
@@ -631,4 +868,16 @@ export type ArenaEvent =
   | { type: 'timeWarning'; seconds: number }
   | { type: 'suddenDeath'; players: number[] }
   | { type: 'nearMiss'; attacker: number; victim: number }
-  | { type: 'matchEnd'; winner: number; reason: 'last-standing' | 'time' | 'sudden-death' };
+  | { type: 'matchEnd'; winner: number; reason: 'last-standing' | 'time' | 'sudden-death' | 'finisher' }
+  | { type: 'block'; attacker: number; victim: number; x: number; y: number; chip: number; crouching: boolean }
+  | { type: 'guardCrush'; victim: number; x: number; y: number }
+  | { type: 'throwBreak'; attacker: number; victim: number; x: number; y: number }
+  | { type: 'string'; player: number; name: string; step: number }
+  | { type: 'super'; player: number; name: string; x: number; y: number; ticks: number }
+  | { type: 'meterFull'; player: number }
+  | { type: 'weaponEmpty'; player: number }
+  | { type: 'finishWindow'; winner: number; victim: number; ticks: number }
+  | { type: 'finisher'; player: number; victim: number; name: string; caption: string }
+  | { type: 'finisherStep'; player: number; victim: number; step: number }
+  | { type: 'finisherMissed'; player: number; victim: number }
+  | { type: 'noScratch'; player: number };

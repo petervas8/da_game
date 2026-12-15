@@ -1,0 +1,19 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/mz2_doomas_manor_pen.png",
+  "prompt_file": "art_src/prompts/mz2_kits.md",
+  "path": "props/mz2_doomas_manor_tiles.png",
+  "size": [
+    32,
+    32
+  ],
+  "boxes": [
+    [
+      96,
+      192,
+      128,
+      224
+    ]
+  ],
+  "outline": false
+}

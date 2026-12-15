@@ -22,6 +22,8 @@ export function createLeader(index: number, sp: SpawnDef): Leader {
     recoilTicks: 0,
     bounceTick: -999,
     bounceChain: 0,
+    bounceX: sp.x,
+    bounceY: sp.y,
     turnDir: 1,
     followers: [],
     path: createPath(sp.x, sp.y, sp.heading),
@@ -30,7 +32,7 @@ export function createLeader(index: number, sp: SpawnDef): Leader {
       catches: 0,
       crashes: 0,
       bestLine: 0,
-      byKind: { self: 0, obstacle: 0, wall: 0, line: 0, leader: 0 },
+      byKind: { self: 0, obstacle: 0, wall: 0, line: 0, leader: 0, bouncer: 0 },
       freed: 0,
     },
   };
@@ -57,6 +59,18 @@ export function tickLeaderTimers(c: Ctx, l: Leader): void {
 }
 
 /**
+ * Largest turn (rad) allowed this step for a heading error of `absDiff`. Small corrections use the
+ * base rate; a big stick change turns up to `snapTurnRate` (UPDATE_2: "not floaty"). The bot uses
+ * the same function, so its look-ahead matches the real leader.
+ */
+export function maxTurnFor(baseRate: number, absDiff: number, dt: number): number {
+  const span = Math.PI / 2 - TUNING.snapFrom;
+  const k = clamp((absDiff - TUNING.snapFrom) / span, 0, 1);
+  const boost = TUNING.snapTurnRate / TUNING.turnRate;
+  return baseRate * (1 + (boost - 1) * k) * dt;
+}
+
+/**
  * Steering. The stick only sets a DESIRED heading; the leader turns toward it at a capped rate and
  * never stops. No input keeps the heading. A 180-degree request turns the way the leader last turned.
  */
@@ -72,7 +86,7 @@ export function steerLeader(l: Leader, input: InputFrame | undefined): void {
   if (Math.hypot(mx, my) < TUNING.steerDeadZone) return;
   const desired = Math.atan2(my, mx);
   let diff = angleDiff(desired, l.heading);
-  const maxTurn = turnRateOf(l) * DT;
+  const maxTurn = maxTurnFor(turnRateOf(l), Math.abs(diff), DT);
   if (Math.abs(diff) > Math.PI - 0.1) {
     diff = l.turnDir * Math.PI;
   } else if (Math.abs(diff) > 0.02) {
@@ -90,7 +104,7 @@ export function advanceLeader(l: Leader): void {
 // Walls and obstacles
 // ---------------------------------------------------------------------------------------------
 
-const hitN = { x: 0, y: 0, obstacle: false, wall: false };
+const hitN = { x: 0, y: 0, obstacle: false, wall: false, moving: false };
 
 /** Collects penetration normals of walls and obstacles at the leader's position. */
 function probeSolids(c: Ctx, l: Leader): boolean {
@@ -100,6 +114,7 @@ function probeSolids(c: Ctx, l: Leader): boolean {
   hitN.y = 0;
   hitN.obstacle = false;
   hitN.wall = false;
+  hitN.moving = false;
   if (l.x < f.x + R) { hitN.x += 1; hitN.wall = true; }
   if (l.x > f.x + f.w - R) { hitN.x -= 1; hitN.wall = true; }
   if (l.y < f.y + R) { hitN.y += 1; hitN.wall = true; }
@@ -110,6 +125,7 @@ function probeSolids(c: Ctx, l: Leader): boolean {
       hitN.x += sdNormal.x;
       hitN.y += sdNormal.y;
       hitN.obstacle = true;
+      if (obs[i].moving) hitN.moving = true;
     }
   }
   return hitN.wall || hitN.obstacle;
@@ -153,6 +169,9 @@ export function pushClear(c: Ctx, l: Leader): void {
   }
 }
 
+/** Scratch: each prop's distance from the start point of a `clearRun` (no per-call allocation). */
+const obsStartSd: number[] = [];
+
 /** Distance (up to `look`) a leader could drive from (x,y) along `h` before meeting something. */
 export function clearRun(c: Ctx, l: Leader, x: number, y: number, h: number, look: number): number {
   const f = c.state.field;
@@ -161,14 +180,25 @@ export function clearRun(c: Ctx, l: Leader, x: number, y: number, h: number, loo
   const cx = Math.cos(h);
   const cy = Math.sin(h);
   const lineR = TUNING.headR + TUNING.bodyHitR + 4;
+  // A blinking leader passes through every line (collideSelf / collideLines skip it), so the stretch
+  // it covers before the blink ends is not blocked by lines. Without this a leader squeezed between
+  // a prop, a wall and its own tail finds no way out and the safety net has to set it down.
+  const blinkReach = l.invulnTicks * (l.speed / 60);
+  // Near a wall or prop already (just bounced, or in a corner), the safety margin only counts
+  // when the path moves CLOSER to that surface; moving away from it is a clear run.
+  const startSd = obsStartSd;
+  for (let i = 0; i < obs.length; i++) startSd[i] = sdObstacle(obs[i], x, y);
   for (let d = 10; d <= look; d += 8) {
     const px = x + cx * d;
     const py = y + cy * d;
-    if (px < f.x + R || px > f.x + f.w - R || py < f.y + R || py > f.y + f.h - R) return d - 8;
+    if ((px < f.x + R && px < x) || (px > f.x + f.w - R && px > x) || (py < f.y + R && py < y) || (py > f.y + f.h - R && py > y)) return d - 8;
+    if (px < f.x + TUNING.headR || px > f.x + f.w - TUNING.headR || py < f.y + TUNING.headR || py > f.y + f.h - TUNING.headR) return d - 8;
     for (let i = 0; i < obs.length; i++) {
-      if (sdObstacle(obs[i], px, py) < R) return d - 8;
+      const sd = sdObstacle(obs[i], px, py);
+      if (sd < TUNING.headR || (sd < R && sd < startSd[i])) return d - 8;
     }
     // Lines: own tail (all of it, we are turning away from it) and everybody else's.
+    if (d <= blinkReach) continue;
     for (const other of c.state.leaders) {
       const fol = other.followers;
       for (let k = 0; k < fol.length; k++) {
@@ -192,13 +222,18 @@ export function chooseEscapeHeading(c: Ctx, l: Leader, preferred: number, nx: nu
   let best = preferred;
   let bestScore = -Infinity;
   const nlen = Math.hypot(nx, ny);
+  // A second bounce in quick succession means a lane between two surfaces: stop bouncing straight
+  // across it and take the long way out along the lane.
+  const quick = c.state.tick - l.bounceTick <= 24 && l.bounceChain >= 1;
+  const offCost = quick ? 12 : 60;
+  const awayGain = quick ? 0 : 40;
   for (const off of ESCAPE_OFFSETS) {
     const h = wrapAngle(preferred + off);
     const away = nlen > 0.01 ? (Math.cos(h) * nx + Math.sin(h) * ny) / nlen : 1;
     // Sliding along the surface is fine (props can sit a hand's width from a wall); into it is not.
     if (away < -0.02) continue;
     const run = clearRun(c, l, l.x, l.y, h, TUNING.escapeLook);
-    const score = run - Math.abs(off) * 60 + away * 40;
+    const score = run - Math.abs(off) * offCost + away * awayGain;
     if (score > bestScore) {
       bestScore = score;
       best = h;
@@ -225,9 +260,18 @@ export function chooseEscapeHeading(c: Ctx, l: Leader, preferred: number, nx: nu
  * Safety net: if a leader keeps bouncing in the same spot (it should not, the validator forbids
  * pockets) it is set down in the nearest roomy place so a match can never freeze on it.
  */
+/** Bounces within this many px of the first one count as "the same spot". */
+const STUCK_SPOT = 40;
+
 function registerBounce(c: Ctx, l: Leader): void {
   const t = c.state.tick;
-  l.bounceChain = t - l.bounceTick <= 24 ? l.bounceChain + 1 : 1;
+  // Quick bounces while sliding along a wall are fine: only bounces in one spot form a chain.
+  const near = Math.hypot(l.x - l.bounceX, l.y - l.bounceY) <= STUCK_SPOT;
+  l.bounceChain = t - l.bounceTick <= 24 && near ? l.bounceChain + 1 : 1;
+  if (l.bounceChain === 1) {
+    l.bounceX = l.x;
+    l.bounceY = l.y;
+  }
   l.bounceTick = t;
   if (l.bounceChain < 4) return;
   const f = c.state.field;
@@ -248,11 +292,11 @@ function registerBounce(c: Ctx, l: Leader): void {
   }
 }
 
-function startInvuln(l: Leader): void {
+export function startInvuln(l: Leader): void {
   l.invulnTicks = TUNING.invulnTicks;
 }
 
-function recordCrash(l: Leader, kind: CrashKind): void {
+export function recordCrash(l: Leader, kind: CrashKind): void {
   l.stats.crashes++;
   l.stats.byKind[kind]++;
 }
@@ -274,7 +318,11 @@ export function collideSolids(c: Ctx, l: Leader): void {
   const vx = Math.cos(l.heading);
   const vy = Math.sin(l.heading);
   const dot = vx * nx + vy * ny;
-  const reflected = dot < 0 ? Math.atan2(vy - 2 * dot * ny, vx - 2 * dot * nx) : l.heading;
+  let reflected = dot < 0 ? Math.atan2(vy - 2 * dot * ny, vx - 2 * dot * nx) : l.heading;
+  // A sweeping laser or float catches up with a leader that runs alongside it, bounce after bounce
+  // (UPDATE_3: thinner, slower lasers made this visible). A grazing hit on a moving prop turns away
+  // from it, so the leader peels off instead of being nudged along its side.
+  if (hitN.moving && dot > -0.3) reflected = Math.atan2(vy + ny * 0.8, vx + nx * 0.8);
   l.heading = chooseEscapeHeading(c, l, reflected, nx, ny);
   l.recoilTicks = TUNING.recoilTicks;
   registerBounce(c, l);

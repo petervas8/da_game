@@ -1,0 +1,51 @@
+{
+  "mode": "sprite",
+  "output": "games/chaos-crew/obs_doomas_manor.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "rows": [
+    {
+      "path": "props/doomas_manor.png",
+      "chroma": "green",
+      "boxes": [
+        [45, 375, 318, 702]
+      ],
+      "size": [96, 112],
+      "names": [
+        "obs_cake"
+      ]
+    },
+    {
+      "path": "props/doomas_manor.png",
+      "chroma": "green",
+      "boxes": [
+        [384, 386, 694, 697]
+      ],
+      "size": [56, 64],
+      "names": [
+        "obs_candles"
+      ]
+    },
+    {
+      "path": "props/doomas_manor.png",
+      "chroma": "green",
+      "boxes": [
+        [1122, 12, 1413, 337]
+      ],
+      "size": [64, 56],
+      "names": [
+        "obs_bookcase"
+      ]
+    },
+    {
+      "path": "props/doomas_manor.png",
+      "chroma": "green",
+      "boxes": [
+        [773, 390, 1032, 689]
+      ],
+      "size": [56, 56],
+      "names": [
+        "obs_goat"
+      ]
+    }
+  ]
+}

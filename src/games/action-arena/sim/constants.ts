@@ -123,3 +123,56 @@ export const NEAR_MISS_PX = 14;
 export const STRONG_DAMAGE = 13;
 export const STRONG_KB_BASE = 45;
 export const WINDUP_MIN = 14;
+
+// ---------------------------------------------------------------------------
+// v2 (Mortal Kombat-style controls, ARENA_V2.md)
+// ---------------------------------------------------------------------------
+
+/** Stick history kept for motions (ticks). */
+export const MOTION_HIST = 24;
+/** A two-direction motion must start within this many ticks of the button press. */
+export const MOTION_WINDOW = 18;
+/** The second direction of a motion must have been held within this many ticks of the press. */
+export const MOTION_GRACE = 10;
+/** Attack, throw, weapon and super presses are buffered this long. */
+export const BUTTON_BUFFER = 6;
+/** Down twice within this many ticks drops through a thin platform. */
+export const DOUBLE_TAP = 14;
+/** Crouching hurtbox height factor. */
+export const CROUCH_HEIGHT = 0.62;
+/** Walking backward (away from the facing rival) is slower. */
+export const BACK_WALK = 0.85;
+/** Ground fighters turn toward the nearest rival when they are this far apart or more. */
+export const FACE_DEADZONE = 6;
+
+/** Damage scaling in combos: hits 1-2 full, then minus this per hit, never below SCALE_MIN. */
+export const COMBO_SCALE_STEP = 0.09;
+export const COMBO_SCALE_MIN = 0.4;
+/** Airborne hits allowed in one combo before the victim can no longer be hit until it lands. */
+export const JUGGLE_MAX = 5;
+
+/** Block. Chip damage by move kind and a short stun when a strong overhead crushes the guard. */
+export const CHIP_SPECIAL = 0.2;
+export const GUARD_CRUSH_TICKS = 40;
+export const BLOCKSTUN_BASE = 4;
+export const BLOCKSTUN_PER_DMG = 0.7;
+
+/** Throws: the grab window and how long the victim has to break it with Throw. */
+export const THROW_BREAK_TICKS = 14;
+export const THROW_BREAK_PUSH = 5;
+
+/** Super meter. */
+export const SUPER_MAX = 100;
+export const METER_DEALT = 1;
+export const METER_TAKEN = 0.6;
+/** Freeze-frame when a super starts (portrait slide). */
+export const SUPER_FREEZE = 40;
+
+/** Health mode finisher window ("FINISH 'EM!"). */
+export const FINISH_WINDOW = 180;
+
+/** Health regen ability: delay after the last hit and the cap (fraction of max HP). */
+export const REGEN_DELAY = 180;
+export const REGEN_CAP = 0.6;
+/** Grounded melee normals stun at least this long, so a string's next step can connect. */
+export const NORMAL_HITSTUN_MIN = 12;

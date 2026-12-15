@@ -1,0 +1,14 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/gate_nakatomato_right_3.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "path": "props/nakatomato_gates.png",
+  "chroma": "green",
+  "boxes": [
+    [1321, 155, 1703, 553]
+  ],
+  "size": [48, 48],
+  "turns": [
+    1
+  ]
+}

@@ -27,7 +27,7 @@ describe('followers', () => {
     const hist = [{ x: l.x, y: l.y, s: 0 }];
     // Fake a long straight history so the first ticks have followers somewhere sensible.
     let worst = 0;
-    for (let t = 0; t < 330; t++) {
+    for (let t = 0; t < 280; t++) {
       if (t === 60) { l.effect = 'hot_sauce'; l.effectTicks = 90; }
       if (t === 180) { l.effect = 'syrup'; l.effectTicks = 90; }
       sim.step([frame()]);
@@ -50,17 +50,20 @@ describe('followers', () => {
     expect(l.invulnTicks).toBe(0);
   });
 
-  it('keep spacing within bounds through curves at full turn rate (no bunching, no stretching)', () => {
-    const sim = scenario(1, { arena: 'wedding_hall' });
+  it('keep spacing within bounds through curves at the base turn rate (no bunching, no stretching)', () => {
+    const sim = scenario(1, { arena: 'wedding_open' });
     const l = sim.state.leaders[0];
     placeLeader(l, 700, 262, 0);
-    giveFollowers(l, 9);
+    // Four fit round one circle at the base rate, even on Syrup (the tightest circle), without the
+    // head meeting its own tail.
+    giveFollowers(l, 4);
     let minGap = Infinity;
     let maxGap = 0;
     for (let t = 0; t < 160; t++) {
       if (t === 40) { l.effect = 'hot_sauce'; l.effectTicks = 50; }
       if (t === 100) { l.effect = 'syrup'; l.effectTicks = 50; }
-      sim.step([toward(l.heading + Math.PI / 2)]);
+      // A small, steady stick offset: below `snapFrom`, so the circle uses the base turn rate.
+      sim.step([toward(l.heading + 0.3)]);
       if (t > 50) {
         let prev = { x: l.x, y: l.y };
         for (const f of l.followers) {
@@ -71,9 +74,10 @@ describe('followers', () => {
         }
       }
     }
-    // Arc spacing is 22; the chord on a tight circle is a little shorter, never longer.
+    // Arc spacing is fixed; the chord on a tight circle is a little shorter, never longer.
     expect(minGap).toBeGreaterThan(TUNING.spacing * 0.85);
     expect(maxGap).toBeLessThanOrEqual(TUNING.spacing + 0.001);
+    expect(l.stats.crashes).toBe(0);
   });
 
   it('the first follower trails the head by one spacing, the tail by n spacings', () => {

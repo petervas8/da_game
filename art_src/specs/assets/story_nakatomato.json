@@ -1,0 +1,117 @@
+{
+  "mode": "sprite",
+  "output": "env/nakatomato/props.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "rows": [
+    {
+      "path": "props/nakatomato.png",
+      "chroma": "green",
+      "boxes": [
+        [1114, 120, 1419, 322]
+      ],
+      "size": [48, 48],
+      "names": [
+        "vent"
+      ]
+    },
+    {
+      "path": "props/nakatomato.png",
+      "chroma": "green",
+      "boxes": [
+        [52, 376, 307, 706]
+      ],
+      "size": [48, 48],
+      "names": [
+        "tree"
+      ]
+    },
+    {
+      "path": "props/nakatomato.png",
+      "chroma": "green",
+      "boxes": [
+        [403, 411, 686, 690]
+      ],
+      "size": [48, 48],
+      "names": [
+        "copier"
+      ]
+    },
+    {
+      "path": "props/nakatomato.png",
+      "chroma": "green",
+      "boxes": [
+        [740, 425, 1057, 694]
+      ],
+      "size": [48, 48],
+      "names": [
+        "cubicle"
+      ]
+    },
+    {
+      "path": "props/nakatomato.png",
+      "chroma": "green",
+      "boxes": [
+        [1126, 408, 1411, 686]
+      ],
+      "size": [48, 48],
+      "names": [
+        "glass"
+      ]
+    },
+    {
+      "path": "props/nakatomato.png",
+      "chroma": "green",
+      "boxes": [
+        [39, 749, 322, 1054]
+      ],
+      "size": [48, 48],
+      "names": [
+        "elevator"
+      ]
+    },
+    {
+      "path": "props/nakatomato.png",
+      "chroma": "green",
+      "boxes": [
+        [410, 749, 674, 1062]
+      ],
+      "size": [48, 48],
+      "names": [
+        "tomato"
+      ]
+    },
+    {
+      "path": "props/nakatomato.png",
+      "chroma": "green",
+      "boxes": [
+        [761, 741, 1016, 1062]
+      ],
+      "size": [48, 48],
+      "names": [
+        "gifts"
+      ]
+    },
+    {
+      "path": "props/nakatomato.png",
+      "chroma": "green",
+      "boxes": [
+        [1118, 786, 1416, 1045]
+      ],
+      "size": [48, 48],
+      "names": [
+        "ac_unit"
+      ]
+    },
+    {
+      "path": "props/nakatomato_glass.png",
+      "chroma": "green",
+      "boxes": [
+        [1602, 428, 1927, 740]
+      ],
+      "size": [48, 48],
+      "names": [
+        "helipad"
+      ]
+    }
+  ]
+}

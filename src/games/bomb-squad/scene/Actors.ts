@@ -6,6 +6,7 @@ import * as Phaser from 'phaser';
 import { GAME_H, type PlayerSlot } from '@/core/contracts';
 import { CharacterSprite } from '@/core/characters';
 import type { Fx } from '@/core/fx';
+import { popActor } from '@/core/fx';
 import { settings } from '@/core/settings';
 import { TUNING } from '../data/tuning';
 import type { Bomb, BombPlayer, BombState } from '../sim';
@@ -49,6 +50,7 @@ export class Actors {
       bubble: scene.add.image(0, 0, SPRITES, 'shield_bubble_0').setVisible(false),
       px: 0, py: 0, snap: true, actionUntil: 0, diedAt: -1, winner: false, slideFx: 0,
     }));
+    for (const h of this.heroes) popActor(scene, h.sprite.body);
   }
 
   /** New round: everyone back, standing, no bombs. */
@@ -243,8 +245,10 @@ export class Actors {
 
   private makeBomb(b: Bomb, now: number): BombView {
     const owner = this.heroes[b.owner]?.sprite.playerIndex ?? 0;
+    const body = this.scene.add.image(0, 0, SPRITES, 'bomb_0');
+    popActor(this.scene, body);
     return {
-      body: this.scene.add.image(0, 0, SPRITES, 'bomb_0'),
+      body,
       band: this.scene.add.image(0, 0, SPRITES, `bomb_band_p${owner + 1}`),
       px: b.x, py: b.y, phase: 0, born: now, dust: 0, seen: true,
     };

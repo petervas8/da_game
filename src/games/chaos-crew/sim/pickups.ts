@@ -40,11 +40,11 @@ function spawnPickup(c: Ctx): boolean {
   for (let tries = 0; tries < 40; tries++) {
     const x = Math.round(c.rng.range(f.x + 50, f.x + f.w - 50));
     const y = Math.round(c.rng.range(f.y + 50, f.y + f.h - 50));
-    if (!isClear(f, c.state.obstacles, x, y, 30)) continue;
-    if (!offMovingLanes(c, x, y, 20)) continue;
+    if (!isClear(f, c.state.obstacles, x, y, 22)) continue;
+    if (!offMovingLanes(c, x, y, 14)) continue;
     let ok = true;
-    for (const l of c.state.leaders) if (dist(x, y, l.x, l.y) < 100) ok = false;
-    for (const p of c.state.pickups) if (dist(x, y, p.x, p.y) < 90) ok = false;
+    for (const l of c.state.leaders) if (dist(x, y, l.x, l.y) < 75) ok = false;
+    for (const p of c.state.pickups) if (dist(x, y, p.x, p.y) < 68) ok = false;
     if (!ok) continue;
     const id = c.nextId++;
     c.state.pickups.push({ id, kind, x, y, ttl: TUNING.pickupLifeSec * 60 });
@@ -97,6 +97,7 @@ export function updatePickups(c: Ctx): void {
       s.pickups.splice(i, 1);
     }
   }
+  if (!s.plan.powerups) return;
   if (--c.pickupTimer <= 0) {
     if (s.pickups.length < TUNING.pickupMax && spawnPickup(c)) {
       c.pickupTimer = Math.round(c.rng.range(TUNING.pickupGapSec[0], TUNING.pickupGapSec[1]) * 60);

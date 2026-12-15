@@ -1,7 +1,7 @@
 import type { CharacterDef, CharacterId } from '@/core/contracts';
 
 /**
- * The 20 heroes (CHARACTERS.md). Cosmetic in games 1-5; Action Arena reads `arenaKitId`.
+ * The 23 heroes (CHARACTERS.md). Cosmetic in games 1-5; Action Arena reads `arenaKitId`.
  * Accent colours come from the Resurrect 64 master palette.
  */
 function hero(id: string, name: string, title: string, accent: number, bio: string): CharacterDef {
@@ -59,6 +59,13 @@ export const CHARACTERS: readonly CharacterDef[] = [
     'Your planet missed a payment. He is here about your planet.'),
   hero('major', 'Major Malfunction', 'Some Assembly Required', 0xfbb954,
     'Gives orders, gives speeches, and sometimes gives off sparks.'),
+  // Update 3 heroes: the film-set trio. Our own parodies; no real people, no film costumes.
+  hero('smirk', 'Smirk Lazarus', 'Never Drops Character', 0xf4b41b,
+    'Has not broken character since the last film wrapped. Nobody has told him it wrapped.'),
+  hero('bossman', 'Les Bossman', 'Head of Studio. Does Not Negotiate.', 0xc28569,
+    'Fires people mid-sentence and rehires them before the end of it.'),
+  hero('slayclaus', 'Slay Claus', 'Naughty List Enforcer', 0xe83b3b,
+    'Tired of the sleigh, the elves and the chimneys. Not tired of the list.'),
 ];
 
 export const CHARACTER_IDS: readonly CharacterId[] = CHARACTERS.map((c) => c.id);

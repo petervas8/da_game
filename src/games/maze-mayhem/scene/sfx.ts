@@ -12,6 +12,11 @@ export const MM_SFX: Record<string, SfxDef> = {
       { wave: 'noise', freq: 4000, attack: 0.001, decay: 0.025, volume: 0.2, filter: { type: 'bandpass', freq: 2200, q: 1 } },
     ],
   },
+  // Smoke machine starts fogging: a soft hiss.
+  mm_smoke: {
+    maxInstances: 2, throttleMs: 200, volume: 0.6,
+    layers: [{ wave: 'noise', freq: 1800, attack: 0.05, hold: 0.15, decay: 0.4, volume: 0.22, filter: { type: 'bandpass', freq: 1400, q: 0.8 } }],
+  },
   mm_alert: {
     maxInstances: 3, throttleMs: 90,
     layers: [

@@ -6,23 +6,38 @@ import * as Phaser from 'phaser';
 import { GAME_H, GAME_W, PLAYER_LABELS } from '@/core/contracts';
 import { t } from '@/core/i18n';
 import { ButtonHints } from '@/core/ui/ButtonHints';
-import { MenuList } from '@/core/ui/MenuList';
+import { FONT_LINE } from '@/core/ui/fonts';
+import { MenuList, type MenuItem } from '@/core/ui/MenuList';
 import { PAL } from '@/core/ui/palette';
 import { Panel } from '@/core/ui/panel';
 import { PlayerTag } from '@/core/ui/PlayerTag';
 import { text } from '@/core/ui/text';
 
-export type PauseChoice = 'resume' | 'restart' | 'quit';
+/** The three standard rows; a game may add its own rows (any other id) through `PauseExtras`. */
+export type PauseChoice = string;
+
+/** A game's own pause rows (Training: move list, dummy, reset...). */
+export interface PauseExtras {
+  items: MenuItem[];
+  /** Left / right on a row with a `value`. */
+  onChange?(item: MenuItem, dir: -1 | 1): void;
+}
 
 export class PauseOverlay {
   private readonly objects: Phaser.GameObjects.GameObject[] = [];
   readonly menu: MenuList;
 
-  constructor(scene: Phaser.Scene, playerIndex: number, deviceId: string, onChoice: (c: PauseChoice) => void) {
-    const W = 300;
-    const H = 214;
+  constructor(scene: Phaser.Scene, playerIndex: number, deviceId: string, onChoice: (c: PauseChoice) => void, extras?: PauseExtras) {
+    const items: MenuItem[] = extras?.items ?? [
+      { id: 'resume', label: t('pause.resume') },
+      { id: 'restart', label: t('pause.restart') },
+      { id: 'quit', label: t('pause.quit') },
+    ];
+    const rowH = FONT_LINE.body + 8 + 2;
+    const W = extras ? 360 : 300;
+    const H = Math.max(214, 100 + items.length * rowH);
     const x = Math.round((GAME_W - W) / 2);
-    const y = Math.round((GAME_H - H) / 2) - 20;
+    const y = Math.max(8, Math.round((GAME_H - H) / 2) - 20);
     this.objects.push(scene.add.rectangle(0, 0, GAME_W, GAME_H, PAL.ink, 0.6).setOrigin(0, 0).setDepth(93));
     const p = new Panel(scene, x, y, W, H, { cut: 8 }).setDepth(94);
     this.objects.push(p);
@@ -33,14 +48,12 @@ export class PauseOverlay {
     tag.setPosition(Math.round((W - rowW) / 2), 61);
     by.x = tag.x + tag.tagWidth + 6;
     p.add([tag, by]);
-    this.menu = new MenuList(scene, x + 30, y + 92, [
-      { id: 'resume', label: t('pause.resume') },
-      { id: 'restart', label: t('pause.restart') },
-      { id: 'quit', label: t('pause.quit') },
-    ], {
+    this.menu = new MenuList(scene, x + 30, y + 92, items, {
       width: W - 60,
       device: deviceId,
-      onSelect: (item) => onChoice(item.id as PauseChoice),
+      // a value row (Training toggles) cycles forward on confirm, so a pad or a tap can use it too
+      onSelect: (item) => (item.value !== undefined ? extras?.onChange?.(item, 1) : onChoice(item.id)),
+      onChange: (item, dir) => extras?.onChange?.(item, dir),
       onBack: () => onChoice('resume'),
       onButton: (b) => {
         if (b === 'start') onChoice('resume');

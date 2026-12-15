@@ -40,6 +40,55 @@ The first command is optional. It rebuilds the five-hero reference and the two d
 
 6. Inspect `art_src/review/bride_contact.png` at 100% on both backgrounds. Check the stance, eyes, mouth, silhouette and all prop tips. Watch `bride_anims.gif` and follow the eyes through both contacts and passes. Compare the four costumes, bust and icon in `bride_colours.png`. Check the 960×540 size test in `bride_mcpain_scale.png`. Adjust the spec and rerun step 5. Regenerate a failed sheet if the actual poses or proportions are wrong. Check real play with tags and effects before approving a batch.
 
+## Mini scale (Maze Mayhem and Chaos Crew)
+
+The two small-sprite games use heroes at about 2/3 size: cell 64×64, feet at (32, 59), figure 38 px tall,
+same 18 frame names, same three palettes. They are reduced from the same raw sheets as the full atlas, in
+one step (area reduction, then palette match). They are never made by shrinking the 96 px atlas. The numbers
+are `CHAR_MINI_*` in `src/core/contracts.ts`, and the tool refuses to run if they drift from `MINI` in
+`tools/sprite_pipeline.py`.
+
+```bash
+# every hero that has a spec (about 20 s)
+flock art_src/.pipeline.lock python3 tools/sprite_pipeline.py --mini --all
+python3 tools/check_sprites.py --mini $(python3 -c "import sys; sys.path.insert(0,'tools'); from sprite_pipeline import hero_ids; print(' '.join(hero_ids()))")
+
+# new heroes: write the full atlas, portrait, icon and the mini atlas in one go
+flock art_src/.pipeline.lock python3 tools/sprite_pipeline.py --both smirk bossman slayclaus
+python3 tools/check_sprites.py smirk bossman slayclaus && python3 tools/check_sprites.py --mini smirk bossman slayclaus
+
+# contact sheet: art_src/review/u3/mini_scale.png (1x and 2x), then look at it
+python3 tools/mini_contact.py
+```
+
+`--mini` writes `public/assets/characters/<id>_mini.png|.json` and `<id>_mini_v1..v3.png` (384×192, one
+shared JSON), plus `art_src/review/<id>_mini_contact.png|_colours.png|_anims.gif` and manifest rows. A hero
+needs only its normal spec. The 96 px coordinates in `nudges`, `reuse`, `cleanup`, `depth`, `costume` and
+`regions` are mapped to the mini cell around the feet anchor (factor 38/56). If one frame comes out wrong
+(a stretched pose touching the cell edge, feet off centre), add a `mini` object to that hero's spec. Its keys
+replace the derived ones: `"mini": {"nudges": {"special_1": [8, 0]}}` (see `bones.json`, `governator.json`).
+`check_sprites.py --mini` checks the 384×192 size, the anchors (idle height 38 and 37), palette, outline,
+variants, timing and provenance.
+
+## Combat sheet (optional 4th sheet, Action Arena v2)
+
+A hero may have a fourth six-pose raw sheet, `art_src/raw/characters/<id>_combat.png` (prompt: "Combat sheet" in
+`art_src/prompts/characters.md`). If the file exists, the full build maps its cells 0-5 to `crouch_0`, `low_0`,
+`kick_0`, `kick_1`, `uppercut_0`, `throw_0` (`COMBAT_FRAMES` in `src/core/contracts.ts`) and writes them as a
+fourth atlas row: 576×384 instead of 576×288, in the base atlas and the three variants. No spec edit is needed.
+`nudges`, `reuse`, `cleanup`, `depth` and `regions` work on these names like on any frame. A spec may also list
+a `"combat"` sheet and the six frames itself (all six or none). Heroes without the file build exactly as before
+(same bytes). Mini atlases never carry combat frames. `check_sprites.py` accepts both shapes: the atlas must have
+the 18 frames, or the 18 plus all six combat frames. At runtime ask for them with `resolveCharacterFrame` /
+`characterFrame` (`src/core/characters/frames.ts`): a hero without combat art gets a base frame (e.g. `kick_1`
+becomes `attack_1`).
+
+```bash
+flock art_src/.pipeline.lock python3 tools/sprite_pipeline.py --both <id>   # rebuild after adding the sheet
+python3 tools/check_sprites.py <id> && python3 tools/check_sprites.py --mini <id>
+python3 tools/test_combat_sheet.py                                          # offline test, writes nothing
+```
+
 ## Spec fields
 
 All hex colours use six lowercase digits without a hash. All cell coordinates start at the top left. Right and bottom bounds are exclusive.

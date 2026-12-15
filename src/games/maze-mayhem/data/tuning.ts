@@ -2,21 +2,27 @@
  * Maze Mayhem tuning. Times are in ticks (60 per second) unless the name says Sec.
  * Speeds are in pixels per tick. Change numbers here, not in the sim.
  */
-export const TILE = 48;
-export const COLS = 19;
-export const ROWS = 11;
-export const FIELD_W = TILE * COLS; // 912
-export const FIELD_H = TILE * ROWS; // 528
+/** Maze v2 (UPDATE_3 section C): 32 px tiles, the full 29 x 15 grid fits the HUD on 960 x 540. */
+export const TILE = 32;
+export const COLS = 29;
+export const ROWS = 15;
+export const FIELD_W = TILE * COLS; // 928
+export const FIELD_H = TILE * ROWS; // 480
+/** Tropic Blunder smoke machines fog every walkable tile within this many steps on foot. */
+export const SMOKE_RADIUS = 2;
 
 export type Difficulty = 'easy' | 'normal' | 'hard';
 
 export const TUNING = {
-  /** 150 px/s. */
-  heroSpeed: 150 / 60,
+  /**
+   * 120 px/s = 3.75 tiles/s. The 48 px maze ran 150 px/s (3.1 tiles/s); the v2 floors have about
+   * twice the tiles, so a little more tiles per second keeps a level near the same length.
+   */
+  heroSpeed: 2,
   /** A pressed direction is remembered this long, so early turns still happen. */
   turnBufferTicks: 8,
   /** How far off a lane centre (px) a turn may start. The hero is nudged onto the lane. */
-  cornerAssistPx: 14,
+  cornerAssistPx: 9,
 
   /** Ground guard speed as a share of hero speed, per difficulty. */
   guardSpeed: { easy: 0.85, normal: 0.95, hard: 1.03 } as Record<Difficulty, number>,
@@ -52,10 +58,10 @@ export const TUNING = {
   releaseTicks: [60, 240, 360] as number[],
 
   /** Contact distances (px, centre to centre). */
-  captureRadius: 28,
-  droneCaptureRadius: 24,
+  captureRadius: 19,
+  droneCaptureRadius: 16,
   /** "Fooled" counts when a chaser passes within this distance of a disguised hero. */
-  fooledRadius: 48,
+  fooledRadius: 32,
 
   /** Caught: time in the pen, then invulnerable grace after leaving the pen. */
   caughtWaitTicks: 90,
@@ -90,6 +96,18 @@ export const TUNING = {
 
   /** Level and match flow. */
   readyTicks: 60,
+  /** Ladder levels show a level card with an intro line: give it time to be read. */
+  introReadyTicks: 120,
+  /**
+   * Tropic Blunder smoke machines: on for smokeOnTicks, off for smokeOffTicks, machine k starts
+   * smokeStaggerTicks * k into its cycle. A hero in live smoke cannot be hunted (guards and the
+   * drone lose sight), but a guard that walks into them still catches them.
+   */
+  smokeOnTicks: 240,
+  smokeOffTicks: 210,
+  smokeStaggerTicks: 150,
+  /** Slime floor: everyone on foot moves at this share of their speed. */
+  slimeSpeedMul: 0.55,
   /** The match scene already runs a 3-2-1 countdown before level 1. */
   firstReadyTicks: 0,
   /** Versus: the level ends this long after the gate opens. */

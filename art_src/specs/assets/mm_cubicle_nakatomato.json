@@ -1,0 +1,11 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/cubicle_nakatomato.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "path": "props/nakatomato.png",
+  "chroma": "green",
+  "boxes": [
+    [740, 425, 1057, 694]
+  ],
+  "size": [48, 48]
+}

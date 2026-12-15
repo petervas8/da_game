@@ -8,8 +8,11 @@ import { FIELD } from '@/games/chaos-crew/data/tuning';
 const clone = (a: ArenaDef): ArenaDef => JSON.parse(JSON.stringify(a)) as ArenaDef;
 
 describe('arena data', () => {
-  it('has the three arenas of the design doc', () => {
-    expect([...ARENA_IDS].sort()).toEqual(['rooftop_party', 'street_parade', 'wedding_hall']);
+  it('has the three arenas of the design doc, the empty level-1 hall and the four story maps', () => {
+    expect([...ARENA_IDS].sort()).toEqual([
+      'doomas_manor', 'incontinental', 'nakatomato', 'rooftop_party', 'street_parade', 'volcano_lair', 'wedding_hall', 'wedding_open',
+    ]);
+    expect(ARENAS.wedding_open.obstacles).toEqual([]);
     expect(ARENAS.wedding_hall.obstacles.some((o) => o.id === 'cake' && o.x === 480 && o.y === 288)).toBe(true);
     expect(ARENAS.rooftop_party.obstacles.some((o) => o.id === 'pool')).toBe(true);
     expect(ARENAS.street_parade.obstacles.filter((o) => o.move).length).toBeGreaterThanOrEqual(2);
@@ -61,7 +64,7 @@ describe('validator catches bad arenas', () => {
   it('a slot between a prop and a wall that is too narrow to turn in', () => {
     const a = clone(ARENAS.wedding_hall);
     const sp = a.obstacles.find((o) => o.id === 'speaker_n');
-    if (sp && sp.shape === 'rect') sp.y = 96; // leaves a 34 px slot above it
+    if (sp && sp.shape === 'rect') sp.y = 75; // leaves an 18 px slot above it (a mini hero is 10 px wide)
     expect(validateArena(a).join('\n')).toMatch(/too narrow/);
   });
 
@@ -75,7 +78,7 @@ describe('validator catches bad arenas', () => {
     const c = clone(ARENAS.street_parade);
     const f = c.obstacles.find((o) => o.move);
     if (f?.move) f.move.speed = 90;
-    expect(validateArena(c).join('\n')).toMatch(/faster than 40/);
+    expect(validateArena(c).join('\n')).toMatch(/faster than 30/);
   });
 
   it('a float that blocks a lane wall to wall', () => {

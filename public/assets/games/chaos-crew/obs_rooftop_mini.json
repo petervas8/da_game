@@ -1,0 +1,173 @@
+{
+  "frames": {
+    "obs_water_tank": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 43,
+        "h": 59
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 43,
+        "h": 59
+      },
+      "sourceSize": {
+        "w": 43,
+        "h": 59
+      }
+    },
+    "obs_speaker_small": {
+      "frame": {
+        "x": 0,
+        "y": 59,
+        "w": 27,
+        "h": 40
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 40
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 40
+      }
+    },
+    "obs_planter": {
+      "frame": {
+        "x": 0,
+        "y": 99,
+        "w": 27,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 35
+      }
+    },
+    "obs_ac_unit_0": {
+      "frame": {
+        "x": 0,
+        "y": 134,
+        "w": 37,
+        "h": 37
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 37,
+        "h": 37
+      },
+      "sourceSize": {
+        "w": 37,
+        "h": 37
+      }
+    },
+    "obs_ac_unit_1": {
+      "frame": {
+        "x": 37,
+        "y": 134,
+        "w": 37,
+        "h": 37
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 37,
+        "h": 37
+      },
+      "sourceSize": {
+        "w": 37,
+        "h": 37
+      }
+    },
+    "obs_pool_0": {
+      "frame": {
+        "x": 0,
+        "y": 171,
+        "w": 152,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 85
+      }
+    },
+    "obs_pool_1": {
+      "frame": {
+        "x": 152,
+        "y": 171,
+        "w": 152,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 85
+      }
+    },
+    "obs_pool_2": {
+      "frame": {
+        "x": 304,
+        "y": 171,
+        "w": 152,
+        "h": 85
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 85
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 85
+      }
+    }
+  },
+  "meta": {
+    "image": "obs_rooftop_mini.png",
+    "format": "RGBA8888",
+    "scale": "1",
+    "size": {
+      "w": 456,
+      "h": 256
+    }
+  }
+}

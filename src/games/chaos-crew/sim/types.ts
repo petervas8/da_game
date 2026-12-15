@@ -6,8 +6,26 @@
 export type GuestType = 'waiter' | 'granny' | 'dj' | 'flower_kid' | 'dog';
 export type GuestTrait = 'normal' | 'speedy' | 'dancing';
 export type PowerUpKind = 'hot_sauce' | 'syrup' | 'freeze_frame';
-export type CrashKind = 'self' | 'obstacle' | 'wall' | 'line' | 'leader';
-export type ArenaId = 'wedding_hall' | 'rooftop_party' | 'street_parade';
+export type CrashKind = 'self' | 'obstacle' | 'wall' | 'line' | 'leader' | 'bouncer';
+/** A floor layout. Several layouts may share one theme (look). */
+export type ArenaId =
+  | 'wedding_open'
+  | 'wedding_hall'
+  | 'rooftop_party'
+  | 'street_parade'
+  | 'doomas_manor'
+  | 'nakatomato'
+  | 'incontinental'
+  | 'volcano_lair';
+/** A look: floor texture, prop atlas and name. Story places are themes too (UPDATE_2 section 2). */
+export type ThemeId =
+  | 'wedding_hall'
+  | 'rooftop_party'
+  | 'street_parade'
+  | 'doomas_manor'
+  | 'nakatomato'
+  | 'incontinental'
+  | 'volcano_lair';
 export type ChaosPhase = 'intro' | 'play' | 'timeup' | 'card' | 'intermission' | 'over';
 export type DancerMode = 'enter' | 'wander' | 'dance' | 'leave' | 'dazed';
 
@@ -58,14 +76,42 @@ export interface SpawnDef {
   heading: number;
 }
 
+/** A door at the field edge: just outside the wall, `nx,ny` points into the room. */
+export interface DoorDef {
+  x: number;
+  y: number;
+  nx: number;
+  ny: number;
+}
+
+/**
+ * One signature mechanic per story map (UPDATE_2 section 2). Rules live in `sim/mechanics.ts`.
+ *  - elevator: a group of same-type guests steps out of an elevator door now and then;
+ *  - lights_out: the candles blow out for a few seconds (hide and seek), then light again;
+ *  - spotlight: a moving spotlight; normal guests caught in it start dancing (+25 each).
+ */
+export type MechanicDef =
+  | { kind: 'elevator'; doors: DoorDef[]; group: number; everySec: readonly [number, number] }
+  | { kind: 'lights_out'; litSec: number; darkSec: number; fadeSec: number }
+  | { kind: 'spotlight'; cx: number; cy: number; rx: number; ry: number; periodSec: number; r: number };
+
 export interface ArenaDef {
   id: ArenaId;
-  nameKey: string;
-  /** Floor texture key. */
-  floorKey: string;
+  /** Look (floor, props, name). */
+  theme: ThemeId;
   obstacles: ObstacleDef[];
   /** Exactly four, in player order. */
   spawns: SpawnDef[];
+  mechanic?: MechanicDef;
+}
+
+export interface ThemeDef {
+  id: ThemeId;
+  nameKey: string;
+  /** Floor texture key. */
+  floorKey: string;
+  /** Prop atlas key. */
+  propsKey: string;
 }
 
 /** Obstacle at the current tick. Static ones never change x,y. */
@@ -141,6 +187,9 @@ export interface Leader {
   /** Tick of the last bounce and how many bounces came in quick succession (stuck guard). */
   bounceTick: number;
   bounceChain: number;
+  /** Where the current bounce chain started. A chain only counts while the leader stays near it. */
+  bounceX: number;
+  bounceY: number;
   /** Remembered turn side for 180-degree requests. */
   turnDir: 1 | -1;
   followers: Follower[];
@@ -180,6 +229,26 @@ export interface Dancer {
   anchorY: number;
   /** True while a Freeze Frame holds it (derived each tick, for the scene). */
   frozen: boolean;
+  /** > 0: a wandering guest stops and does its own dance for this many ticks. */
+  groove: number;
+}
+
+/** The bouncer (late levels): walks the floor and cuts any conga line he walks through. */
+export interface Bouncer {
+  id: number;
+  x: number;
+  y: number;
+  heading: number;
+  /** Where he is walking to. */
+  tx: number;
+  ty: number;
+  /** Ticks before he picks a new spot anyway. */
+  retarget: number;
+  /** Ticks before he can cut again. */
+  cooldown: number;
+  anim: number;
+  /** Index of his solid body in `state.obstacles`. */
+  obstacle: number;
 }
 
 export interface Pickup {
@@ -197,6 +266,9 @@ export interface Pickup {
 
 export interface LevelPlan {
   level: number;
+  /** 1-based number on the ladder and the ladder level id. */
+  ladderLevel: number;
+  ladderId: string;
   arena: ArenaId;
   bonus: boolean;
   vip: GuestType;
@@ -205,6 +277,12 @@ export interface LevelPlan {
   hearts: number;
   /** Target number of free dancers on the floor. */
   population: number;
+  /** Power-ups spawn this level. */
+  powerups: boolean;
+  /** Speedy and dancing guests appear this level. */
+  specials: boolean;
+  /** Bouncers on the floor. */
+  bouncers: number;
 }
 
 export interface CardRow {
@@ -273,8 +351,15 @@ export interface ChaosState {
   ready: boolean[];
   /** Solo run ended because the quota was missed. */
   runFailed: boolean;
-  /** Index into the arena rotation, for the 'random' arena setting. */
+  /** Arena of each level of this match. */
   arenaOrder: ArenaId[];
+  /** Ladder level number (1-based) of each level of this match. */
+  ladderOrder: number[];
+  bouncers: Bouncer[];
+  /** Lights-out maps: 1 = lit, 0 = dark (fades between). Always 1 elsewhere. */
+  light: number;
+  /** Spotlight maps: where the light is. Null elsewhere. */
+  spotlight: { x: number; y: number; r: number } | null;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -303,7 +388,10 @@ export type ChaosEvent =
   | { type: 'time_up'; level: number }
   | { type: 'level_end'; level: number; cards: LevelCard[]; runFailed: boolean }
   | { type: 'intermission'; nextLevel: number; arena: ArenaId; totals: number[] }
-  | { type: 'match_end'; totals: number[]; runFailed: boolean };
+  | { type: 'match_end'; totals: number[]; runFailed: boolean }
+  | { type: 'elevator'; x: number; y: number; guest: GuestType; count: number }
+  | { type: 'lights'; on: boolean }
+  | { type: 'spotlight_dance'; x: number; y: number; guest: GuestType };
 
 /** Number of ticks a freshly caught guest takes to fly to its slot (scene lerp). */
 export const JOIN_TICKS = 12;

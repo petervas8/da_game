@@ -44,10 +44,12 @@ to join. Two players can also share one keyboard.
 | B (back) | B / Circle | R | O or Numpad 0 |
 | X (attack, action) | X / Square | G | L or Numpad 2 |
 | Y (special) | Y / Triangle | H | ; or Numpad 3 |
-| L / R | LB / RB | Q / E | I / P |
+| L1 / R1 | LB / RB (L1 / R1) | Q / E | I / P |
+| L2 / R2 (triggers) | LT / RT (L2 / R2) | Z / X | , / . |
 | Start (pause) | Start / Options | Esc | Enter |
 
 Keys can be changed in Settings > Controls. Each game shows its own controls before it starts.
+L2 / R2 are only used by games that list them (Action Arena v2). On a phone, the on-screen L2 / R2 buttons appear only in those games.
 
 ## Develop
 

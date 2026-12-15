@@ -1,5 +1,5 @@
 /**
- * Character Select, fighting-game style: a 5x4 grid of heads, one cursor per human seat moving at
+ * Character Select, fighting-game style: a 6-column grid of heads (23 heroes, the last cell stays empty), one cursor per human seat moving at
  * the same time (each seat reads only its own device), four player panels with a 160x160 bust,
  * name, title, an animated sprite and a READY stamp. A locks in, B unlocks (or goes back when
  * nobody is locked). Duplicate picks get the next palette from `session.setCharacter`.
@@ -31,10 +31,14 @@ import { MenuScene } from './menu/MenuScene';
 import { HeroFigure, header, portraitKey, pulse } from './menu/widgets';
 import { SceneKeys } from './sceneKeys';
 
-const COLS = 5;
-const TILE = 78;
-const PITCH = 82;
-const GRID_X = 277;
+/** 6 columns x 4 rows hold the 23 heroes (one spare cell). Tiles are tall so the face and shoulders still show. */
+const COLS = 6;
+const ROWS = Math.ceil(CHARACTERS.length / COLS);
+const TILE_W = 64;
+const TILE_H = 78;
+const PITCH_X = 68;
+const PITCH_Y = 82;
+const GRID_X = 278;
 const GRID_Y = 94;
 const PANEL_W = 250;
 const PANEL_H = 196;
@@ -45,8 +49,8 @@ const BAR_Y = 424;
 const BAR_W = 410;
 const BAR_H = 60;
 const COUNTDOWN_MS = 3000;
-/** Where the face sits in a 160x160 bust: the tile shows this 74x74 crop at 1x. */
-const FACE_X = 43;
+/** Where the face sits in a 160x160 bust: the tile shows a 60x74 crop of it at 1x. */
+const FACE_X = 50;
 const FACE_Y = 14;
 
 interface PanelView {
@@ -125,21 +129,27 @@ export class CharacterSelectScene extends MenuScene {
   // ---- building --------------------------------------------------------------
 
   private tileXY(i: number): [number, number] {
-    return [GRID_X + (i % COLS) * PITCH, GRID_Y + Math.floor(i / COLS) * PITCH];
+    return [GRID_X + (i % COLS) * PITCH_X, GRID_Y + Math.floor(i / COLS) * PITCH_Y];
   }
 
   private buildGrid(): void {
     const g = this.add.graphics().setDepth(20);
-    drawPanel(g, GRID_X - 8, GRID_Y - 8, 5 * PITCH + 12, 4 * PITCH + 12, { cut: 8, alpha: 0.94 });
+    drawPanel(g, GRID_X - 8, GRID_Y - 8, COLS * PITCH_X + 12, ROWS * PITCH_Y + 12, { cut: 8, alpha: 0.94 });
     CHARACTERS.forEach((c, i) => {
       const [x, y] = this.tileXY(i);
-      g.fillStyle(PAL.ink, 1).fillRect(x, y, TILE, TILE);
-      g.fillStyle(PLAYER_COLORS_DARK[i % 4], 1).fillRect(x + 2, y + 2, TILE - 4, TILE - 4);
-      g.fillStyle(c.accent, 0.45).fillRect(x + 2, y + 2, TILE - 4, TILE - 4);
-      g.fillStyle(0xffffff, 0.15).fillRect(x + 2, y + 2, TILE - 4, 2);
+      g.fillStyle(PAL.ink, 1).fillRect(x, y, TILE_W, TILE_H);
+      g.fillStyle(PLAYER_COLORS_DARK[i % 4], 1).fillRect(x + 2, y + 2, TILE_W - 4, TILE_H - 4);
+      g.fillStyle(c.accent, 0.45).fillRect(x + 2, y + 2, TILE_W - 4, TILE_H - 4);
+      g.fillStyle(0xffffff, 0.15).fillRect(x + 2, y + 2, TILE_W - 4, 2);
       const img = this.add.image(x + 2 - FACE_X, y + 2 - FACE_Y, portraitKey(this, c.id)).setOrigin(0, 0).setDepth(21);
-      img.setCrop(FACE_X, FACE_Y, TILE - 4, TILE - 4);
+      img.setCrop(FACE_X, FACE_Y, TILE_W - 4, TILE_H - 4);
     });
+    // spare cells of the last row: a dim empty slot, never selectable (gridMove skips them)
+    for (let i = CHARACTERS.length; i < COLS * ROWS; i++) {
+      const [x, y] = this.tileXY(i);
+      g.fillStyle(PAL.ink, 1).fillRect(x, y, TILE_W, TILE_H);
+      g.fillStyle(0x251d29, 1).fillRect(x + 2, y + 2, TILE_W - 4, TILE_H - 4);
+    }
     this.tiles = this.add.graphics().setDepth(30);
   }
 
@@ -325,7 +335,7 @@ export class CharacterSelectScene extends MenuScene {
       p.hero.play('victory', true);
     }
     const [tx, ty] = this.tileXY(this.cursor.get(slot.index) ?? 0);
-    this.fx.burst(tx + TILE / 2, ty + TILE / 2, 'sparkle', { tint: PLAYER_COLORS[slot.index] });
+    this.fx.burst(tx + TILE_W / 2, ty + TILE_H / 2, 'sparkle', { tint: PLAYER_COLORS[slot.index] });
     input.rumble(slot.deviceId ?? '', 0.4, 80);
   }
 
@@ -480,8 +490,8 @@ export class CharacterSelectScene extends MenuScene {
       if (i < 0) continue;
       const [x, y] = this.tileXY(i);
       const { right, bottom } = cursorCorner(s.index);
-      g.fillStyle(PAL.ink, 1).fillRect(x + (right ? TILE - 14 : 0), y + (bottom ? TILE - 14 : 0), 14, 14);
-      g.fillStyle(PLAYER_COLORS[s.index], 1).fillRect(x + (right ? TILE - 13 : 1), y + (bottom ? TILE - 13 : 1), 12, 12);
+      g.fillStyle(PAL.ink, 1).fillRect(x + (right ? TILE_W - 14 : 0), y + (bottom ? TILE_H - 14 : 0), 14, 14);
+      g.fillStyle(PLAYER_COLORS[s.index], 1).fillRect(x + (right ? TILE_W - 13 : 1), y + (bottom ? TILE_H - 13 : 1), 12, 12);
     }
   }
 
@@ -507,12 +517,12 @@ export class CharacterSelectScene extends MenuScene {
       const inset = order * 3;
       const locked = this.locked.has(index);
       view.frame.clear();
-      strokeCutRect(view.frame, x - 3 + inset, y - 3 + inset, TILE + 6 - inset * 2, TILE + 6 - inset * 2, 4, PAL.ink, 1);
-      strokeCutRect(view.frame, x - 2 + inset, y - 2 + inset, TILE + 4 - inset * 2, TILE + 4 - inset * 2, 4, PLAYER_COLORS[index], locked ? 4 : 3);
+      strokeCutRect(view.frame, x - 3 + inset, y - 3 + inset, TILE_W + 6 - inset * 2, TILE_H + 6 - inset * 2, 4, PAL.ink, 1);
+      strokeCutRect(view.frame, x - 2 + inset, y - 2 + inset, TILE_W + 4 - inset * 2, TILE_H + 4 - inset * 2, 4, PLAYER_COLORS[index], locked ? 4 : 3);
 
       const { right, bottom } = cursorCorner(index);
-      const tx = right ? x + TILE - view.tag.tagWidth + 4 : x - 4;
-      const ty = bottom ? y + TILE - view.tag.tagHeight + 9 : y - 9;
+      const tx = right ? x + TILE_W - view.tag.tagWidth + 4 : x - 4;
+      const ty = bottom ? y + TILE_H - view.tag.tagHeight + 9 : y - 9;
       view.tag.setVisible(true).setPos(tx, ty);
     }
   }

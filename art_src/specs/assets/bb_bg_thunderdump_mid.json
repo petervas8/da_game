@@ -1,0 +1,36 @@
+{
+  "mode": "backdrop",
+  "output": "games/bridge-brawl/bg_thunderdump_mid.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "env/thunderdump.png",
+  "size": [
+    960,
+    540
+  ],
+  "depth": "mid",
+  "levels": [
+    0,
+    193
+  ],
+  "ramp": [
+    "2e222f",
+    "323353",
+    "484a77",
+    "625565",
+    "7f708a"
+  ],
+  "warm": [
+    "2e222f",
+    "45293f",
+    "753c54",
+    "694f62",
+    "966c6c"
+  ],
+  "crop": [
+    0,
+    629,
+    1254,
+    1254
+  ],
+  "chroma": "green"
+}

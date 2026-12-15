@@ -4,31 +4,28 @@ import { STATUS_CAPS } from '@/games/action-arena/sim/constants';
 import { overlapsSolid } from '@/games/action-arena/sim/physics';
 import type { ArenaEvent, KitDef } from '@/games/action-arena/sim/types';
 import { labA, labB, labC } from './fixtureKits';
-import { Pad, place, step, tap } from './helpers';
+import { Pad, place, special, step, tap } from './helpers';
 
 function duel(a: string | KitDef, b: string | KitDef, settings = {}): { sim: ArenaSim; pads: Pad[] } {
   const cfg = (k: string | KitDef) => (typeof k === 'string' ? { kitId: k } : { kitId: k.id, kit: k });
   const sim = createArenaSim({
     players: [cfg(a), cfg(b)], seed: 7, entranceTicks: 0,
-    settings: { arena: 'rooftop', items: 'off', hazards: false, ...settings },
+    // Knockout keeps `damage` as a running total, which these template checks read
+    settings: { mode: 'knockout', arena: 'rooftop', items: 'off', hazards: false, ...settings },
   });
   return { sim, pads: [new Pad(), new Pad()] };
 }
 
-function special(sim: ArenaSim, pads: Pad[], who: number, x: number, y: number): ArenaEvent[] {
-  pads[who].stick(x, y);
-  const ev = tap(sim, pads, who, 'y');
-  pads[who].stick(0, 0);
-  return ev;
-}
 
 const types = (ev: ArenaEvent[]) => ev.map((e) => e.type);
 
 describe('move templates', () => {
-  it('proj: Taped Backup fires three bullets that travel and hit', () => {
+  it('proj: Taped Backup (weapon, R1) fires bullets that travel and hit', () => {
     const { sim, pads } = duel('mcpain', 'default');
     place(sim, 0, 300, 1); place(sim, 1, 480, -1);
-    const ev = [...special(sim, pads, 0, 0, 0), ...step(sim, pads, 70)];
+    const ev = [];
+    for (let i = 0; i < 3; i++) ev.push(...tap(sim, pads, 0, 'r'), ...step(sim, pads, 24));
+    ev.push(...step(sim, pads, 40));
     expect(ev.filter((e) => e.type === 'entitySpawn').length).toBe(3);
     expect(ev.filter((e) => e.type === 'hit' && e.attacker === 0).length).toBeGreaterThanOrEqual(2);
     expect(sim.state.fighters[1].damage).toBeGreaterThanOrEqual(6);
@@ -128,7 +125,7 @@ describe('move templates', () => {
   it('grab: command grab beats a shield and throws', () => {
     const { sim, pads } = duel(labA, 'default');
     place(sim, 0, 400, 1); place(sim, 1, 432, -1);
-    pads[1].hold('b');
+    pads[1].hold('r2');
     step(sim, pads, 2);
     expect(sim.state.fighters[1].act).toBe('shield');
     const ev = [...special(sim, pads, 0, 1, 0), ...step(sim, pads, 30)];
@@ -210,7 +207,7 @@ describe('move templates', () => {
     place(sim, 0, 300, 1); place(sim, 1, 520, -1);
     special(sim, pads, 1, 0, 0);
     step(sim, pads, 20);
-    const ev = [...special(sim, pads, 0, 0, 0), ...step(sim, pads, 60)];
+    const ev = [...tap(sim, pads, 0, 'r'), ...step(sim, pads, 60)];
     expect(ev.some((e) => e.type === 'entityEnd' && e.reason === 'wall')).toBe(true);
     expect(sim.state.fighters[1].damage).toBe(0);
   });
@@ -253,11 +250,13 @@ describe('recovery styles', () => {
   const rise = (kit: string | KitDef, x = 300) => {
     const { sim, pads } = duel(kit, 'default');
     const f = sim.state.fighters[0];
-    place(sim, 0, x, 1);
+    // v2: the recovery is Up in the air with no jumps left, so start it in mid-air
+    place(sim, 0, x, 1, 300);
+    f.grounded = false; f.groundId = -1; f.act = 'air';
     special(sim, pads, 0, 0, -1);
     let minY = f.y;
     for (let i = 0; i < 40; i++) { step(sim, pads); minY = Math.min(minY, f.y); }
-    return { sim, pads, f, gain: 420 - minY };
+    return { sim, pads, f, gain: 300 - minY };
   };
 
   it('burst (Reboot) rises fast', () => { expect(rise('tuxinator').gain).toBeGreaterThan(90); });
@@ -299,7 +298,7 @@ describe('recovery styles', () => {
     step(sim, pads, 40);
     expect(f.recUsed).toBe(true);
     special(sim, pads, 0, 0, -1);
-    expect(f.moveId).not.toBe('uspec');
+    expect(f.moveId).not.toBe('rec');
     step(sim, pads, 120);
     expect(f.grounded).toBe(true);
     expect(f.recUsed).toBe(false);

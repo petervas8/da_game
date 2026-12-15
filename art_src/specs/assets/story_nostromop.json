@@ -1,0 +1,106 @@
+{
+  "mode": "sprite",
+  "output": "env/nostromop/props.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "rows": [
+    {
+      "path": "props/nostromop.png",
+      "chroma": "magenta",
+      "size": [
+        96,
+        88
+      ],
+      "boxes": [
+        [
+          1262,
+          36,
+          1583,
+          323
+        ]
+      ],
+      "names": [
+        "power_loader"
+      ]
+    },
+    {
+      "path": "props/nostromop.png",
+      "chroma": "magenta",
+      "size": [
+        48,
+        48
+      ],
+      "boxes": [
+        [
+          670,
+          52,
+          942,
+          320
+        ],
+        [
+          982,
+          31,
+          1241,
+          322
+        ],
+        [
+          1286,
+          661,
+          1579,
+          928
+        ],
+        [
+          380,
+          75,
+          617,
+          312
+        ],
+        [
+          670,
+          646,
+          949,
+          931
+        ],
+        [
+          976,
+          636,
+          1253,
+          929
+        ]
+      ],
+      "names": [
+        "ship_cat",
+        "slime_pod",
+        "airlock",
+        "crawl_vent",
+        "console",
+        "steam_pipe"
+      ]
+    },
+    {
+      "path": "props/nostromop.png",
+      "chroma": "magenta",
+      "size": [
+        48,
+        48
+      ],
+      "boxes": [
+        [
+          670,
+          646,
+          949,
+          931
+        ]
+      ],
+      "names": [
+        "console_lit"
+      ],
+      "remap": {
+        "0b8a8f": "30e1b9",
+        "4d65b4": "4d9be6",
+        "f79617": "fbff86",
+        "8ff8e2": "ffffff",
+        "0b5e65": "0b8a8f"
+      }
+    }
+  ]
+}

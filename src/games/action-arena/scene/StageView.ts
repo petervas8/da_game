@@ -4,7 +4,7 @@
  */
 import * as Phaser from 'phaser';
 import { GAME_W } from '@/core/contracts';
-import type { Fx } from '@/core/fx';
+import { quietBackdrop, type Fx } from '@/core/fx';
 import { settings } from '@/core/settings';
 import { getArena } from '../data/arenas';
 import type { ArenaDef, ArenaState, HazardDef, PlatformState } from '../sim/types';
@@ -35,6 +35,7 @@ export class StageView {
   private readonly warnIcon: Phaser.GameObjects.Image;
   private readonly hazard: Phaser.GameObjects.Image;
   private readonly hzRope: Phaser.GameObjects.Graphics;
+  private readonly jetGfx: Phaser.GameObjects.Graphics;
   private hzPrev = { x: 0, y: 0 };
   private readonly moving = new Set<string>();
   private readonly swingPivots = new Map<string, { x: number; y: number }>();
@@ -50,10 +51,22 @@ export class StageView {
     }
     scene.add.image(0, 0, tex.backdrop(this.arena.envKey, this.theme, 'mid')).setOrigin(0, 0).setDepth(5);
     for (const l of this.t.lamps) this.lamps.push({ r: scene.add.rectangle(l.x, l.y, l.s, l.s, l.c).setOrigin(0, 0).setDepth(6), period: l.period });
+    // UPDATE_2 pop: sky and skyline recede; platforms (10+), fighters and items stay at full strength
+    quietBackdrop(scene, { depth: 7, amount: 0.36 });
     for (const p of this.arena.platforms) {
       if (p.motion) this.moving.add(p.id);
       if (p.motion?.kind === 'swing') this.swingPivots.set(p.id, p.motion.pivot);
     }
+    // steam vents: the pipe stub that the jet bursts from (art from the story props atlas when shipped)
+    const jet = this.arena.hazard?.kind === 'jet' ? this.arena.hazard : null;
+    if (jet) {
+      const ref = tex.frame('arena_prop_steam_pipe');
+      for (const v of jet.vents) {
+        const stub = scene.add.image(Math.round(v.x), Math.round(v.y), ref?.key ?? '__WHITE', ref?.frame).setOrigin(0.5, 1).setDepth(11);
+        if (!ref) stub.setDisplaySize(24, 8).setTint(C.g5);
+      }
+    }
+    this.jetGfx = scene.add.graphics().setDepth(59);
     this.chains = scene.add.graphics().setDepth(9);
     this.hzRope = scene.add.graphics().setDepth(20);
     this.warn = scene.add.graphics().setDepth(WARN_DEPTH);
@@ -136,6 +149,7 @@ export class StageView {
     const def = this.arena.hazard;
     this.warn.clear();
     this.hzRope.clear();
+    this.jetGfx.clear();
     this.warnIcon.setVisible(false);
     this.hazard.setVisible(false);
     if (!h || !def || h.phase === 'idle') return;
@@ -146,16 +160,39 @@ export class StageView {
     }
     const x = Math.round(this.hzPrev.x + (h.x - this.hzPrev.x) * alpha);
     const y = Math.round(this.hzPrev.y + (h.y - this.hzPrev.y) * alpha);
-    if (def.kind === 'volley') return; // corks are entities
+    if (def.kind === 'volley') return; // corks and coins are entities
+    if (def.kind === 'jet') {
+      this.drawJet(h.x, h.y, h.w, h.h, nowMs, settings.get('reducedMotion'));
+      return;
+    }
     let ref = def.kind === 'roller'
       ? this.tex.anim(h.sprite, Math.floor(((h.rot % (Math.PI * 2)) + Math.PI * 2) / (Math.PI / 2)))
       : this.tex.anim(h.sprite, Math.floor(nowMs / 90));
     if (!ref) ref = { key: this.tex.hazardStandIn(h.sprite, h.w, h.h), frame: undefined };
     this.tex.set(this.hazard, ref);
-    this.hazard.setPosition(x, y).setVisible(true).setFlipX(def.kind === 'mover' && h.vx < 0).setAngle(0);
+    // art that faces right is mirrored when it travels left (mover trucks, a charging goat)
+    const facesDir = def.kind === 'mover' || (def.kind === 'roller' && this.tex.count(h.sprite) === 0);
+    this.hazard.setPosition(x, y).setVisible(true).setFlipX(facesDir && h.vx < 0).setAngle(0);
     if (def.kind === 'swing') {
       this.hazard.setRotation(-h.rot);
       this.hzRope.lineStyle(3, C.b1, 1).lineBetween(def.pivot.x, def.pivot.y, x, y);
+    }
+  }
+
+  /** Steam column: stacked puffs that rise and shift, bright core, ink-free (it is a hazard: full strength). */
+  private drawJet(cx: number, cy: number, w: number, h: number, nowMs: number, reduced: boolean): void {
+    const g = this.jetGfx;
+    const top = Math.round(cy - h / 2);
+    const bottom = Math.round(cy + h / 2);
+    const left = Math.round(cx - w / 2);
+    g.fillStyle(0xdff6ff, 0.5).fillRect(left, top, w, bottom - top);
+    g.fillStyle(0xffffff, 0.85).fillRect(left + 8, top + 6, w - 16, bottom - top - 6);
+    const rows = Math.floor(h / 20);
+    for (let k = 0; k < rows; k++) {
+      const phase = reduced ? k : nowMs / 90 + k * 1.7;
+      const ox = Math.round(Math.sin(phase) * 5);
+      const y = bottom - 10 - k * 20;
+      g.fillStyle(0xffffff, 0.9).fillCircle(Math.round(cx) + ox, y, 14 - Math.floor(k / 2));
     }
   }
 
@@ -202,6 +239,22 @@ export class StageView {
         }
         break;
       }
+      case 'jet': {
+        // the grille glows and the column it will fill is outlined with a dashed frame
+        const left = Math.round(hx - def.w / 2);
+        const top = Math.round(hy - def.h / 2);
+        const bottom = Math.round(hy + def.h / 2);
+        g.fillStyle(red, pulse ? 0.3 : 0.14).fillRect(left, top, def.w, def.h);
+        for (let y = top; y < bottom; y += 12) {
+          g.fillStyle(((y - top) / 12) % 2 === pulse ? yel : red, 1).fillRect(left, y, 3, 8).fillRect(left + def.w - 3, y, 3, 8);
+        }
+        g.fillStyle(pulse ? yel : red, 1).fillRect(left - 4, bottom - 4, def.w + 8, 4);
+        for (let k = 0; k < 3; k++) {
+          const ay = top + 14 + k * 22;
+          g.fillStyle(k % 2 === pulse ? yel : red, 1).fillTriangle(Math.round(hx) - 7, ay + 8, Math.round(hx) + 7, ay + 8, Math.round(hx), ay);
+        }
+        break;
+      }
       case 'volley': {
         // Same clarity as the other arenas: a wall strip, a big pulsing burst at the bottle, and the
         // two extreme cork arcs (the fan the volley will fill), dashed red/yellow like the swing arc.
@@ -235,7 +288,6 @@ export class StageView {
         break;
       }
     }
-    void hx;
   }
 
   destroy(): void {

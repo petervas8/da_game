@@ -1,4 +1,5 @@
 import type { MinigameDef } from '@/core/contracts';
+import { CHAOS_LADDER } from './data/levels';
 
 /** Static description of Chaos Crew. Pure data. */
 export const chaosCrewDef: MinigameDef = {
@@ -18,6 +19,18 @@ export const chaosCrewDef: MinigameDef = {
     { button: 'move', label: 'Steer' },
     { button: 'start', label: 'Pause' },
   ],
+  howTo: {
+    goal: 'Lead the longest, best-matched conga line before the hearts run out.',
+    do: [
+      { icon: 'guests', frame: 'waiter_dance_0', fallback: 'pg:question', text: 'Touch free guests to add them to your line' },
+      { icon: 'guests', frame: 'granny_dance_0', fallback: 'pg:question', text: 'Match guest types for extra points' },
+      { icon: 'guests', frame: 'dj_pose_0', fallback: 'pg:trophy', text: 'Grab the VIP guest for a big bonus' },
+    ],
+    dont: [
+      { icon: 'obs_wedding', frame: 'obs_table_round', fallback: 'pg:wall', text: "Don't hit walls or props" },
+      { icon: 'pg:crash', text: "Don't crash into lines: a crash cuts your line" },
+    ],
+  },
   minPlayers: 1,
   maxPlayers: 4,
   kind: 'versus',
@@ -31,7 +44,7 @@ export const chaosCrewDef: MinigameDef = {
         { value: 5, label: '5' },
       ],
       default: 3,
-      help: 'Total of all levels decides the winner. Every third level is a bonus round.',
+      help: 'How many levels in a row, from the start level. The total of all levels decides the winner.',
     },
     {
       id: 'difficulty',
@@ -48,15 +61,21 @@ export const chaosCrewDef: MinigameDef = {
       id: 'arena',
       label: 'Arena',
       choices: [
+        { value: 'ladder', label: 'By level' },
         { value: 'random', label: 'Random' },
         { value: 'wedding_hall', label: 'Wedding Hall' },
         { value: 'rooftop_party', label: 'Rooftop Party' },
         { value: 'street_parade', label: 'Street Parade' },
+        { value: 'doomas_manor', label: 'Le Doomas Manor' },
+        { value: 'nakatomato', label: 'Nakatomato Plaza' },
+        { value: 'incontinental', label: 'The Incontinental' },
+        { value: 'volcano_lair', label: 'Volcano Lair' },
       ],
-      default: 'random',
-      help: 'Random picks a new arena every level.',
+      default: 'ladder',
+      help: 'By level: each level has its own place. Random picks a new arena every level.',
     },
   ],
+  ladder: CHAOS_LADDER,
   sceneKey: 'ChaosCrew',
   previewKey: 'preview_chaos_crew',
   musicKey: 'chaos',

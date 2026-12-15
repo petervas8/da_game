@@ -1,6 +1,7 @@
 /**
- * Maze Mayhem HUD. There is no free band, so it sits on the outer wall ring: badges on the top
- * ring, progress and level info below. Both bands leave the centre gate clear. Nothing here covers a walkable tile.
+ * Maze Mayhem HUD. The 29 x 15 floor fills the screen between two thin bands: compact badges on the top
+ * band (they lap onto the outer wall row), progress and level info in the bottom band. The centre stays clear
+ * for a top exit. Nothing here covers a walkable tile.
  */
 import * as Phaser from 'phaser';
 import { PLAYER_COLORS, type PlayerSlot } from '@/core/contracts';
@@ -10,12 +11,12 @@ import { PlayerBadge } from '@/core/ui/PlayerBadge';
 import { text } from '@/core/ui/text';
 import type { MazeState } from '../sim/types';
 
-const FIELD_X = 24;
-const FIELD_Y = 6;
+const FIELD_X = 16;
+const FIELD_Y = 30;
 const BAR_W = 232;
 const BAR_H = 14;
 const BAR_X = 48;
-const BAR_Y = 495;
+const BAR_Y = 518;
 
 export class MazeHud {
   private readonly badges: PlayerBadge[] = [];

@@ -196,14 +196,15 @@ export function fxFrames(): FrameDef[] {
     });
   }
   // floor glow under each guest of a line, tinted with the player colour
-  add('line_glow', 24, 10, (p) => {
-    p.ellipse(0, 0, 24, 10, C.white, 0.55);
-    p.ring(0, 0, 24, 10, 1, C.white, 0.9);
+  // Sized for mini guests (UPDATE_3: about 24 px wide at the feet, 2/3 of the old 36).
+  add('line_glow', 24, 8, (p) => {
+    p.ellipse(0, 0, 24, 8, C.white, 0.55);
+    p.ring(0, 0, 24, 8, 1, C.white, 0.9);
   });
-  add('catch_ring', 26, 12, (p) => {
-    p.ring(0, 0, 26, 12, 2, C.pale);
+  add('catch_ring', 28, 10, (p) => {
+    p.ring(0, 0, 28, 10, 2, C.pale);
   });
-  add('guest_shadow', 18, 6, (p) => p.ellipse(0, 0, 18, 6, INK, 0.35));
+  add('guest_shadow', 20, 6, (p) => p.ellipse(0, 0, 20, 6, INK, 0.35));
   add('tail_marker', 13, 16, (p) => {
     // a little flag pole: the shape glyph is drawn on top by the scene
     p.rect(6, 10, 1, 6, INK);

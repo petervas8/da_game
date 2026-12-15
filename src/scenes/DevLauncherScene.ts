@@ -523,10 +523,11 @@ export class DevLauncherScene extends Phaser.Scene {
       g.fillStyle(PAL.ink, 1).fillRect(0, fy - 1, GAME_W, 1);
       g.fillStyle(PAL.panelLight, 1).fillRect(0, fy, GAME_W, 2);
     }
+    // 12 per row: two rows hold the whole roster (23 heroes)
     CHARACTERS.forEach((c, i) => {
-      const col = i % 10;
-      const row = Math.floor(i / 10);
-      const x = 48 + col * 96;
+      const col = i % 12;
+      const row = Math.floor(i / 12);
+      const x = 40 + col * 80;
       const fy = 200 + row * 210;
       const hero = new CharacterSprite(this, { characterId: c.id }, { tag: false });
       hero.setPos(x, fy).setDepthByY();

@@ -10,6 +10,7 @@ import { input } from '@/core/input';
 import { flow, session } from '@/core/session';
 import { bindFlowToGame } from '@/core/session/phaserBinding';
 import { settings } from '@/core/settings';
+import { initTouch, touchEnabled } from '@/core/touch';
 import { OverlayScene, setupScreen, toggleFullscreen, ui } from '@/core/ui';
 import { allGameScenes } from '@/games/registry';
 import { BootScene } from '@/scenes/BootScene';
@@ -19,6 +20,7 @@ import { SceneKeys } from '@/scenes/sceneKeys';
 import { MENU_SCENE_CLASSES } from '@/scenes/menu/registry';
 import { NextUpScene } from '@/scenes/NextUpScene';
 import { PodiumScene } from '@/scenes/PodiumScene';
+import { RulesCardScene } from '@/scenes/rules/RulesCardScene';
 import { StandingsScene } from '@/scenes/StandingsScene';
 import { TournamentSetupScene } from '@/scenes/TournamentSetupScene';
 
@@ -31,6 +33,7 @@ const MENU_SCENES: (new () => Phaser.Scene)[] = [
   ...MENU_SCENE_CLASSES,
   TournamentSetupScene,
   NextUpScene,
+  RulesCardScene,
   StandingsScene,
   PodiumScene,
 ];
@@ -47,6 +50,8 @@ const game = new Phaser.Game({
   render: { sdfShapes: false },
   scale: {
     mode: Phaser.Scale.FIT,
+    // Fullscreen the #game element itself, so the HTML touch layer (its child) stays on screen.
+    fullscreenTarget: 'game',
     autoCenter: Phaser.Scale.CENTER_BOTH,
     width: GAME_W,
     height: GAME_H,
@@ -63,6 +68,7 @@ audio.init();
 if (flags.mute) audio.setMuted(true);
 bindFlowToGame(game);
 setupScreen(game);
+initTouch(game);
 
 // Browsers only start audio after a user gesture. Gamepad presses are not gestures, but trying
 // costs nothing, so the first A/Start on a pad also asks.
@@ -87,7 +93,7 @@ function currentScene(): string {
   return scenes.length ? scenes[scenes.length - 1].sys.settings.key : '';
 }
 
-const aa = { input, session, flow, settings, audio, game, ui, flags, toggleFullscreen, scene: currentScene };
+const aa = { input, session, flow, settings, audio, game, ui, flags, toggleFullscreen, touchEnabled, scene: currentScene };
 (window as unknown as { __AA__: typeof aa }).__AA__ = aa;
 
 if (import.meta.hot) {

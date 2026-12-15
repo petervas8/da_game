@@ -1,0 +1,22 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/gate_incontinental_right_4.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "props/incontinental_gates.png",
+  "chroma": "magenta",
+  "size": [
+    48,
+    48
+  ],
+  "boxes": [
+    [
+      1763,
+      152,
+      2148,
+      537
+    ]
+  ],
+  "turns": [
+    1
+  ]
+}

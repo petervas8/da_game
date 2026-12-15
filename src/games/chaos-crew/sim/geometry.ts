@@ -115,7 +115,7 @@ export function updateObstacles(list: Obstacle[], arena: ArenaDef, levelTick: nu
   const sec = levelTick / 60;
   for (let i = 0; i < list.length; i++) {
     const def = arena.obstacles[i];
-    if (!def.move) continue;
+    if (!def?.move) continue;
     const m = motionAt(def.move, sec);
     const o = list[i];
     o.x = m.x;

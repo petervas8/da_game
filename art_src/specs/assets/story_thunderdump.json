@@ -1,0 +1,130 @@
+{
+  "mode": "sprite",
+  "output": "env/thunderdump/props.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "rows": [
+    {
+      "path": "props/thunderdump.png",
+      "chroma": "magenta",
+      "size": [
+        112,
+        92
+      ],
+      "boxes": [
+        [
+          1267,
+          31,
+          1604,
+          314
+        ]
+      ],
+      "names": [
+        "war_rig"
+      ]
+    },
+    {
+      "path": "props/thunderdump.png",
+      "chroma": "magenta",
+      "size": [
+        112,
+        104
+      ],
+      "boxes": [
+        [
+          606,
+          621,
+          953,
+          941
+        ]
+      ],
+      "names": [
+        "guitar_truck"
+      ]
+    },
+    {
+      "path": "props/thunderdump.png",
+      "chroma": "magenta",
+      "size": [
+        48,
+        48
+      ],
+      "boxes": [
+        [
+          37,
+          79,
+          294,
+          309
+        ],
+        [
+          696,
+          55,
+          914,
+          326
+        ],
+        [
+          14,
+          714,
+          302,
+          958
+        ],
+        [
+          333,
+          650,
+          593,
+          931
+        ],
+        [
+          1326,
+          676,
+          1593,
+          931
+        ]
+      ],
+      "names": [
+        "tyre_wall",
+        "oil_drum",
+        "oil_slick",
+        "dust_devil",
+        "loose_tyre"
+      ]
+    },
+    {
+      "path": "props/thunderdump.png",
+      "chroma": "magenta",
+      "size": [
+        96,
+        80
+      ],
+      "boxes": [
+        [
+          965,
+          63,
+          1259,
+          312
+        ]
+      ],
+      "names": [
+        "cage_dome"
+      ]
+    },
+    {
+      "path": "props/thunderdump.png",
+      "chroma": "magenta",
+      "size": [
+        96,
+        72
+      ],
+      "boxes": [
+        [
+          952,
+          675,
+          1299,
+          933
+        ]
+      ],
+      "names": [
+        "wrecks"
+      ]
+    }
+  ]
+}

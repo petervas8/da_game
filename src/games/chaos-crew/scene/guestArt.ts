@@ -1,21 +1,30 @@
 /**
- * Code-drawn guests (stand-ins until `guests.png` ships). 32x32 cells, feet at (16, 28), facing right.
+ * Code-drawn guests (stand-ins when `guests_mini.png` is missing). Painted at 32x32, sampled down to
+ * 24x24 and doubled into the shipped atlas's 48x48 cells, feet at (24, 40), facing right
+ * (UPDATE_3: mini guests at mini hero scale).
  * Five types differ by silhouette first (tall + tray, hunched + bun, headphones + cap, short + wide
  * basket, four-legged dog) and by dominant colour second. None uses a player colour as body colour.
  *
  * Frame names follow ART_NEEDS.md: `<type>_<anim>_<n>`, plus the sash overlay `<type>_sash_<n>`.
  */
+import { GUEST_MINI_CELL, GUEST_MINI_FEET_Y } from '@/core/contracts';
 import type { GuestType } from '../sim/types';
 import { INK, Pix, type FrameDef } from './pix';
 
-export const GUEST_CELL = 32;
-export const GUEST_FEET_X = 16;
-export const GUEST_FEET_Y = 28;
+/** Cell of the shipped `guests_mini` / `guest_sash_mini` atlases (GUEST_MINI_CELL in contracts). */
+export const GUEST_CELL = GUEST_MINI_CELL;
+export const GUEST_FEET_X = GUEST_MINI_CELL / 2;
+export const GUEST_FEET_Y = GUEST_MINI_FEET_Y;
+/** Draw a guest image (origin at its centre) this far above its floor point. */
+export const GUEST_LIFT = GUEST_FEET_Y - GUEST_CELL / 2;
+/** Painter cell of the code fallback: sampled to 3/4, then doubled into GUEST_CELL. */
+const SRC = 32;
+const SAMPLED = 24;
 
 export const GUEST_ANIMS = {
   walk: { frames: 4, fps: 6 },
   run: { frames: 4, fps: 12 },
-  dance: { frames: 4, fps: 6 },
+  dance: { frames: 8, fps: 8 },
   conga: { frames: 4, fps: 8 },
   dazed: { frames: 2, fps: 4 },
   pose: { frames: 1, fps: 1 },
@@ -483,12 +492,34 @@ function paintGuest(p: Pix, type: GuestType, anim: GuestAnim, n: number): void {
   p.outline();
 }
 
+/**
+ * Paints a 32x32 fallback, takes every pixel but each fourth row and column (nearest neighbour, 3/4)
+ * and doubles that into the 48x48 cell: whole pixels only, no smooth scaling. The painter's feet row
+ * 28 lands on row 21, so the doubled sprite is lifted 2 px to put the feet on row 40.
+ */
+function doubled(paint: (p: Pix) => void): (p: Pix) => void {
+  return (p) => {
+    const src = new Pix(SRC, SRC);
+    paint(src);
+    for (let y = 0; y < SAMPLED; y++) {
+      for (let x = 0; x < SAMPLED; x++) {
+        const i = (Math.floor((y * 4) / 3) * SRC + Math.floor((x * 4) / 3)) * 4;
+        if (src.data[i + 3] === 0) continue;
+        const c = (src.data[i] << 16) | (src.data[i + 1] << 8) | src.data[i + 2];
+        p.rect(x * 2, y * 2 - 2, 2, 2, c, src.data[i + 3] / 255);
+      }
+    }
+  };
+}
+
 export function guestFrames(types: readonly GuestType[]): FrameDef[] {
   const out: FrameDef[] = [];
   for (const type of types) {
     for (const anim of Object.keys(GUEST_ANIMS) as GuestAnim[]) {
       for (let n = 0; n < GUEST_ANIMS[anim].frames; n++) {
-        out.push({ name: `${type}_${anim}_${n}`, w: GUEST_CELL, h: GUEST_CELL, paint: (p) => paintGuest(p, type, anim, n) });
+        // The fallback has four dance poses; the painted atlas has eight per type.
+        const k = anim === 'dance' ? n % 4 : n;
+        out.push({ name: `${type}_${anim}_${n}`, w: GUEST_CELL, h: GUEST_CELL, paint: doubled((p) => paintGuest(p, type, anim, k)) });
       }
     }
   }
@@ -497,33 +528,26 @@ export function guestFrames(types: readonly GuestType[]): FrameDef[] {
 
 /**
  * Sash overlay for the conga frames: light band (the engine tints it with the player colour) with a
- * flat 9x9 area where the player's shape glyph goes. Anchor = top-left of that area.
+ * flat area where the player's shape glyph goes. Anchor = top-left of the 5x5 glyph in 48x48 cell
+ * pixels, measured on the painted `guest_sash_mini` atlas (ART_STATUS.md, "Mini guests"): every patch
+ * is a flat 6x6 of sash (flower kid frames 1 and 3: 5x5). Mirror x as `GUEST_CELL - 5 - x`.
  */
+const anchor = (x: number, y0: number, y1: number) => [0, 1, 2, 3].map((n) => ({ x, y: n % 2 === 1 ? y1 : y0 }));
 export const SASH_ANCHORS: Record<GuestType, { x: number; y: number }[]> = {
-  waiter: [0, 1, 2, 3].map((n) => ({ x: 12, y: (n % 2 === 1 ? 13 : 14) })),
-  granny: [0, 1, 2, 3].map((n) => ({ x: 12, y: (n % 2 === 1 ? 14 : 15) })),
-  dj: [0, 1, 2, 3].map((n) => ({ x: 12, y: (n % 2 === 1 ? 13 : 14) })),
-  flower_kid: [0, 1, 2, 3].map((n) => ({ x: 12, y: (n % 2 === 1 ? 16 : 17) })),
-  dog: [0, 1, 2, 3].map((n) => ({ x: 10, y: (n % 2 === 1 ? 15 : 16) })),
+  waiter: anchor(17, 24, 24),
+  granny: anchor(19, 24, 24),
+  dj: anchor(19, 24, 23),
+  flower_kid: [{ x: 19, y: 26 }, { x: 19, y: 26 }, { x: 19, y: 26 }, { x: 19, y: 26 }],
+  dog: anchor(23, 26, 25),
 };
+/** Side of the player-shape glyph on a mini sash. */
+export const SASH_GLYPH = 5;
 
+/** Fallback sash: a band round the anchor patch, wide enough to carry the glyph. */
 function paintSash(p: Pix, type: GuestType, n: number): void {
   const a = SASH_ANCHORS[type][n];
-  if (type === 'dog') {
-    // saddle cloth over the back (the collar ribbon is too small to carry a glyph)
-    p.rect(a.x - 1, a.y - 1, 11, 10, 0xffffff);
-    p.rect(a.x - 1, a.y + 8, 11, 1, 0xc7dcd0);
-    p.outline();
-    return;
-  }
-  // diagonal sash from the back shoulder to the front hip, wide enough to carry the glyph
-  const L = LOOKS[type];
-  const top = a.y - 1;
-  const h = Math.max(10, L.torsoH + 1);
-  for (let i = 0; i < h; i++) {
-    const x = a.x - 2 + Math.round((i / h) * 2);
-    p.rect(x, top + i, 12, 1, i === h - 1 ? 0xc7dcd0 : 0xffffff);
-  }
+  p.rect(a.x - 3, a.y - 3, 11, 9, 0xffffff);
+  p.rect(a.x - 3, a.y + 5, 11, 1, 0xc7dcd0);
   p.outline();
 }
 
@@ -563,7 +587,7 @@ export function vipFrame(type: GuestType): FrameDef {
       // pedestal and the guest at 1x (one pixel density everywhere: no 2x blow-up)
       p.ellipse(14, 44, 36, 10, 0x2e222f);
       p.ellipse(16, 44, 32, 7, 0x6b3e75);
-      const src = new Pix(32, 32);
+      const src = new Pix(SRC, SRC);
       paintGuest(src, type, 'pose', 0);
       p.blit(src, 16, 18);
       // sparkle dots

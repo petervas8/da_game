@@ -4,17 +4,27 @@
  * the sim reports placements by `PlayerSlot.index` (we pass it as `slotIndex`).
  */
 import * as Phaser from 'phaser';
-import { GAME_H, GAME_W, PLAYER_COLORS, type InputFrame, type Placement, type VoiceEvent } from '@/core/contracts';
+import { GAME_H, GAME_W, PLAYER_COLORS, type InputFrame, type Placement, type PlayerSlot, type VoiceEvent } from '@/core/contracts';
 import { audio } from '@/core/audio';
 import { MatchScene } from '@/core/game/MatchScene';
+import { BURST_PRESETS } from '@/core/fx';
 import { flags } from '@/core/game/flags';
 import { t } from '@/core/i18n';
 import { input } from '@/core/input';
+import { progress } from '@/core/progress';
 import { settings } from '@/core/settings';
 import { Banner } from '@/core/ui/Banner';
 import { PAL } from '@/core/ui/palette';
 import { text } from '@/core/ui/text';
+import { heroIconKey } from '@/core/ui/PlayerBadge';
 import { getCharacter } from '@/data/characters';
+import type { MenuItem } from '@/core/ui/MenuList';
+import {
+  ComboTracker, DEFAULT_TRAINING, InputLog, applyTrainingRules, createDummyMemory, cycleDummy, dummyInput,
+  type DummyMemory, type TrainingSettings, type TrainingToggle,
+} from '../training';
+import { TrainingHud } from './TrainingHud';
+import { HeroPicker, MoveListPanel } from './TrainingPanels';
 import { actionArenaDef } from '../def';
 import { arenaBot, createArenaSim, type ArenaEvent, type ArenaSim } from '../sim';
 import { EntityViews } from './EntityViews';
@@ -50,6 +60,18 @@ const CUE_FX: Record<string, CueFx> = {
   gov_veto_slam: { frames: '', ms: 0, ox: 0, oy: 0, quake: true },
 };
 
+/** Training needs a sparring partner: make sure one seat is a CPU dummy (adds a seat when there is room). */
+function ensureDummy(players: PlayerSlot[]): void {
+  if (players.some((p) => p.isBot)) return;
+  const free = [0, 1, 2, 3].find((i) => !players.some((p) => p.index === i));
+  const first = players[0];
+  if (free !== undefined && first) {
+    players.push({ index: free, deviceId: null, characterId: first.characterId, variant: (first.variant + 1) % 4, isBot: true, botLevel: 2, connected: true });
+  } else if (players.length > 1) {
+    players[players.length - 1].isBot = true;
+  }
+}
+
 /** Frame-animated FX image (sparks, KO bursts, cue overlays), pooled. */
 interface Anim {
   img: Phaser.GameObjects.Image;
@@ -84,6 +106,21 @@ export class ActionArenaScene extends MatchScene {
   private nowMs = 0;
   private overAt = -1;
   private started = false;
+  private recorded = false;
+  /** Finisher prop (anvil, sack...) and the super cut-in, built on demand. */
+  private prop: Phaser.GameObjects.Image | null = null;
+  private cutIn: Phaser.GameObjects.Container | null = null;
+  /** Training mode state (null in a normal match). */
+  private training: {
+    set: TrainingSettings;
+    mem: DummyMemory[];
+    logs: InputLog[];
+    combo: ComboTracker;
+    hud: TrainingHud | null;
+    /** Tick at which a finished round resets (-1 = none). */
+    resetAt: number;
+  } | null = null;
+  private subPanel: { destroy(): void } | null = null;
   /** Voice subtitles sit just above the bottom HUD cards (CARD_Y = 478). */
   protected override subtitleBottom = 474;
 
@@ -104,29 +141,77 @@ export class ActionArenaScene extends MatchScene {
     this.nowMs = 0;
     this.overAt = -1;
     this.started = false;
-    this.sim = createArenaSim({
-      players: cfg.players.map((p) => ({ kitId: getCharacter(p.characterId).arenaKitId || p.characterId, slotIndex: p.index })),
-      settings: cfg.settings,
-      seed: cfg.seed,
-    });
+    this.recorded = false;
+    this.prop = null;
+    this.cutIn = null;
+    this.subPanel = null;
+    this.training = null;
+    if (cfg.settings.mode === 'training') {
+      ensureDummy(cfg.players);
+      this.training = {
+        set: { ...DEFAULT_TRAINING },
+        mem: cfg.players.map(() => createDummyMemory()),
+        logs: cfg.players.map(() => new InputLog()),
+        combo: new ComboTracker(),
+        hud: null,
+        resetAt: -1,
+      };
+    }
     this.tex = new ArenaTextures(this);
-    this.stage = new StageView(this, this.tex, this.fx, this.sim.state);
-    this.ents = new EntityViews(this, this.tex, this.fx, this.sim.kits);
-    this.heroes = new FighterViews(this, this.tex, this.fx, cfg.players, this.sim.kits);
-    this.heroes.snapshot(this.sim.state.fighters);
-    this.hud = new Hud(this, cfg.players, this.sim.state);
+    this.buildWorld();
     this.tether = this.add.graphics().setDepth(58);
     if (cfg.heatLabel) text(this, GAME_W / 2, 36, cfg.heatLabel, 'small', { align: 'center', color: PAL.orange }).setDepth(81);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.onShutdown, this);
   }
 
-  private onShutdown(): void {
-    this.banner?.destroy();
-    this.banner = null;
+  /** Sim + everything that draws it. Training rebuilds it for reset and hero switch. */
+  private buildWorld(): void {
+    const cfg = this.matchConfig;
+    const tr = this.training;
+    // Training: no clock, no items, no hazards, a fixed stage, no entrance pose (you can act at once)
+    const settingsIn = tr ? {
+      ...cfg.settings, mode: 'deathmatch', timeLimit: 0, items: 'off', hazards: false,
+      arena: cfg.settings.arena === 'by_level' || cfg.settings.arena === 'random' ? 'rooftop' : cfg.settings.arena,
+    } : cfg.settings;
+    this.sim = createArenaSim({
+      players: cfg.players.map((p) => ({ kitId: getCharacter(p.characterId).arenaKitId || p.characterId, slotIndex: p.index })),
+      settings: settingsIn,
+      seed: cfg.seed,
+      ...(tr ? { entranceTicks: 0 } : {}),
+    });
+    if (tr) applyTrainingRules(this.sim.rules, tr.set, cfg.players.map((p) => !p.isBot));
+    this.stage = new StageView(this, this.tex, this.fx, this.sim.state);
+    this.ents = new EntityViews(this, this.tex, this.fx, this.sim.kits);
+    this.heroes = new FighterViews(this, this.tex, this.fx, cfg.players, this.sim.kits);
+    this.heroes.snapshot(this.sim.state.fighters);
+    this.hud = new Hud(this, cfg.players, this.sim.state, this.sim.kits);
+    if (tr) {
+      tr.hud?.destroy();
+      tr.hud = new TrainingHud(this, cfg.players.map((p, seat) => ({ seat, deviceId: p.deviceId, slot: p.index })).filter((_, seat) => !cfg.players[seat].isBot));
+      tr.logs.forEach((l) => l.clear());
+      tr.combo.reset();
+      tr.resetAt = -1;
+    }
+  }
+
+  private destroyWorld(): void {
     this.heroes.destroy();
     this.hud.destroy();
     this.stage.destroy();
     this.ents.destroy();
+  }
+
+  private onShutdown(): void {
+    this.banner?.destroy();
+    this.banner = null;
+    this.prop?.destroy();
+    this.prop = null;
+    this.cutIn?.destroy();
+    this.cutIn = null;
+    this.subPanel?.destroy();
+    this.subPanel = null;
+    this.training?.hud?.destroy();
+    this.destroyWorld();
     this.fxAnims = [];
     this.stamps = [];
   }
@@ -134,6 +219,8 @@ export class ActionArenaScene extends MatchScene {
   // ---- loop --------------------------------------------------------------------------
 
   protected override botInput(simPlayer: number, level: 1 | 2 | 3): InputFrame {
+    const tr = this.training;
+    if (tr) return dummyInput(this.sim.state, this.sim.kits, simPlayer, tr.set.dummy, tr.mem[simPlayer]);
     return arenaBot(this.sim.state, simPlayer, level);
   }
 
@@ -143,11 +230,23 @@ export class ActionArenaScene extends MatchScene {
       this.started = true;
       const k = s.seed % this.players.length;
       this.voice(k, 'intro', true);
+      this.showLevelCard();
     }
     this.stage.snapshot(s);
     this.heroes.snapshot(s.fighters);
-    for (const e of this.sim.step(inputs)) this.onEvent(e);
+    const tr = this.training;
+    if (tr) this.trainingTick(inputs);
+    for (const e of this.sim.step(inputs)) {
+      this.onEvent(e);
+      if (tr && e.type === 'hit') tr.combo.hit(e.attacker, e.damage, e.combo);
+    }
     this.heroes.tick(s.fighters, s.tick);
+    if (tr) {
+      // a KO or a time out never ends a training session: wait a moment, then stand everyone up again
+      if (this.sim.over && tr.resetAt < 0) tr.resetAt = this.tick + 70;
+      if (tr.resetAt >= 0 && this.tick >= tr.resetAt) this.resetTraining();
+      return;
+    }
     if (this.sim.over) {
       if (this.overAt < 0) this.overAt = this.tick;
       const hold = flags.fast ? 50 : OVER_HOLD;
@@ -155,8 +254,131 @@ export class ActionArenaScene extends MatchScene {
     }
   }
 
+  // ---- training ---------------------------------------------------------------------
+
+  private trainingTick(inputs: InputFrame[]): void {
+    const tr = this.training!;
+    this.players.forEach((p, i) => {
+      if (!p.isBot) tr.logs[i].push(inputs[i]);
+    });
+    tr.combo.tick();
+  }
+
+  /** Stand everyone up at the start positions with fresh meters. Settings and heroes stay. */
+  private resetTraining(): void {
+    const tr = this.training;
+    if (!tr) return;
+    this.destroyWorld();
+    tr.mem.forEach((m, i) => { tr.mem[i] = createDummyMemory(); void m; });
+    this.buildWorld();
+    input.clearLatches();
+  }
+
+  private kitIdOf(seat: number): string {
+    const slot = this.players[seat];
+    return getCharacter(slot.characterId).arenaKitId || slot.characterId;
+  }
+
+  protected override pauseItems(): MenuItem[] {
+    const on = (b: boolean) => t(b ? 'pause.on' : 'pause.off');
+    const tr = this.training;
+    if (!tr) {
+      return [
+        { id: 'resume', label: t('pause.resume') },
+        { id: 'moves', label: t('pause.move_list') },
+        { id: 'restart', label: t('pause.restart') },
+        { id: 'quit', label: t('pause.quit') },
+      ];
+    }
+    return [
+      { id: 'resume', label: t('pause.resume') },
+      { id: 'moves', label: t('pause.move_list') },
+      { id: 'dummy', label: t('training.dummy'), value: t(`training.dummy.${tr.set.dummy}`) },
+      { id: 'refill', label: t('training.refill'), value: on(tr.set.refill) },
+      { id: 'meter', label: t('training.meter'), value: on(tr.set.meter) },
+      { id: 'ammo', label: t('training.ammo'), value: on(tr.set.ammo) },
+      { id: 'hitboxes', label: t('training.hitboxes'), value: on(tr.set.hitboxes) },
+      { id: 'hero', label: t('pause.switch_hero') },
+      { id: 'reset', label: t('pause.reset') },
+      { id: 'quit', label: t('pause.quit') },
+    ];
+  }
+
+  protected override onPauseChange(id: string, dir: -1 | 1): void {
+    const tr = this.training;
+    if (!tr) return;
+    if (id === 'dummy') tr.set.dummy = cycleDummy(tr.set.dummy, dir);
+    else if (id === 'refill' || id === 'meter' || id === 'ammo' || id === 'hitboxes') {
+      const k: TrainingToggle = id;
+      tr.set[k] = !tr.set[k];
+    }
+    applyTrainingRules(this.sim.rules, tr.set, this.players.map((p) => !p.isBot));
+  }
+
+  protected override onPauseItem(id: string, who: { playerIndex: number; deviceId: string }): boolean {
+    const seat = Math.max(0, this.players.findIndex((p) => p.index === who.playerIndex));
+    if (id === 'moves') {
+      this.hidePauseMenu();
+      const name = getCharacter(this.players[seat].characterId).name;
+      this.openPanel(new MoveListPanel(this, this.kitIdOf(seat), name, who.deviceId, () => this.closePanel()));
+      return false;
+    }
+    if (id === 'hero' && this.training) {
+      this.hidePauseMenu();
+      this.openPanel(new HeroPicker(this, this.players[seat].characterId, who.deviceId, (hero) => {
+        this.players[seat].characterId = hero as typeof this.players[number]['characterId'];
+        this.closePanel();
+        this.resetTraining();
+        this.resumeFromSubPanel();
+      }, () => this.closePanel()));
+      return false;
+    }
+    if (id === 'reset') {
+      this.resetTraining();
+      return true;
+    }
+    return false;
+  }
+
+  private openPanel(p: { destroy(): void }): void {
+    this.subPanel?.destroy();
+    this.subPanel = p;
+  }
+
+  private closePanel(): void {
+    // destroy next frame: the panel is mid-update when it asks to close
+    const p = this.subPanel;
+    this.subPanel = null;
+    this.time.delayedCall(0, () => {
+      p?.destroy();
+      this.showPauseMenu();
+    });
+  }
+
+  /** Ladder level title and its one honest "what is new" line, at the top for a few seconds. */
+  private showLevelCard(): void {
+    const row = this.ladderRow();
+    if (!row) return;
+    const n = this.sim.state.settings.ladderLevel;
+    const total = actionArenaDef.ladder?.length ?? 0;
+    const head = text(this, GAME_W / 2, 66, t('arena.level_card', { n, total, name: row.name.toUpperCase() }), 'title', { align: 'center', color: PAL.focus, outline: true }).setDepth(81);
+    this.stamp(head, 4200);
+    if (row.intro) this.stamp(text(this, GAME_W / 2, 96, row.intro, 'body', { align: 'center', color: PAL.text, outline: true }).setDepth(81), 4200);
+  }
+
+  private ladderRow() {
+    const id = this.sim.state.settings.ladderId;
+    return id ? actionArenaDef.ladder?.find((l) => l.id === id) : undefined;
+  }
+
   private finish(): void {
     const s = this.sim.state;
+    // A finished ladder level counts for the player's saved progress (not when the match is quit).
+    const id = s.settings.ladderId;
+    if (id && !this.recorded && actionArenaDef.ladder && this.players.some((p) => !p.isBot)) {
+      this.recorded = true;
+      progress.recordFinished(actionArenaDef.id, actionArenaDef.ladder, id);
+    }
     const placements: Placement[] = this.sim.placements().map((p) => {
       const i = this.players.findIndex((slot) => slot.index === p.playerIndex);
       const st = s.fighters[i]?.stats;
@@ -177,6 +399,7 @@ export class ActionArenaScene extends MatchScene {
     this.ents.sync(s, alpha, this.nowMs);
     this.heroes.draw(s.fighters, alpha, dtMs, this.nowMs);
     this.hud.update(s, dtMs, this.nowMs);
+    if (this.training?.hud) this.training.hud.update(s, this.sim.kits, this.training.logs, this.training.combo, this.training.set);
     this.drawTethers();
     this.updateAnims(dtMs);
     this.updateStamps(dtMs);
@@ -295,16 +518,64 @@ export class ActionArenaScene extends MatchScene {
       case 'hit':
         this.onHit(e);
         break;
-      case 'shieldHit':
-        audio.sfx('aa_shield_hit', { pan: this.pan(e.x) });
+      case 'block':
+        audio.sfx('aa_shield_hit', { pan: this.pan(e.x), rate: e.chip > 0 ? 0.85 : 1 });
         this.play('arena_fx_clank', e.x, e.y, 90, { tint: this.color(e.victim) });
+        this.rumble(e.victim, 0.15, 40);
         break;
-      case 'shieldBreak':
+      case 'guardCrush':
         audio.sfx('aa_shield_break', { pan: this.pan(e.x) });
         this.play('arena_fx_shield_crack', e.x, e.y, 360, { tint: this.color(e.victim) });
         this.fx.shake(4, 180);
-        this.fx.floatText(e.x, e.y - 50, t('arena.shield_break'), PAL.danger);
+        this.fx.floatText(e.x, e.y - 50, t('arena.guard_crush'), PAL.danger);
         this.rumble(e.victim, 0.6, 200);
+        break;
+      case 'throwBreak':
+        audio.sfx('aa_clash', { pan: this.pan(e.x) });
+        this.play('arena_fx_clash', e.x, e.y, 200);
+        this.fx.floatText(e.x, e.y - 30, t('arena.throw_break'), this.color(e.victim));
+        break;
+      case 'string':
+        if (e.step === 1) {
+          const f = s.fighters[e.player];
+          if (f) this.fx.floatText(f.x, f.y - 96, e.name, this.color(e.player));
+        }
+        break;
+      case 'super':
+        this.onSuper(e);
+        break;
+      case 'meterFull': {
+        const a = this.hud.anchor(e.player);
+        this.fx.floatText(a.x - 60, a.y - 10, t('arena.super_ready'), 0x8fd3ff);
+        audio.sfx('powerup', { volume: 0.35, rate: 1.3 });
+        break;
+      }
+      case 'weaponEmpty': {
+        const f = s.fighters[e.player];
+        audio.sfx('step', { rate: 1.6, volume: 0.6 });
+        if (f) this.fx.floatText(f.x, f.y - 80, t('arena.ammo_empty'), PAL.textMuted);
+        break;
+      }
+      case 'finishWindow':
+        this.showBanner(t('arena.finish_em'), { subtitle: t('arena.finish_hint'), ms: Math.round((e.ticks * 1000) / 60), color: PAL.danger, sfx: 'drumroll' });
+        this.voice(e.winner, 'taunt', true);
+        break;
+      case 'finisher':
+        this.banner?.destroy();
+        this.banner = null;
+        this.bigText(t('arena.finisher'), 120, this.color(e.player), 1400);
+        this.fx.floatText(GAME_W / 2, 160, e.name, PAL.text);
+        break;
+      case 'finisherStep':
+        this.onFinisherStep(e);
+        break;
+      case 'finisherMissed':
+        this.banner?.destroy();
+        this.banner = null;
+        this.fx.floatText(GAME_W / 2, 150, t('arena.finisher_missed'), PAL.textMuted);
+        break;
+      case 'noScratch':
+        this.time.delayedCall(flags.fast ? 50 : 700, () => this.bigText(t('arena.no_scratch'), 250, PAL.good, 1600));
         break;
       case 'clash':
         audio.sfx('aa_clash', { pan: this.pan(e.x) });
@@ -347,7 +618,7 @@ export class ActionArenaScene extends MatchScene {
         this.fx.burst(e.x, e.y, 'sparkle', { count: 6 });
         break;
       case 'move':
-        if (e.slot === 'nspec' || e.slot === 'sspec' || e.slot === 'uspec' || e.slot === 'dspec') this.voice(e.player, 'special');
+        if (e.slot === 'special' || e.slot === 'signature') this.voice(e.player, 'special');
         break;
       case 'cue':
         this.onCue(e);
@@ -419,7 +690,7 @@ export class ActionArenaScene extends MatchScene {
         audio.music('arena_alt', { fadeMs: 400 });
         break;
       case 'matchEnd':
-        this.onMatchEnd(e.winner);
+        this.onMatchEnd(e.winner, e.reason);
         break;
       default:
         break;
@@ -462,6 +733,7 @@ export class ActionArenaScene extends MatchScene {
     if (e.combo >= 2 && e.attacker >= 0) {
       this.fx.floatText(Phaser.Math.Clamp(e.x, 40, GAME_W - 40), Math.max(30, e.y - 64), t('arena.combo', { n: e.combo }), this.color(e.attacker));
     }
+    if (e.move === 'super') this.fx.burst(e.x, e.y, 'spark', { count: 4 });
     if (e.strength !== 'light') this.voice(e.victim, 'hurt');
   }
 
@@ -586,14 +858,91 @@ export class ActionArenaScene extends MatchScene {
     if (n <= 3) audio.announce(words[n], { priority: 1 });
   }
 
-  private onMatchEnd(winner: number): void {
+  /**
+   * Super: the sim holds still for `ticks` (freeze-frame); a dark band slides in with the hero's
+   * portrait and the super's name. Reduced motion: no slide, just the band.
+   */
+  private onSuper(e: Extract<ArenaEvent, { type: 'super' }>): void {
+    const slot = this.players[e.player];
+    if (!slot) return;
+    this.cutIn?.destroy();
+    const ms = Math.round((e.ticks * 1000) / 60);
+    const fromLeft = e.x >= GAME_W / 2;
+    const c = this.add.container(0, 150).setDepth(86);
+    const band = this.add.rectangle(0, 0, GAME_W, 96, PAL.ink, 0.85).setOrigin(0, 0);
+    const stripe = this.add.rectangle(0, 92, GAME_W, 4, this.color(e.player)).setOrigin(0, 0);
+    const def = getCharacter(slot.characterId);
+    const big = this.textures.exists(def.portraitKey);
+    const face = this.add.image(fromLeft ? 120 : GAME_W - 120, 48, big ? def.portraitKey : heroIconKey(this, slot.characterId));
+    if (big) face.setCrop(0, 30, 160, 96).setY(48 - 30 + 48 - 48);
+    else face.setScale(2);
+    face.setFlipX(!fromLeft);
+    const label = text(this, fromLeft ? 230 : GAME_W - 230, 30, e.name.toUpperCase(), 'title', {
+      align: fromLeft ? 'left' : 'right', outline: true, color: this.color(e.player),
+    });
+    const tag = text(this, fromLeft ? 230 : GAME_W - 230, 58, t('arena.super'), 'body', { align: fromLeft ? 'left' : 'right', color: PAL.focus });
+    c.add([band, stripe, face, label, tag]);
+    this.cutIn = c;
+    if (!settings.get('reducedMotion')) {
+      c.x = fromLeft ? -GAME_W : GAME_W;
+      this.tweens.add({ targets: c, x: 0, duration: 160, ease: 'Cubic.easeOut' });
+    }
+    this.time.delayedCall(Math.max(200, ms), () => {
+      if (this.cutIn !== c) return;
+      this.cutIn = null;
+      c.destroy();
+    });
+    this.fx.flash(0xffffff, 33);
+    audio.sfx('powerup', { pan: this.pan(e.x) });
+    this.voice(e.player, 'special', true);
+    this.rumble(e.player, 0.5, 200);
+  }
+
+  /** One finisher gag step from kit data: forced frames, prop, FX, sound, shake. */
+  private onFinisherStep(e: Extract<ArenaEvent, { type: 'finisherStep' }>): void {
+    const s = this.sim.state;
+    const fin = this.sim.kits[e.player]?.finisher;
+    const st = fin?.steps[e.step];
+    if (!st) return;
+    this.heroes.setFrame(e.player, st.winner ?? null);
+    this.heroes.setFrame(e.victim, st.loser ?? null);
+    const v = s.fighters[e.victim];
+    const w = s.fighters[e.player];
+    if (st.sfx) audio.sfx(SFX_ALIAS[st.sfx] ?? st.sfx, { pan: this.pan(v.x) });
+    if (st.shake) this.fx.shake(5, 220);
+    const burst = BURST_PRESETS.find((b) => b === st.fx);
+    if (burst) this.fx.burst(v.x, v.y - 20, burst, { count: 10 });
+    if (!st.prop) {
+      this.prop?.setVisible(false);
+      return;
+    }
+    const ref = this.tex.frame(st.prop);
+    if (!ref) return;
+    // A new image starts hidden, so the first step places the prop instead of tweening it in from (0, 0).
+    if (!this.prop) this.prop = this.add.image(0, 0, ref.key, ref.frame).setOrigin(0.5, 1).setDepth(57).setVisible(false);
+    this.tex.set(this.prop, ref);
+    const at = st.propAt ?? 'loser';
+    const target = at === 'winner' ? w : v;
+    const x = Math.round(target.x);
+    const y = Math.round(at === 'above' ? v.y - 150 : target.y);
+    const wasVisible = this.prop.visible;
+    this.prop.setVisible(true);
+    if (wasVisible && at !== 'above' && !settings.get('reducedMotion')) {
+      this.tweens.add({ targets: this.prop, x, y, duration: 140, ease: 'Quad.easeIn' });
+    } else {
+      this.prop.setPosition(x, y);
+    }
+  }
+
+  private onMatchEnd(winner: number, reason: string): void {
     // Final hit: freeze-frame and a flash (no zoom: fixed camera), then the victory pose.
     this.hitStop(flags.fast ? 4 : FINAL_FREEZE);
     this.fx.flash(0xffffff, 40);
-    this.showBanner(t('arena.game'), { ms: 1300, color: PAL.focus, sfx: 'whoosh' });
+    const fin = winner >= 0 && reason === 'finisher' ? this.sim.kits[winner]?.finisher : undefined;
+    this.showBanner(t('arena.game'), { ms: fin ? 2200 : 1300, color: PAL.focus, sfx: 'whoosh', subtitle: fin ? t(fin.caption) : undefined });
     audio.announce('game_over', { priority: 2 });
     if (winner >= 0) {
-      this.heroes.setPose(winner, 'victory');
+      if (!fin) this.heroes.setPose(winner, 'victory');
       this.voice(winner, 'victory', true);
       const slot = this.players[winner];
       this.time.delayedCall(flags.fast ? 100 : 900, () => audio.announce(`player_${slot.index + 1}_wins`, { priority: 2 }));

@@ -1,0 +1,167 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/mz2_nakatomato_wall.png",
+  "prompt_file": "art_src/prompts/mz2_kits.md",
+  "rows": [
+    {
+      "path": "props/mz2_nakatomato_tiles.png",
+      "size": [
+        32,
+        32
+      ],
+      "outline": false,
+      "names": [
+        "wall_0",
+        "wall_1",
+        "wall_2",
+        "wall_3"
+      ],
+      "boxes": [
+        [
+          0,
+          32,
+          32,
+          64
+        ],
+        [
+          32,
+          32,
+          64,
+          64
+        ],
+        [
+          64,
+          32,
+          96,
+          64
+        ],
+        [
+          96,
+          32,
+          128,
+          64
+        ]
+      ]
+    },
+    {
+      "path": "props/mz2_nakatomato_tiles.png",
+      "size": [
+        32,
+        32
+      ],
+      "outline": false,
+      "names": [
+        "wall_4",
+        "wall_5",
+        "wall_6",
+        "wall_7"
+      ],
+      "boxes": [
+        [
+          0,
+          64,
+          32,
+          96
+        ],
+        [
+          32,
+          64,
+          64,
+          96
+        ],
+        [
+          64,
+          64,
+          96,
+          96
+        ],
+        [
+          96,
+          64,
+          128,
+          96
+        ]
+      ]
+    },
+    {
+      "path": "props/mz2_nakatomato_tiles.png",
+      "size": [
+        32,
+        32
+      ],
+      "outline": false,
+      "names": [
+        "wall_8",
+        "wall_9",
+        "wall_10",
+        "wall_11"
+      ],
+      "boxes": [
+        [
+          0,
+          96,
+          32,
+          128
+        ],
+        [
+          32,
+          96,
+          64,
+          128
+        ],
+        [
+          64,
+          96,
+          96,
+          128
+        ],
+        [
+          96,
+          96,
+          128,
+          128
+        ]
+      ]
+    },
+    {
+      "path": "props/mz2_nakatomato_tiles.png",
+      "size": [
+        32,
+        32
+      ],
+      "outline": false,
+      "names": [
+        "wall_12",
+        "wall_13",
+        "wall_14",
+        "wall_15"
+      ],
+      "boxes": [
+        [
+          0,
+          128,
+          32,
+          160
+        ],
+        [
+          32,
+          128,
+          64,
+          160
+        ],
+        [
+          64,
+          128,
+          96,
+          160
+        ],
+        [
+          96,
+          128,
+          128,
+          160
+        ]
+      ]
+    }
+  ]
+}

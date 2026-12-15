@@ -1,0 +1,17 @@
+{
+  "mode": "sprite",
+  "output": "env/nakatomato/front.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "path": "env/nakatomato_wall.png",
+  "crop": [0, 699, 1659, 932],
+  "boxes": [
+    [0, -121, 1659, 233]
+  ],
+  "size": [960, 120],
+  "remap": {
+    "f9c22b": "ab947a",
+    "f79617": "966c6c",
+    "fbff86": "c7dcd0",
+    "fbb954": "ab947a"
+  }
+}

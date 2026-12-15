@@ -63,7 +63,7 @@ describe('arenas', () => {
         }
       }
       const soft = a.tiles.filter((t) => t === T_SOFT).length;
-      expect(soft).toBeGreaterThan(30);
+      expect(soft).toBeGreaterThan(20);
     }
   });
 

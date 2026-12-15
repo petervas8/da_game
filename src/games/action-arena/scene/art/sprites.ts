@@ -561,8 +561,52 @@ function heroFx(): FrameDef[] {
   ];
 }
 
+// ---- finisher props and fight-engine FX (v2) -----------------------------------
+
+/** Comic finisher props (FinisherStep.prop) plus the dazed stars and the super flash. */
+function finisherProps(): FrameDef[] {
+  return [
+    one('arena_prop_anvil', 44, 30, (p) => {
+      p.rect(4, 2, 36, 8, C.g2).rect(14, 10, 16, 10, C.g1).rect(8, 20, 28, 8, C.g2);
+      p.poly([[0, 2], [6, 2], [6, 8]], C.g2);
+      p.rect(4, 2, 36, 2, C.g7).rect(8, 20, 28, 2, C.g6);
+      p.outline();
+    }),
+    one('arena_prop_sack', 44, 48, (p) => {
+      p.ellipse(22, 30, 19, 17, C.b1).rect(16, 6, 12, 10, C.b1);
+      p.rect(14, 12, 16, 3, C.r1);
+      p.ellipse(16, 26, 5, 7, C.b2);
+      p.rect(19, 2, 6, 4, C.b0);
+      p.outline();
+    }),
+    one('arena_prop_elevator', 64, 100, (p) => {
+      p.rect(0, 0, 64, 100, C.g1).rect(4, 14, 56, 86, C.g0);
+      p.rect(6, 16, 25, 84, C.g6).rect(33, 16, 25, 84, C.g6);
+      p.rect(31, 16, 2, 84, C.ink);
+      p.rect(24, 3, 16, 8, C.ink).rect(26, 5, 3, 4, C.r8).rect(31, 5, 3, 4, C.r8).rect(36, 5, 2, 4, C.r8);
+      p.rect(8, 18, 2, 80, C.g8).rect(35, 18, 2, 80, C.g8);
+      p.outline();
+    }),
+    one('arena_prop_party_hat', 22, 26, (p) => {
+      p.poly([[11, 0], [21, 24], [1, 24]], C.k6);
+      p.line(6, 14, 15, 9, C.o4, 2).line(4, 20, 18, 16, C.u4, 2);
+      p.disc(11, 2, 2, C.r8);
+      p.rect(1, 23, 21, 2, C.r8);
+      p.outline();
+    }),
+    ...seq('arena_fx_daze', 4, 48, 20, (p, i) => {
+      for (let k = 0; k < 3; k++) {
+        const a = (i / 4 + k / 3) * Math.PI * 2;
+        star(p, 24 + Math.cos(a) * 18, 10 + Math.sin(a) * 5, 5, 2, 5, k === 1 ? C.u4 : C.r8);
+      }
+      p.outline();
+    }),
+  ];
+}
+
 export function arenaSpriteFrames(): FrameDef[] {
   return [
     ...projectiles(), ...traps(), ...waves(), ...blasts(), ...items(), ...crane(), ...fightFx(), ...hazards(), ...heroFx(),
+    ...finisherProps(),
   ];
 }

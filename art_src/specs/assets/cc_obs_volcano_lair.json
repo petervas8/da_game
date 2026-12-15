@@ -1,0 +1,83 @@
+{
+  "mode": "sprite",
+  "output": "games/chaos-crew/obs_volcano_lair.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "rows": [
+    {
+      "path": "props/volcano_lair.png",
+      "chroma": "magenta",
+      "size": [
+        96,
+        112
+      ],
+      "boxes": [
+        [
+          985,
+          8,
+          1254,
+          337
+        ]
+      ],
+      "names": [
+        "obs_shark_tank"
+      ]
+    },
+    {
+      "path": "props/volcano_lair.png",
+      "chroma": "magenta",
+      "size": [
+        56,
+        64
+      ],
+      "boxes": [
+        [
+          644,
+          655,
+          971,
+          925
+        ]
+      ],
+      "names": [
+        "obs_roulette"
+      ]
+    },
+    {
+      "path": "props/volcano_lair.png",
+      "chroma": "magenta",
+      "size": [
+        64,
+        56
+      ],
+      "boxes": [
+        [
+          1008,
+          649,
+          1250,
+          925
+        ]
+      ],
+      "names": [
+        "obs_speaker_stack"
+      ]
+    },
+    {
+      "path": "props/volcano_lair.png",
+      "chroma": "magenta",
+      "size": [
+        64,
+        56
+      ],
+      "boxes": [
+        [
+          649,
+          41,
+          978,
+          335
+        ]
+      ],
+      "names": [
+        "obs_cat_chair"
+      ]
+    }
+  ]
+}

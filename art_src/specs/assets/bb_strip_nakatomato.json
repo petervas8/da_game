@@ -1,0 +1,38 @@
+{
+  "mode": "sprite",
+  "output": "games/bridge-brawl/strip_nakatomato.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "rows": [
+    {
+      "path": "env/nakatomato_wall.png",
+      "boxes": [
+        [0, 0, 323, 56]
+      ],
+      "size": [36, 8],
+      "names": [
+        "strip_nakatomato_ledge"
+      ]
+    },
+    {
+      "path": "env/nakatomato_wall.png",
+      "boxes": [
+        [58, 221, 268, 531]
+      ],
+      "size": [12, 16],
+      "names": [
+        "strip_nakatomato_ledge_end"
+      ]
+    },
+    {
+      "path": "props/nakatomato_glass.png",
+      "chroma": "green",
+      "boxes": [
+        [1602, 428, 1927, 740]
+      ],
+      "size": [48, 24],
+      "names": [
+        "strip_nakatomato_rock"
+      ]
+    }
+  ]
+}

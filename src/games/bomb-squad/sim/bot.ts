@@ -16,9 +16,9 @@
 import { Rng } from '@/core/rng';
 import { SIM_DT, neutralInput, type BotFn, type InputFrame } from '@/core/contracts';
 import { TUNING } from '../data/tuning';
-import { SPIRAL, centerOf, idx, tileOf } from './grid';
+import { SPIRAL, centerOf, idx, padPartner, tileOf } from './grid';
 import { NEVER, computeDanger, type DangerMap, type DangerOptions } from './danger';
-import { G_ICE, G_MUD, G_PAD, T_FLOOR, T_SOFT, type BombPlayer, type BombState } from './types';
+import { G_BELT, G_ICE, G_LAVA, G_MUD, G_PAD, T_FLOOR, T_SOFT, type BombPlayer, type BombState } from './types';
 
 interface LevelCfg {
   /** Ticks before a rival's new bomb is noticed. */
@@ -145,6 +145,12 @@ function worldKey(s: BombState, here: number): number {
   return h >>> 0;
 }
 
+/** Tiles a bot never stops or settles on: pads warp, belts carry, lava erupts. */
+function noRest(s: BombState, i: number): boolean {
+  const g = s.ground[i];
+  return g === G_PAD || g === G_BELT || g === G_LAVA;
+}
+
 function ticksPerTile(p: BombPlayer): number {
   return TUNING.tile / ((TUNING.baseSpeed + TUNING.speedStep * p.speedSteps) * SIM_DT);
 }
@@ -183,9 +189,9 @@ function search(s: BombState, p: BombPlayer, danger: DangerMap, margin: number, 
       if (danger.start[u] <= enter + margin && danger.end[u] > time[u] && !p.shield) continue;
       if (danger.end[v] > 0 && danger.end[v] > enter - margin && (strict || danger.start[v] <= t + half + margin)) continue;
       const stepped = v;
-      if (s.ground[v] === G_PAD && s.pads.length === 2) {
-        const dest = s.pads[0] === v ? s.pads[1] : s.pads[0];
-        if (s.tiles[dest] === T_FLOOR && bombTiles[dest] < 0 && dest !== blocked) {
+      if (s.ground[v] === G_PAD && s.pads.length >= 2) {
+        const dest = padPartner(s.pads, v);
+        if (dest >= 0 && s.tiles[dest] === T_FLOOR && bombTiles[dest] < 0 && dest !== blocked) {
           if (danger.end[dest] > 0 && danger.end[dest] > t - margin && (strict || danger.start[dest] <= t + tpt / 2 + margin)) continue;
           v = dest;
         }
@@ -218,7 +224,7 @@ function escapeCount(s: BombState, p: BombPlayer, danger: DangerMap, margin: num
   const sr = search(s, p, danger, margin, delay, false, blocked);
   const h = ticksPerTile(p) / 2 + margin;
   let k = 0;
-  for (const i of sr.order) if (restSafe(danger, i, sr.time[i], h) && s.ground[i] !== G_PAD && ++k >= limit) break;
+  for (const i of sr.order) if (restSafe(danger, i, sr.time[i], h) && !noRest(s, i) && ++k >= limit) break;
   return k;
 }
 
@@ -394,7 +400,7 @@ function think(s: BombState, simPlayer: number, level: 1 | 2 | 3): InputFrame {
     let best = -1;
     let bestScore = -Infinity;
     for (const i of sr.order) {
-      if (s.ground[i] === G_PAD) continue;
+      if (noRest(s, i)) continue;
       const t = sr.time[i];
       let score: number;
       if (restSafe(danger, i, t, h)) {
@@ -450,7 +456,7 @@ function think(s: BombState, simPlayer: number, level: 1 | 2 | 3): InputFrame {
     const late = s.hurry || s.suddenDeath || softLeft < 8;
     for (const i of sr.order) {
       const t = sr.time[i];
-      if (s.ground[i] === G_PAD) continue;
+      if (noRest(s, i)) continue;
       if (!restSafe(danger, i, t, h) && danger.start[i] < t + 90) continue;
       const ban = m.banned.get(i);
       if (ban !== undefined && ban > s.tick) continue;

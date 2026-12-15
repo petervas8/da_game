@@ -1,0 +1,11 @@
+{
+  "mode": "sprite",
+  "output": "games/bridge-brawl/floor_nakatomato.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "path": "env/nakatomato_rails.png",
+  "size": [960, 460],
+  "boxes": [
+    [0, 0, 960, 460]
+  ],
+  "outline": false
+}

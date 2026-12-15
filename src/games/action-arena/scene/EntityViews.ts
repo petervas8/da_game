@@ -4,7 +4,7 @@
  * stand-in sized to the hit box, so new kits need no scene changes.
  */
 import type * as Phaser from 'phaser';
-import type { Fx } from '@/core/fx';
+import { popActor, type Fx } from '@/core/fx';
 import { settings } from '@/core/settings';
 import type { ArenaState, EntityDef, EntityState, ItemState, KitDef } from '../sim/types';
 import type { ArenaTextures, TexRef } from './textures';
@@ -46,8 +46,11 @@ export class EntityViews {
   private take(pool: Slot[]): Slot {
     let s = pool.find((p) => !p.used);
     if (!s) {
+      const img = this.scene.add.image(0, 0, '__WHITE').setVisible(false);
+      // UPDATE_2 pop: projectiles, traps and items get a rim (the overlay sparkle / arm blink does not)
+      popActor(this.scene, img);
       s = {
-        img: this.scene.add.image(0, 0, '__WHITE').setVisible(false),
+        img,
         overlay: this.scene.add.image(0, 0, '__WHITE').setVisible(false),
         used: false,
       };

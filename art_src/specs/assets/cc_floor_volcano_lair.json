@@ -1,0 +1,19 @@
+{
+  "mode": "sprite",
+  "output": "games/chaos-crew/floor_volcano_lair.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "env/volcano_lair_dance.png",
+  "size": [
+    960,
+    540
+  ],
+  "boxes": [
+    [
+      0,
+      0,
+      960,
+      540
+    ]
+  ],
+  "outline": false
+}

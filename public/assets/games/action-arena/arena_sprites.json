@@ -879,6 +879,1506 @@
         "w": 24,
         "h": 16
       }
+    },
+    "arena_prop_anvil": {
+      "frame": {
+        "x": 0,
+        "y": 468,
+        "w": 78,
+        "h": 58
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 78,
+        "h": 58
+      },
+      "sourceSize": {
+        "w": 78,
+        "h": 58
+      }
+    },
+    "arena_prop_barber_chair": {
+      "frame": {
+        "x": 0,
+        "y": 526,
+        "w": 64,
+        "h": 78
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 78
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 78
+      }
+    },
+    "arena_prop_bluescreen": {
+      "frame": {
+        "x": 0,
+        "y": 604,
+        "w": 78,
+        "h": 70
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 78,
+        "h": 70
+      },
+      "sourceSize": {
+        "w": 78,
+        "h": 70
+      }
+    },
+    "arena_prop_bookshelf": {
+      "frame": {
+        "x": 0,
+        "y": 674,
+        "w": 70,
+        "h": 78
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 70,
+        "h": 78
+      },
+      "sourceSize": {
+        "w": 70,
+        "h": 78
+      }
+    },
+    "arena_prop_boulder_big": {
+      "frame": {
+        "x": 0,
+        "y": 752,
+        "w": 78,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 78,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 78,
+        "h": 73
+      }
+    },
+    "arena_prop_bucket": {
+      "frame": {
+        "x": 0,
+        "y": 825,
+        "w": 64,
+        "h": 78
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 78
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 78
+      }
+    },
+    "arena_prop_cake": {
+      "frame": {
+        "x": 0,
+        "y": 903,
+        "w": 73,
+        "h": 78
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 78
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 78
+      }
+    },
+    "arena_prop_chicken_big": {
+      "frame": {
+        "x": 0,
+        "y": 981,
+        "w": 51,
+        "h": 78
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 51,
+        "h": 78
+      },
+      "sourceSize": {
+        "w": 51,
+        "h": 78
+      }
+    },
+    "arena_prop_clapper_big": {
+      "frame": {
+        "x": 0,
+        "y": 1059,
+        "w": 76,
+        "h": 78
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 76,
+        "h": 78
+      },
+      "sourceSize": {
+        "w": 76,
+        "h": 78
+      }
+    },
+    "arena_prop_crate": {
+      "frame": {
+        "x": 0,
+        "y": 1137,
+        "w": 78,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 78,
+        "h": 76
+      },
+      "sourceSize": {
+        "w": 78,
+        "h": 76
+      }
+    },
+    "arena_prop_elevator": {
+      "frame": {
+        "x": 0,
+        "y": 1213,
+        "w": 64,
+        "h": 78
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 78
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 78
+      }
+    },
+    "arena_prop_handbag_big": {
+      "frame": {
+        "x": 0,
+        "y": 1291,
+        "w": 70,
+        "h": 78
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 70,
+        "h": 78
+      },
+      "sourceSize": {
+        "w": 70,
+        "h": 78
+      }
+    },
+    "arena_prop_party_hat": {
+      "frame": {
+        "x": 0,
+        "y": 1369,
+        "w": 64,
+        "h": 78
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 78
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 78
+      }
+    },
+    "arena_prop_piano": {
+      "frame": {
+        "x": 0,
+        "y": 1447,
+        "w": 78,
+        "h": 68
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 78,
+        "h": 68
+      },
+      "sourceSize": {
+        "w": 78,
+        "h": 68
+      }
+    },
+    "arena_prop_pink_slip": {
+      "frame": {
+        "x": 0,
+        "y": 1515,
+        "w": 78,
+        "h": 78
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 78,
+        "h": 78
+      },
+      "sourceSize": {
+        "w": 78,
+        "h": 78
+      }
+    },
+    "arena_prop_sack": {
+      "frame": {
+        "x": 0,
+        "y": 1593,
+        "w": 73,
+        "h": 78
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 78
+      },
+      "sourceSize": {
+        "w": 73,
+        "h": 78
+      }
+    },
+    "arena_prop_server_rack": {
+      "frame": {
+        "x": 0,
+        "y": 1671,
+        "w": 67,
+        "h": 78
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 67,
+        "h": 78
+      },
+      "sourceSize": {
+        "w": 67,
+        "h": 78
+      }
+    },
+    "arena_prop_snowball_big": {
+      "frame": {
+        "x": 0,
+        "y": 1749,
+        "w": 78,
+        "h": 73
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 78,
+        "h": 73
+      },
+      "sourceSize": {
+        "w": 78,
+        "h": 73
+      }
+    },
+    "arena_prop_stamp": {
+      "frame": {
+        "x": 0,
+        "y": 1822,
+        "w": 69,
+        "h": 78
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 69,
+        "h": 78
+      },
+      "sourceSize": {
+        "w": 69,
+        "h": 78
+      }
+    },
+    "arena_prop_stamp_big": {
+      "frame": {
+        "x": 0,
+        "y": 1900,
+        "w": 76,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 76,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 76,
+        "h": 84
+      }
+    },
+    "arena_prop_steam_pipe": {
+      "frame": {
+        "x": 0,
+        "y": 1984,
+        "w": 48,
+        "h": 48
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 48
+      },
+      "sourceSize": {
+        "w": 48,
+        "h": 48
+      }
+    },
+    "arena_prop_ticket_big": {
+      "frame": {
+        "x": 0,
+        "y": 2032,
+        "w": 78,
+        "h": 56
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 78,
+        "h": 56
+      },
+      "sourceSize": {
+        "w": 78,
+        "h": 56
+      }
+    },
+    "arena_prop_tyre": {
+      "frame": {
+        "x": 0,
+        "y": 2088,
+        "w": 74,
+        "h": 78
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 78
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 78
+      }
+    },
+    "arena_prop_whistle_big": {
+      "frame": {
+        "x": 0,
+        "y": 2166,
+        "w": 78,
+        "h": 61
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 78,
+        "h": 61
+      },
+      "sourceSize": {
+        "w": 78,
+        "h": 61
+      }
+    },
+    "arena_fx_cash_burst_0": {
+      "frame": {
+        "x": 0,
+        "y": 2227,
+        "w": 56,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 44
+      },
+      "sourceSize": {
+        "w": 56,
+        "h": 44
+      }
+    },
+    "arena_fx_rotor_0": {
+      "frame": {
+        "x": 0,
+        "y": 2271,
+        "w": 64,
+        "h": 36
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 36
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 36
+      }
+    },
+    "arena_proj_bolt_0": {
+      "frame": {
+        "x": 0,
+        "y": 2307,
+        "w": 14,
+        "h": 6
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 14,
+        "h": 6
+      },
+      "sourceSize": {
+        "w": 14,
+        "h": 6
+      }
+    },
+    "arena_proj_bookmark_0": {
+      "frame": {
+        "x": 0,
+        "y": 2313,
+        "w": 12,
+        "h": 8
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "sourceSize": {
+        "w": 12,
+        "h": 8
+      }
+    },
+    "arena_proj_bookstack_0": {
+      "frame": {
+        "x": 0,
+        "y": 2321,
+        "w": 20,
+        "h": 14
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 20,
+        "h": 14
+      },
+      "sourceSize": {
+        "w": 20,
+        "h": 14
+      }
+    },
+    "arena_proj_bowarrow_0": {
+      "frame": {
+        "x": 0,
+        "y": 2335,
+        "w": 20,
+        "h": 8
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 20,
+        "h": 8
+      },
+      "sourceSize": {
+        "w": 20,
+        "h": 8
+      }
+    },
+    "arena_proj_bullet_0": {
+      "frame": {
+        "x": 0,
+        "y": 2343,
+        "w": 12,
+        "h": 6
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 6
+      },
+      "sourceSize": {
+        "w": 12,
+        "h": 6
+      }
+    },
+    "arena_proj_bullet_1": {
+      "frame": {
+        "x": 0,
+        "y": 2349,
+        "w": 12,
+        "h": 6
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 6
+      },
+      "sourceSize": {
+        "w": 12,
+        "h": 6
+      }
+    },
+    "arena_proj_cash_0": {
+      "frame": {
+        "x": 0,
+        "y": 2355,
+        "w": 18,
+        "h": 14
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 14
+      },
+      "sourceSize": {
+        "w": 18,
+        "h": 14
+      }
+    },
+    "arena_proj_cash_bundle_0": {
+      "frame": {
+        "x": 0,
+        "y": 2369,
+        "w": 16,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 16,
+        "h": 10
+      }
+    },
+    "arena_proj_cash_bundle_big_0": {
+      "frame": {
+        "x": 0,
+        "y": 2379,
+        "w": 22,
+        "h": 14
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 22,
+        "h": 14
+      },
+      "sourceSize": {
+        "w": 22,
+        "h": 14
+      }
+    },
+    "arena_proj_chi_0": {
+      "frame": {
+        "x": 0,
+        "y": 2393,
+        "w": 24,
+        "h": 24
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "sourceSize": {
+        "w": 24,
+        "h": 24
+      }
+    },
+    "arena_proj_coal_0": {
+      "frame": {
+        "x": 0,
+        "y": 2417,
+        "w": 14,
+        "h": 14
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 14,
+        "h": 14
+      },
+      "sourceSize": {
+        "w": 14,
+        "h": 14
+      }
+    },
+    "arena_proj_coal_1": {
+      "frame": {
+        "x": 0,
+        "y": 2431,
+        "w": 14,
+        "h": 14
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 14,
+        "h": 14
+      },
+      "sourceSize": {
+        "w": 14,
+        "h": 14
+      }
+    },
+    "arena_proj_codecube_0": {
+      "frame": {
+        "x": 0,
+        "y": 2445,
+        "w": 10,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 10,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 10,
+        "h": 10
+      }
+    },
+    "arena_proj_codecube_big_0": {
+      "frame": {
+        "x": 0,
+        "y": 2455,
+        "w": 18,
+        "h": 18
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 18
+      },
+      "sourceSize": {
+        "w": 18,
+        "h": 18
+      }
+    },
+    "arena_proj_confetti_0": {
+      "frame": {
+        "x": 0,
+        "y": 2473,
+        "w": 12,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 12,
+        "h": 10
+      }
+    },
+    "arena_proj_cookie_0": {
+      "frame": {
+        "x": 0,
+        "y": 2483,
+        "w": 12,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 12,
+        "h": 10
+      }
+    },
+    "arena_proj_dart_0": {
+      "frame": {
+        "x": 0,
+        "y": 2493,
+        "w": 14,
+        "h": 5
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 14,
+        "h": 5
+      },
+      "sourceSize": {
+        "w": 14,
+        "h": 5
+      }
+    },
+    "arena_proj_fist_0": {
+      "frame": {
+        "x": 0,
+        "y": 2498,
+        "w": 26,
+        "h": 22
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 26,
+        "h": 22
+      },
+      "sourceSize": {
+        "w": 26,
+        "h": 22
+      }
+    },
+    "arena_proj_foam_0": {
+      "frame": {
+        "x": 0,
+        "y": 2520,
+        "w": 14,
+        "h": 12
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 14,
+        "h": 12
+      },
+      "sourceSize": {
+        "w": 14,
+        "h": 12
+      }
+    },
+    "arena_proj_forkbomb_0": {
+      "frame": {
+        "x": 0,
+        "y": 2532,
+        "w": 16,
+        "h": 16
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "sourceSize": {
+        "w": 16,
+        "h": 16
+      }
+    },
+    "arena_proj_garlic_0": {
+      "frame": {
+        "x": 0,
+        "y": 2548,
+        "w": 16,
+        "h": 16
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "sourceSize": {
+        "w": 16,
+        "h": 16
+      }
+    },
+    "arena_proj_holywater_0": {
+      "frame": {
+        "x": 0,
+        "y": 2564,
+        "w": 10,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 10,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 10,
+        "h": 10
+      }
+    },
+    "arena_proj_holywater_big_0": {
+      "frame": {
+        "x": 0,
+        "y": 2574,
+        "w": 22,
+        "h": 22
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 22,
+        "h": 22
+      },
+      "sourceSize": {
+        "w": 22,
+        "h": 22
+      }
+    },
+    "arena_proj_hubcap_0": {
+      "frame": {
+        "x": 0,
+        "y": 2596,
+        "w": 20,
+        "h": 20
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 20,
+        "h": 20
+      },
+      "sourceSize": {
+        "w": 20,
+        "h": 20
+      }
+    },
+    "arena_proj_loader_fist_0": {
+      "frame": {
+        "x": 0,
+        "y": 2616,
+        "w": 26,
+        "h": 22
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 26,
+        "h": 22
+      },
+      "sourceSize": {
+        "w": 26,
+        "h": 22
+      }
+    },
+    "arena_proj_minigun_0": {
+      "frame": {
+        "x": 0,
+        "y": 2638,
+        "w": 10,
+        "h": 6
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 10,
+        "h": 6
+      },
+      "sourceSize": {
+        "w": 10,
+        "h": 6
+      }
+    },
+    "arena_proj_minigun_1": {
+      "frame": {
+        "x": 0,
+        "y": 2644,
+        "w": 10,
+        "h": 6
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 10,
+        "h": 6
+      },
+      "sourceSize": {
+        "w": 10,
+        "h": 6
+      }
+    },
+    "arena_proj_needle_0": {
+      "frame": {
+        "x": 0,
+        "y": 2650,
+        "w": 16,
+        "h": 5
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 5
+      },
+      "sourceSize": {
+        "w": 16,
+        "h": 5
+      }
+    },
+    "arena_proj_net_0": {
+      "frame": {
+        "x": 0,
+        "y": 2655,
+        "w": 30,
+        "h": 26
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 30,
+        "h": 26
+      },
+      "sourceSize": {
+        "w": 30,
+        "h": 26
+      }
+    },
+    "arena_proj_pen_0": {
+      "frame": {
+        "x": 0,
+        "y": 2681,
+        "w": 14,
+        "h": 14
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 14,
+        "h": 14
+      },
+      "sourceSize": {
+        "w": 14,
+        "h": 14
+      }
+    },
+    "arena_proj_pencil_0": {
+      "frame": {
+        "x": 0,
+        "y": 2695,
+        "w": 34,
+        "h": 6
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 6
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 6
+      }
+    },
+    "arena_proj_petal_0": {
+      "frame": {
+        "x": 0,
+        "y": 2701,
+        "w": 14,
+        "h": 8
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 14,
+        "h": 8
+      },
+      "sourceSize": {
+        "w": 14,
+        "h": 8
+      }
+    },
+    "arena_proj_pixelcube_0": {
+      "frame": {
+        "x": 0,
+        "y": 2709,
+        "w": 16,
+        "h": 16
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "sourceSize": {
+        "w": 16,
+        "h": 16
+      }
+    },
+    "arena_proj_prop_bomb_0": {
+      "frame": {
+        "x": 0,
+        "y": 2725,
+        "w": 18,
+        "h": 18
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 18
+      },
+      "sourceSize": {
+        "w": 18,
+        "h": 18
+      }
+    },
+    "arena_proj_scissors_0": {
+      "frame": {
+        "x": 0,
+        "y": 2743,
+        "w": 26,
+        "h": 18
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 26,
+        "h": 18
+      },
+      "sourceSize": {
+        "w": 26,
+        "h": 18
+      }
+    },
+    "arena_proj_scrap_0": {
+      "frame": {
+        "x": 0,
+        "y": 2761,
+        "w": 10,
+        "h": 8
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 10,
+        "h": 8
+      },
+      "sourceSize": {
+        "w": 10,
+        "h": 8
+      }
+    },
+    "arena_proj_shot_0": {
+      "frame": {
+        "x": 0,
+        "y": 2769,
+        "w": 14,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 14,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 14,
+        "h": 10
+      }
+    },
+    "arena_proj_shot_1": {
+      "frame": {
+        "x": 0,
+        "y": 2779,
+        "w": 14,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 14,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 14,
+        "h": 10
+      }
+    },
+    "arena_proj_snowball_0": {
+      "frame": {
+        "x": 0,
+        "y": 2789,
+        "w": 28,
+        "h": 28
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 28,
+        "h": 28
+      },
+      "sourceSize": {
+        "w": 28,
+        "h": 28
+      }
+    },
+    "arena_proj_staple_0": {
+      "frame": {
+        "x": 0,
+        "y": 2817,
+        "w": 14,
+        "h": 6
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 14,
+        "h": 6
+      },
+      "sourceSize": {
+        "w": 14,
+        "h": 6
+      }
+    },
+    "arena_proj_statuette_0": {
+      "frame": {
+        "x": 0,
+        "y": 2823,
+        "w": 14,
+        "h": 22
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 14,
+        "h": 22
+      },
+      "sourceSize": {
+        "w": 14,
+        "h": 22
+      }
+    },
+    "arena_proj_whip_0": {
+      "frame": {
+        "x": 0,
+        "y": 2845,
+        "w": 44,
+        "h": 12
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 44,
+        "h": 12
+      },
+      "sourceSize": {
+        "w": 44,
+        "h": 12
+      }
+    },
+    "arena_wave_soot_0": {
+      "frame": {
+        "x": 0,
+        "y": 2857,
+        "w": 24,
+        "h": 16
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 16
+      },
+      "sourceSize": {
+        "w": 24,
+        "h": 16
+      }
+    },
+    "arena_wave_soot_1": {
+      "frame": {
+        "x": 0,
+        "y": 2873,
+        "w": 24,
+        "h": 16
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 16
+      },
+      "sourceSize": {
+        "w": 24,
+        "h": 16
+      }
+    },
+    "arena_wave_soot_2": {
+      "frame": {
+        "x": 0,
+        "y": 2889,
+        "w": 24,
+        "h": 16
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 16
+      },
+      "sourceSize": {
+        "w": 24,
+        "h": 16
+      }
+    },
+    "arena_proj_boulder_0": {
+      "frame": {
+        "x": 0,
+        "y": 2905,
+        "w": 30,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 30,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 30,
+        "h": 30
+      }
+    },
+    "arena_proj_boulder_1": {
+      "frame": {
+        "x": 30,
+        "y": 2905,
+        "w": 30,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 30,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 30,
+        "h": 30
+      }
+    },
+    "arena_proj_boulder_2": {
+      "frame": {
+        "x": 60,
+        "y": 2905,
+        "w": 30,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 30,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 30,
+        "h": 30
+      }
+    },
+    "arena_proj_boulder_3": {
+      "frame": {
+        "x": 90,
+        "y": 2905,
+        "w": 30,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 30,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 30,
+        "h": 30
+      }
     }
   },
   "meta": {
@@ -887,7 +2387,7 @@
     "scale": "1",
     "size": {
       "w": 420,
-      "h": 468
+      "h": 2935
     }
   }
 }

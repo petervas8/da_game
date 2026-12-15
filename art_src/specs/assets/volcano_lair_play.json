@@ -1,0 +1,19 @@
+{
+  "mode": "sprite",
+  "output": "env/volcano_lair/play.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "env/volcano_lair_play.png",
+  "size": [
+    960,
+    540
+  ],
+  "boxes": [
+    [
+      0,
+      0,
+      960,
+      540
+    ]
+  ],
+  "outline": false
+}

@@ -1,9 +1,9 @@
 import { TUNING } from '../data/tuning';
-import { centerOf, idx, inGrid, tileOf } from './grid';
-import { DIR_VEC, G_ICE, G_PAD, T_FLOOR, type Bomb, type BombEvent, type BombState } from './types';
+import { centerOf, idx, inGrid, padPartner, tileOf } from './grid';
+import { DIR_VEC, G_ICE, G_PAD, G_VENT, T_FLOOR, type Bomb, type BombEvent, type BombState } from './types';
 
 const { cols: COLS, tile: TILE, hitboxHalf: HALF } = TUNING;
-type SlideWorld = Pick<BombState, 'tiles' | 'ground' | 'pads' | 'players' | 'bombs'>;
+type SlideWorld = Pick<BombState, 'tiles' | 'ground' | 'pads' | 'players' | 'bombs' | 'flow'>;
 
 export function overlapMask(s: SlideWorld, tx: number, ty: number): number {
   const x = centerOf(tx), y = centerOf(ty);
@@ -57,8 +57,8 @@ export function slideBomb(s: SlideWorld, b: Bomb, ev?: BombEvent[]): void {
     const i = idx(b.tx, b.ty);
     if (s.ground[i] === G_PAD && b.padLock !== i) {
       b.padLock = i;
-      const dest = s.pads.find((j) => j !== i);
-      if (dest !== undefined && !bombBlocked(s, dest % COLS, Math.floor(dest / COLS))) {
+      const dest = padPartner(s.pads, i);
+      if (dest >= 0 && !bombBlocked(s, dest % COLS, Math.floor(dest / COLS))) {
         const dx = dest % COLS, dy = Math.floor(dest / COLS);
         ev?.push({ type: 'teleport', who: 'bomb', id: b.id, fromX: b.x, fromY: b.y, toX: centerOf(dx), toY: centerOf(dy) });
         b.x = centerOf(dx);
@@ -70,4 +70,21 @@ export function slideBomb(s: SlideWorld, b: Bomb, ev?: BombEvent[]): void {
       }
     }
   }
+}
+
+/**
+ * Airlock vent: a bomb resting on a vent is shoved along the vent's direction (like a kick) as long
+ * as the next tile is free. Shared by the sim and the danger forecast.
+ */
+export function ventPush(s: SlideWorld, b: Bomb, ev?: BombEvent[]): void {
+  if (b.slide) return;
+  const i = idx(b.tx, b.ty);
+  if (s.ground[i] !== G_VENT) return;
+  if (Math.abs(b.x - centerOf(b.tx)) > 1e-9 || Math.abs(b.y - centerOf(b.ty)) > 1e-9) return;
+  const d = s.flow[i];
+  if (!d) return;
+  const v = DIR_VEC[d];
+  if (bombBlocked(s, b.tx + v.x, b.ty + v.y)) return;
+  b.slide = d;
+  ev?.push({ type: 'vent_push', bomb: b.id, dir: d, x: b.tx, y: b.ty });
 }

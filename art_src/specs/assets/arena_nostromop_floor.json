@@ -1,0 +1,21 @@
+{
+  "mode": "block",
+  "output": "games/action-arena/arena_nostromop_floor.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "env/nostromop_wall.png",
+  "size": [
+    840,
+    150
+  ],
+  "top": [
+    "8ff8e2",
+    "0b8a8f",
+    "323353"
+  ],
+  "joint": 105,
+  "tile": [
+    420,
+    140
+  ],
+  "gain": 0.69
+}

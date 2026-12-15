@@ -43,6 +43,12 @@ interface StagePal {
   counterPanel: number;
 }
 
+/** Code-drawn placeholder look of a theme: story maps reuse an original set's drawing with their own palette. */
+const LOOK: Record<ThemeId, 'studio' | 'desert' | 'city'> = {
+  studio: 'studio', desert: 'desert', city: 'city',
+  nakatomato: 'city', doomas_manor: 'studio', volcano_lair: 'desert', thunderdump: 'desert',
+};
+
 const PALS: Record<ThemeId, StagePal> = {
   studio: {
     sky: [C.bl0, C.bl1, C.bl1, C.bl1],
@@ -68,6 +74,38 @@ const PALS: Record<ThemeId, StagePal> = {
     rail: C.g2, railHi: C.g6, stripe: C.pk0,
     counterTop: C.g6, counterFace: C.g1, counterPanel: C.pu0,
   },
+  nakatomato: {
+    sky: [C.bl0, C.bl1, C.bl1, C.pu0],
+    skyline: C.g0, skylineHi: C.g1, window: C.br1,
+    wall: C.g1, wallLow: C.g0, seam: C.bl0,
+    ledgeTop: C.g6, ledgeFace: C.g2, ledgeDark: C.g1,
+    rail: C.g2, railHi: C.g6, stripe: C.red1,
+    counterTop: C.g6, counterFace: C.g1, counterPanel: C.bl0,
+  },
+  doomas_manor: {
+    sky: [C.pu0, C.pu0, C.pk0, C.pk0],
+    skyline: C.pu0, skylineHi: C.pk0, window: C.br1,
+    wall: C.pu0, wallLow: C.g0, seam: C.g0,
+    ledgeTop: C.br3, ledgeFace: C.br1, ledgeDark: C.br0,
+    rail: C.br0, railHi: C.br2, stripe: C.pk0,
+    counterTop: C.br2, counterFace: C.pu0, counterPanel: C.br0,
+  },
+  volcano_lair: {
+    sky: [C.g0, C.pu0, C.pk0, C.br0],
+    skyline: C.g0, skylineHi: C.pu0, window: C.br1,
+    wall: C.g0, wallLow: C.pu0, seam: C.g1,
+    ledgeTop: C.g6, ledgeFace: C.g2, ledgeDark: C.g1,
+    rail: C.g1, railHi: C.g6, stripe: C.br1,
+    counterTop: C.g6, counterFace: C.g1, counterPanel: C.pu0,
+  },
+  thunderdump: {
+    sky: [C.bl0, C.te0, C.te0, C.mo1],
+    skyline: C.pk0, skylineHi: C.br0, window: C.br0,
+    wall: C.pu0, wallLow: C.g0, seam: C.g0,
+    ledgeTop: C.br3, ledgeFace: C.br1, ledgeDark: C.br0,
+    rail: C.br0, railHi: C.br2, stripe: C.ol0,
+    counterTop: C.br2, counterFace: C.pu0, counterPanel: C.br0,
+  },
 };
 
 /** Fill rows y0..y1 with c, dithering the first `dither` rows against `prev`. */
@@ -86,7 +124,7 @@ function band(p: Pix, y0: number, y1: number, c: number, prev: number, dither = 
 
 function skyline(p: Pix, theme: ThemeId, pal: StagePal): void {
   const base = 236;
-  if (theme === 'desert') {
+  if (LOOK[theme] === 'desert') {
     // mesas and a canyon edge
     const mesas = [[0, 150, 168], [120, 300, 190], [420, 560, 176], [610, 820, 184], [800, 960, 160]];
     for (const [x0, x1, top] of mesas) {
@@ -104,24 +142,24 @@ function skyline(p: Pix, theme: ThemeId, pal: StagePal): void {
   let k = 0;
   while (x < GAME_W) {
     const w = 34 + Math.floor(hash01(k, 3) * 50);
-    const h = (theme === 'city' ? 60 : 30) + Math.floor(hash01(k, 9) * (theme === 'city' ? 80 : 40));
+    const h = (LOOK[theme] === 'city' ? 60 : 30) + Math.floor(hash01(k, 9) * (LOOK[theme] === 'city' ? 80 : 40));
     const top = base - h;
-    p.rect(x, top, w, h, theme === 'studio' ? C.g1 : pal.skyline);
+    p.rect(x, top, w, h, LOOK[theme] === 'studio' ? C.g1 : pal.skyline);
     p.rect(x, top, w, 1, pal.skylineHi);
     // sparse dim windows
     for (let wy = top + 6; wy < base - 6; wy += 9) {
       for (let wx = x + 5; wx < x + w - 5; wx += 8) {
-        if (hash01(wx, wy, k) < (theme === 'city' ? 0.28 : 0.12)) p.rect(wx, wy, 3, 4, pal.window);
+        if (hash01(wx, wy, k) < (LOOK[theme] === 'city' ? 0.28 : 0.12)) p.rect(wx, wy, 3, 4, pal.window);
       }
     }
-    if (theme === 'studio' && k % 3 === 1) {
+    if (LOOK[theme] === 'studio' && k % 3 === 1) {
       // chimney
       p.rect(x + Math.floor(w / 2), top - 18, 6, 18, pal.skyline);
     }
     x += w + 4 + Math.floor(hash01(k, 21) * 18);
     k++;
   }
-  if (theme === 'studio') {
+  if (LOOK[theme] === 'studio') {
     // water tower
     p.rect(560, 150, 34, 22, pal.skyline);
     p.poly([[556, 150], [577, 138], [598, 150]], pal.skyline);
@@ -144,20 +182,20 @@ function drawFar(p: Pix, theme: ThemeId): void {
   for (let i = 0; i < 40; i++) {
     const sx = Math.floor(hash01(i, 1) * GAME_W);
     const sy = Math.floor(hash01(i, 2) * 90) + 4;
-    p.set(sx, sy, theme === 'city' ? C.pk1 : C.bl1);
+    p.set(sx, sy, LOOK[theme] === 'city' ? C.pk1 : C.bl1);
   }
   // Back-lit banks of clouds and a second line of silhouetted rooftops.
   for (let i = 0; i < 7; i++) {
     const x = 68 + i * 139;
     const y = 55 + Math.floor(52 * hash01(i, 2));
-    const cloud = theme === 'studio' ? C.g6 : theme === 'city' ? C.pk1 : C.mo2;
+    const cloud = LOOK[theme] === 'studio' ? C.g6 : LOOK[theme] === 'city' ? C.pk1 : C.mo2;
     for (let k = 0; k < 5; k++) {
       const width = 8 + Math.floor(hash01(i, k) * 28);
       p.rect(x + k * 11, y - Math.round(Math.sin(k * 0.8) * 7), width, 3, cloud);
     }
     p.rect(x - 9, y + 3, 91, 2, cloud);
   }
-  if (theme === 'studio') {
+  if (LOOK[theme] === 'studio') {
     for (let x = 0; x < GAME_W; x += 38) {
       const top = 120 + Math.floor(hash01(x, 8) * 56);
       p.rect(x, top, 36, 236 - top, C.bl0);
@@ -183,13 +221,13 @@ function drawFar(p: Pix, theme: ThemeId): void {
       for (let j = 0; j < 3; j++) p.rect(x + 32, y + 12 + j * 4, 26, 2, pal.seam);
     }
   }
-  if (theme === 'city') {
+  if (LOOK[theme] === 'city') {
     // brick hint, very low contrast
     for (let y = 250; y < 350; y += 8) {
       for (let x = (y / 8) % 2 === 0 ? 0 : 12; x < GAME_W; x += 24) p.rect(x, y, 1, 4, pal.seam);
     }
   }
-  if (theme === 'desert') {
+  if (LOOK[theme] === 'desert') {
     // palisade planks
     for (let x = 0; x < GAME_W; x += 16) p.rect(x, 240, 1, 112, pal.seam);
   }
@@ -226,7 +264,7 @@ function gantry(p: Pix, x: number, pal: StagePal, flip: boolean): void {
 
 function drawMid(p: Pix, theme: ThemeId): void {
   const pal = PALS[theme];
-  if (theme === 'studio') {
+  if (LOOK[theme] === 'studio') {
     gantry(p, 24, pal, false);
     gantry(p, 892, pal, true);
     // Flight cases with dull latches at the sides of the counter.
@@ -245,7 +283,7 @@ function drawMid(p: Pix, theme: ThemeId): void {
     p.rect(4, 304, 44, 1, pal.rail);
     p.rect(910, 296, 50, 60, pal.ledgeDark);
     p.rect(914, 300, 42, 1, pal.rail);
-  } else if (theme === 'desert') {
+  } else if (LOOK[theme] === 'desert') {
     // watchtowers
     for (const x of [20, 890]) {
       p.rect(x, 90, 50, 14, pal.ledgeDark);
@@ -390,4 +428,8 @@ export const STAGE_LAMPS: Record<ThemeId, { x: number; y: number; c: number; per
   studio: [{ x: 47, y: 62, c: C.red1, period: 2400 }, { x: 914, y: 62, c: C.red1, period: 3100 }],
   desert: [{ x: 45, y: 96, c: C.br3, period: 2800 }, { x: 915, y: 96, c: C.br3, period: 3300 }],
   city: [{ x: 890, y: 112, c: C.pk2, period: 1900 }, { x: 930, y: 112, c: C.pk2, period: 2600 }],
+  nakatomato: [{ x: 47, y: 62, c: C.red1, period: 2200 }, { x: 914, y: 62, c: C.red1, period: 3000 }],
+  doomas_manor: [{ x: 45, y: 96, c: C.br3, period: 3100 }, { x: 915, y: 96, c: C.br3, period: 2700 }],
+  volcano_lair: [{ x: 47, y: 62, c: C.red1, period: 1800 }, { x: 914, y: 62, c: C.pk2, period: 2400 }],
+  thunderdump: [{ x: 45, y: 96, c: C.br3, period: 2500 }, { x: 915, y: 96, c: C.red1, period: 3300 }],
 };

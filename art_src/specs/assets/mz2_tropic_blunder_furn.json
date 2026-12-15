@@ -1,0 +1,139 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/mz2_tropic_blunder_furn.png",
+  "prompt_file": "art_src/prompts/mz2_kits.md",
+  "rows": [
+    {
+      "path": "props/mz2_tropic_blunder.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          69,
+          43,
+          258,
+          296
+        ],
+        [
+          354,
+          43,
+          591,
+          296
+        ],
+        [
+          641,
+          49,
+          920,
+          294
+        ],
+        [
+          964,
+          43,
+          1215,
+          296
+        ]
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "names": [
+        "camera",
+        "light",
+        "palm",
+        "idol"
+      ]
+    },
+    {
+      "path": "props/mz2_tropic_blunder.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          52,
+          347,
+          281,
+          610
+        ],
+        [
+          348,
+          381,
+          598,
+          598
+        ],
+        [
+          634,
+          351,
+          926,
+          604
+        ],
+        [
+          965,
+          351,
+          1212,
+          598
+        ]
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "names": [
+        "chair",
+        "drums",
+        "fern",
+        "speaker"
+      ]
+    },
+    {
+      "path": "props/mz2_tropic_blunder.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          26,
+          701,
+          333,
+          854
+        ],
+        [
+          354,
+          661,
+          668,
+          867
+        ],
+        [
+          704,
+          686,
+          1000,
+          865
+        ]
+      ],
+      "size": [
+        64,
+        32
+      ],
+      "names": [
+        "sandbags",
+        "buffet",
+        "mixer"
+      ]
+    },
+    {
+      "path": "props/mz2_tropic_blunder.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          1070,
+          621,
+          1178,
+          922
+        ]
+      ],
+      "size": [
+        32,
+        64
+      ],
+      "names": [
+        "canoe"
+      ]
+    }
+  ]
+}

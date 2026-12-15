@@ -1,7 +1,8 @@
 import { ARENAS } from '../data/arenas';
 import { FIELD, FIELD_BOTTOM, FIELD_RIGHT } from '../data/tuning';
-import type { ArenaId } from '../sim';
-import { hash2, INK, Pix, type FrameDef } from './pix';
+import type { ThemeId } from '../sim';
+import { hash2, INK, Pix, shrinkFrame, type FrameDef } from './pix';
+import { isStoryTheme, storyFloor, storyPropFrames } from './storyArt';
 
 const cream = 0xfdcbb0, blush = 0xfca790, rose = 0xcf657f, wine = 0x753c54;
 const plum = 0x45293f, lilac = 0x905ea9, gold = 0xfbb954, ivory = 0xffffff;
@@ -13,7 +14,11 @@ function flower(p: Pix, x: number, y: number): void {
 }
 
 /** Alpha here lets the plum backing show through without inventing extra palette shades. */
-export function floor(p: Pix, arena: ArenaId): void {
+export function floor(p: Pix, arena: ThemeId): void {
+  if (isStoryTheme(arena)) {
+    storyFloor(p, arena);
+    return;
+  }
   const wedding = arena === 'wedding_hall', roof = arena === 'rooftop_party';
   const base = wedding ? plum : night;
   const edge = wedding ? wine : roof ? 0x831c5d : 0x625565;
@@ -299,16 +304,18 @@ function prop(name: string, w: number, h: number, paint: FrameDef['paint']): Fra
   return { name, w, h, paint(p) { paint(p); p.outline(); } };
 }
 
-export const obstacleFrames: Record<ArenaId, FrameDef[]> = {
-  wedding_hall: [
+/** Fallback frames per prop atlas key, painted full size here and shrunk to the `_mini` size below. */
+const fullObstacleFrames: Record<string, FrameDef[]> = {
+  ...storyPropFrames,
+  obs_wedding: [
     prop('obs_cake', 96, 112, cake), prop('obs_table_round', 56, 64, table), prop('obs_speaker_stack', 64, 56, speakers),
   ],
-  rooftop_party: [
+  obs_rooftop: [
     prop('obs_water_tank', 64, 88, tank), prop('obs_speaker_small', 40, 60, speakers), prop('obs_planter', 40, 52, planter),
     ...[0, 1, 2].map(n => prop('obs_pool_' + n, 228, 128, p => pool(p, n))),
     ...[0, 1].map(n => prop('obs_ac_unit_' + n, 56, 56, p => fan(p, n))),
   ],
-  street_parade: [
+  obs_street: [
     prop('obs_hydrant', 24, 36, hydrant),
     ...['a', 'b', 'c'].flatMap((id, k) => [0, 1].map(n => prop('obs_float_' + id + '_' + n, 112, 84, p => parade(p, k, n)))),
     { name: 'lane_marker', w: 112, h: 8, paint: p => stripes(p, 0, 0, 112, 8) },
@@ -317,3 +324,8 @@ export const obstacleFrames: Record<ArenaId, FrameDef[]> = {
     } })),
   ],
 };
+
+/** UPDATE_3: every prop atlas is the 2/3-size `_mini` one; the stand-ins are shrunk the same way. */
+export const obstacleFrames: Record<string, FrameDef[]> = Object.fromEntries(
+  Object.entries(fullObstacleFrames).map(([key, frames]) => [key, frames.map(f => shrinkFrame(f, 2 / 3))]),
+);

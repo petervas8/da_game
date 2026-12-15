@@ -1,7 +1,7 @@
 import { neutralInput, type BotFn, type InputFrame } from '@/core/contracts';
 import { TUNING } from '../data/tuning';
 import { angleDiff, clamp, dist, sdObstacle, wrapAngle } from './geometry';
-import { turnRateOf } from './leaders';
+import { maxTurnFor, turnRateOf } from './leaders';
 import { cardRows } from './scoring';
 import type { ChaosState, Dancer, GuestTrait, GuestType, Leader, Obstacle, PowerUpKind } from './types';
 
@@ -35,7 +35,7 @@ interface BotLevel {
 }
 
 const LEVELS: Record<1 | 2 | 3, BotLevel> = {
-  1: { every: 18, steps: 10, stepSec: 0.06, margin: 1, targets: 3, slip: 0.2, predictLines: false, powerSense: 0.3, cutting: false, offsets: [0, 0.5, -0.5, 1.3, -1.3] },
+  1: { every: 18, steps: 10, stepSec: 0.06, margin: 1, targets: 3, slip: 0.32, predictLines: false, powerSense: 0.3, cutting: false, offsets: [0, 0.5, -0.5, 1.3, -1.3] },
   2: { every: 7, steps: 17, stepSec: 0.06, margin: 5, targets: 7, slip: 0.02, predictLines: true, powerSense: 0.8, cutting: false, offsets: [0, 0.25, -0.25, 0.65, -0.65, 1.3, -1.3] },
   3: { every: 5, steps: 22, stepSec: 0.055, margin: 8, targets: 10, slip: 0, predictLines: true, powerSense: 1, cutting: true, offsets: [0, 0.15, -0.15, 0.4, -0.4, 0.8, -0.8, 1.3, -1.3, 2.0, -2.0] },
 };
@@ -174,14 +174,14 @@ function decide(state: ChaosState, l: Leader, lv: BotLevel, mem: Mem): void {
   const cands: { d: Dancer; score: number }[] = [];
   for (const d of state.dancers) {
     const dd = dist(l.x, l.y, d.x, d.y);
-    if (dd > 380) continue;
+    if (dd > 285) continue;
     if (d.x < f.x + 10 || d.x > f.x + f.w - 10 || d.y < f.y + 10 || d.y > f.y + f.h - 10) continue;
     cands.push({ d, score: valueOf(d.type, d.trait) - dd * 0.25 });
   }
   cands.sort((a, b) => b.score - a.score);
   const targets: Target[] = [];
   for (const { d } of cands.slice(0, lv.targets)) {
-    const moving = d.mode === 'wander' || d.mode === 'enter' || d.mode === 'leave';
+    const moving = (d.mode === 'wander' && d.groove <= 0) || d.mode === 'enter' || d.mode === 'leave';
     const frozen = state.freezeTicks > 0;
     const sp = moving && !frozen ? d.speed * (d.mode === 'wander' || d.trait === 'speedy' ? 1 : TUNING.enterSpeedBoost) : 0;
     let value = valueOf(d.type, d.trait);
@@ -199,14 +199,14 @@ function decide(state: ChaosState, l: Leader, lv: BotLevel, mem: Mem): void {
   const ownFrom: number[] = [];
   for (let k = TUNING.selfGrace; k < n; k++) {
     const d0 = dist(l.x, l.y, l.followers[k].x, l.followers[k].y);
-    if (d0 < 300) {
+    if (d0 < 225) {
       nearOwn.push(k);
-      ownFrom.push(Math.max(0, d0 - 30) / (2 * l.speed));
+      ownFrom.push(Math.max(0, d0 - 20) / (2 * l.speed));
     }
   }
   const lines: LinePts[] = [];
   for (const o of rivals) {
-    if (o.followers.length === 0 && dist(l.x, l.y, o.x, o.y) > 400) continue;
+    if (o.followers.length === 0 && dist(l.x, l.y, o.x, o.y) > 300) continue;
     const xs = [o.x];
     const ys = [o.y];
     for (const fo of o.followers) {
@@ -217,12 +217,12 @@ function decide(state: ChaosState, l: Leader, lv: BotLevel, mem: Mem): void {
     const from: number[] = [];
     for (let i = 1; i < xs.length; i++) {
       const d0 = Math.hypot(xs[i] - l.x, ys[i] - l.y);
-      if (d0 < 420) {
+      if (d0 < 315) {
         near.push(i);
-        from.push(Math.max(0, d0 - 30) / (l.speed + o.speed));
+        from.push(Math.max(0, d0 - 20) / (l.speed + o.speed));
       }
     }
-    if (near.length > 0 || dist(l.x, l.y, o.x, o.y) < 420) lines.push({ owner: o, xs, ys, near, from });
+    if (near.length > 0 || dist(l.x, l.y, o.x, o.y) < 315) lines.push({ owner: o, xs, ys, near, from });
   }
   const own = { xs: [l.x, ...l.followers.map((q) => q.x)], ys: [l.y, ...l.followers.map((q) => q.y)] };
 
@@ -261,7 +261,7 @@ function decide(state: ChaosState, l: Leader, lv: BotLevel, mem: Mem): void {
     for (let s = 1; s <= stepsN && !dead; s++) {
       const tt = s * dt;
       const diff = angleDiff(hc, h);
-      const mt = rate * dt;
+      const mt = maxTurnFor(rate, Math.abs(diff), dt);
       h += clamp(diff, -mt, mt);
       x += Math.cos(h) * speed * dt;
       y += Math.sin(h) * speed * dt;
@@ -406,7 +406,7 @@ function decide(state: ChaosState, l: Leader, lv: BotLevel, mem: Mem): void {
     // Shaping: lean toward guests that were nearly reached.
     for (const t of targets) {
       if (t.caught) continue;
-      const slack = Math.max(0, 1 - (t.minD - TUNING.catchR) / 260);
+      const slack = Math.max(0, 1 - (t.minD - TUNING.catchR) / 195);
       score += t.value * 0.3 * slack * slack;
     }
     // Prefer not to wiggle.
@@ -423,7 +423,7 @@ function pickupValue(state: ChaosState, l: Leader, kind: PowerUpKind): number {
   const n = l.followers.length;
   if (kind === 'freeze_frame') {
     let near = 0;
-    for (const d of state.dancers) if (dist(l.x, l.y, d.x, d.y) < 260) near++;
+    for (const d of state.dancers) if (dist(l.x, l.y, d.x, d.y) < 195) near++;
     return 25 + near * 5;
   }
   if (kind === 'hot_sauce') return n < 9 ? 55 - n * 4 : n < 16 ? 8 : 0;

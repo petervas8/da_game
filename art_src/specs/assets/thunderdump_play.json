@@ -1,0 +1,19 @@
+{
+  "mode": "sprite",
+  "output": "env/thunderdump/play.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "env/thunderdump_play.png",
+  "size": [
+    960,
+    540
+  ],
+  "boxes": [
+    [
+      0,
+      0,
+      960,
+      540
+    ]
+  ],
+  "outline": false
+}

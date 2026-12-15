@@ -2,12 +2,17 @@
 
 Everything the scene needs to run Maze Mayhem. The sim has no Phaser, DOM, `Math.random` or
 `Date.now`. It never reads `characterId`: heroes are cosmetic. Rules: `GAME_DESIGN.md` section 1.
-Art list: `ART_NEEDS.md`.
+Art list: `ART_STATUS.md` (current) and `art_src/specs/maze_v2_kits.md` (building kits).
 
 | File | What it holds |
 |---|---|
-| `def.ts` | `mazeMayhemDef` (settings: `levels` 1/3/5, `difficulty`, `theme` incl. `random`) |
-| `data/mazes.ts` | 15 ASCII mazes (`MAZES`), 5 tiers per theme, legend at the top |
+| `def.ts` | `mazeMayhemDef` (settings: `levels` 1/3/5, `difficulty`, `theme` = `ladder` (By level, default) / `random` / a place; `ladder` = 40 levels) |
+| `data/ladder.ts` | `MAZE_LEVELS`: the 40-level ladder (maze, place, chasers, speed, intro). Ids `maze_01..40` are saved by the progress store: keep them stable |
+| `data/floors.ts` | the 40 floors (`FLOORS`), frozen ASCII rows, legend at the top. Never edit by hand |
+| `data/floorSpecs.ts` | one spec per floor: rooms (node rectangles + style), furniture, pens, exit, tools, trick |
+| `data/plan.ts` | `generateFloor`: the seeded floor-plan generator (rooms, walls, doorways, furniture islands, loops). Refreeze: `MAZE_FREEZE=1 npx vitest run tests/unit/maze-mayhem/gen.test.ts` |
+| `data/furniture.ts` | furniture letters, footprints (32x32, 64x32, 32x64) and kit frame names per building |
+| `sim/levels.ts` | `planLadder` (which ladder levels a match plays), `THEMES`, `mazeById` |
 | `data/tuning.ts` | every number (speeds, timers, points). `TILE`, `COLS`, `ROWS`, `FIELD_W/H` |
 | `sim/sim.ts` | `createMazeSim`, `MazeSim`, level and match flow |
 | `sim/hero.ts`, `crates.ts`, `tools.ts`, `chasers.ts`, `drone.ts`, `world.ts` | rule modules |
@@ -23,8 +28,8 @@ import { createMazeSim } from '@/games/maze-mayhem/sim/sim';
 import { mazeBot } from '@/games/maze-mayhem/sim/bot';
 
 const sim = createMazeSim({
-  players: 3,                       // 1 = solo (3 lives), 2-4 = versus
-  settings: resolvedSettings,       // { levels, difficulty, theme }
+  players: 3,                       // 1 = solo run (3 lives, up the ladder), 2-4 = versus
+  settings: resolvedSettings,       // { levels, difficulty, theme, startLevel }
   seed,
   slotIndices: [0, 2, 3],           // PlayerSlot.index per sim player, used by placements()
 });
@@ -33,8 +38,38 @@ const events = sim.step(inputs);    // one InputFrame per sim player; bots: maze
 if (sim.over) sim.placements();
 ```
 
-Wrong or missing settings fall back to 3 levels, `normal`, `random`. Optional `customMazes` and
-`tuning` are for tests only.
+Wrong or missing settings fall back to 3 levels, `normal`, `ladder`, start level 1. Optional
+`customMazes` and `tuning` are for tests only (they skip the ladder: all three chasers, old speed step).
+
+## Ladder (UPDATE_2 section 1)
+
+- `startLevel` (1-based, read with `startLevelFrom`) picks the first ladder level. Versus plays `levels`
+  levels from there (clamped at level 40). **Solo is a run:** level after level up the ladder until
+  the lives run out or level 40 is done; the HUD shows `LEVEL 12/40`.
+- Each ladder level sets its maze, place, chaser line-up (0-3, in release order), a speed share added
+  to every chaser, and an `intro` line shown under the level banner. Difficulty still scales on top.
+- 5 buildings x 8 floors (UPDATE_3 section C): Nakatomato Plaza 1-8, Le Doomas Manor 9-16, Freighter
+  Nostromop 17-24, The Incontinental 25-32, Tropic Blunder film set 33-40.
+- Ramp: L1 nobody chasing, no tools. Then one slow guard (2), box (3), vents (4), cart (5), horn (6),
+  crate (7), bookcases (9), the second guard (10), the drone (14), slime (17), coin floor (25), smoke
+  machines (33). Chaser speed share rises smoothly from -0.30 (L2) to -0.03 (L40).
+  `tests/unit/maze-mayhem/mazes.test.ts` pins this order.
+- The scene records a level as finished (`progress.recordFinished`) on `levelEnd`, except a solo run
+  losing its last life.
+
+## Story places and their tricks (UPDATE_2 section 2)
+
+| Place | Legend | Trick |
+|---|---|---|
+| `nakatomato` Nakatomato Plaza | `V` | Air vents: dead ends in pairs (reading order). Reach the middle of one, pop out of its partner facing out. Shut while a dangerous chaser is near the far end. Heroes only; crates never go in a vent. |
+| `doomas_manor` Le Doomas Manor | `S` | Bookcase doors (`secret` tile): heroes walk through, guards treat them as wall, never stamped. |
+| `nostromop` Freighter Nostromop | `~` | Slime floor: everyone on foot moves at `slimeSpeedMul` (0.55). The drone flies over it. |
+| `incontinental` The Incontinental | `$` | Gold coin floor: a hero standing on it cannot be hunted or caught. |
+| `tropic_blunder` Tropic Blunder | `M` | Smoke machines: walkable floor foggers, on/off in turns (`smokeOnTicks`/`smokeOffTicks`, staggered). Every tile within `SMOKE_RADIUS` steps is in the cloud. A hero in live smoke (`hidden`) cannot be hunted (guards and the drone lose sight), but a guard that walks into them still catches them. |
+
+Each trick appears only in its own place. The validator checks vents (even count, dead ends, at least
+`VENT_MIN_APART` tiles apart on foot), bookcases (between two paths), doors (in a wall line) and smoke
+machines (not on a pen or exit mouth, chaser hatch outside the cloud). Every floor is 29 x 15. The `vent` event (player, from, to) drives the crawl FX.
 
 ### Input
 
@@ -45,11 +80,11 @@ stop calling `step`.
 
 ## Coordinates
 
-- Field = 19 x 11 tiles of 48 px = **912 x 528** sim px. Sim px = logical px. Draw it at the integer
-  screen offset **(24, 6)** (centred on 960 x 540). There is no free band for the HUD: put HUD badges
-  over the outer wall ring (it is never walkable, except the exit tile) and keep them clear of the exit.
-- Every `x, y` in state is a **centre**. Tile index `i = r * maze.cols + c`. `centre(c) = c * 48 + 24`,
-  `tileOf(px) = floor(px / 48)`.
+- Field = 29 x 15 tiles of 32 px = **928 x 480** sim px. Sim px = logical px. Drawn at the screen offset
+  **(16, 30)**: the player badges sit in the 30 px band above, the progress bar and level name in the
+  band below. Voice subtitles sit on the bottom wall ring (`subtitleBottom`).
+- Every `x, y` in state is a **centre**. Tile index `i = r * maze.cols + c`. `centre(c) = c * 32 + 16`,
+  `tileOf(px) = floor(px / 32)`.
 - Heroes and ground guards are always on a lane centre line. Draw them at `Math.round(x, y)`.
 
 ## State (`MazeState`)
@@ -57,13 +92,14 @@ stop calling `step`.
 | Field | Notes |
 |---|---|
 | `mode` | `'solo'` or `'versus'` |
+| `levelId`, `ladderNo`, `ladderTotal` | ladder id (`maze_12`), 1-based ladder number, 40 (null / 0 / 0 for test mazes) |
 | `phase` | `ready` (countdown, `phaseTicks`) → `play` → `intermission` (cards, `phaseTicks`) → next `ready` … → `over` |
 | `level`, `levelCount`, `levelTick`, `tick` | 0-based level, ticks this level (play only), ticks this match |
 | `maze` | `MazeGrid` (see below). A new object every level |
 | `stamps[i]` | owner of the boot print on tile `i`, `-1` = none. Draw prints in player colour **and** shape |
 | `tilesLeft`, `tilesTotal` | progress bar. Tiles under crates do not count until uncovered |
 | `heroes[]` | `HeroState` per sim player |
-| `chasers[]` | always 3: `[0]` Bulldog, `[1]` Ambusher, `[2]` Hawk-Eye |
+| `chasers[]` | the level's line-up from the ladder, 0-3, in release order (`id` says who). Test mazes: all 3 |
 | `crates[]` | `{ id, c, r, fromC, fromR, slideTicks }`. Lerp from `from` to `c,r` while `slideTicks > 0` (`crateSlideTicks` = 10) |
 | `pickups[]` | `{ id, kind: 'box'|'horn', c, r, present, respawnTicks }` |
 | `carts[]` | donut carts `{ id, c, r, full, refillTicks }`. Draw empty carts differently |
@@ -75,11 +111,12 @@ stop calling `step`.
 
 ### `MazeGrid`
 
-`tiles[i]` is `'wall' | 'path' | 'pen' | 'exit'`. `penOwner[i]` = player 0-3 on pen tiles. `pens[p]` and
+`tiles[i]` is `'wall' | 'path' | 'pen' | 'exit' | 'secret'`. `ventPair[i]`, `slow[i]`, `safe[i]` and
+the `vents` / `secrets` lists hold the story tricks (see above). `penOwner[i]` = player 0-3 on pen tiles. `pens[p]` and
 `penMouths[p]` (the path tile outside) exist for all 4 players; draw pens of empty seats closed.
 `exit` is on the border, `exitMouth` is the path next to it. `chaserSpawn` is a normal path tile (draw a
 small hatch/doghouse decal). `boxes`, `horns`, `carts`, `crates` are the start positions; live
-positions are in state. `theme` (`jungle`/`ruins`/`snow`), `name`, `tier` 1-5 for the level card.
+positions are in state. `theme` (one of the five buildings), `name`, `tier` 1-5 (ladder stars) for the level card.
 
 ### `HeroState`
 
@@ -145,7 +182,7 @@ Harmless modes (no capture): `waiting`, `lured`, `eating`, `scared`. Draw them c
 
 ## Rules in short (and choices where the doc is silent)
 
-- **Movement:** 150 px/s. A turn pressed up to 8 ticks early is remembered; a late turn within 14 px of
+- **Movement:** 120 px/s. A turn pressed up to 8 ticks early is remembered; a late turn within 9 px of
   a junction is nudged onto the new lane. Reverse is instant; letting go stops.
 - **Stamps:** first hero onto a path tile owns it. Pens, exit and tiles under crates are not stamped.
 - **Pens:** only the owner may enter; chasers never enter; heroes on their pen are untouchable.
@@ -154,7 +191,7 @@ Harmless modes (no capture): `waiting`, `lured`, `eating`, `scared`. Draw them c
   `guardSightTiles` of walking distance, never U-turn mid-corridor, and hunt in bursts with breaks
   (`guardChaseTicks`/`guardBreakTicks`). Hawk-Eye hovers, then locks the target's tile and sweeps there in
   a straight line over walls and crates.
-- **Difficulty:** guard speed 85/95/103 % of the hero (doc), plus per difficulty: guard sight range,
+- **Difficulty:** guard speed 85/95/103 % of the hero (doc) plus the ladder level's speed share, plus per difficulty: guard sight range,
   hunt/break rhythm, drone hover time (2 / 1.5 / 1 s) and, on Hard only, drone lead-aim (it locks onto
   the tile 2 ahead of a moving hero, never past a wall). Each later level adds 2 % speed to every
   chaser (max 4 steps). The bot soak test asserts Easy < Normal < Hard on captures and solo losses.
@@ -190,4 +227,6 @@ the exit once it opens. Memory lives in a `WeakMap` keyed by the maze object, so
 ## Tests
 
 `tests/unit/maze-mayhem/`: movement, stamping, chasers, tools, crates, flow (gate, exit, cards, match,
-placements, determinism), maze validator, bot soak with difficulty stats (`--silent=false` prints them).
+placements, determinism, start level, solo run), maze validator for all 40 mazes and the ladder ramp,
+story tricks (`signatures`), frozen generator output (`gen`), art table (`art`), bot soak with
+difficulty stats and a soak over all 40 ladder levels (`--silent=false` prints them).

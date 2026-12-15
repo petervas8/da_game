@@ -17,6 +17,8 @@ export const SceneKeys = {
   Lobby: 'Lobby',
   CharacterSelect: 'CharacterSelect',
   MatchSettings: 'MatchSettings',
+  /** Rules card shown before the first level of a match. */
+  Rules: 'Rules',
   Results: 'Results',
   TournamentSetup: 'TournamentSetup',
   NextUp: 'NextUp',
@@ -38,6 +40,7 @@ export const MENU_SCENE_KEYS: readonly string[] = [
   SceneKeys.Lobby,
   SceneKeys.CharacterSelect,
   SceneKeys.MatchSettings,
+  SceneKeys.Rules,
   SceneKeys.Results,
   SceneKeys.TournamentSetup,
   SceneKeys.NextUp,

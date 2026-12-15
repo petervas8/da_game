@@ -1,0 +1,116 @@
+{
+  "mode": "sprite",
+  "output": "env/volcano_lair/props.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "rows": [
+    {
+      "path": "props/volcano_lair.png",
+      "chroma": "magenta",
+      "size": [
+        72,
+        64
+      ],
+      "boxes": [
+        [
+          649,
+          41,
+          978,
+          335
+        ]
+      ],
+      "names": [
+        "cat_chair"
+      ]
+    },
+    {
+      "path": "props/volcano_lair.png",
+      "chroma": "magenta",
+      "size": [
+        96,
+        112
+      ],
+      "boxes": [
+        [
+          985,
+          8,
+          1254,
+          337
+        ]
+      ],
+      "names": [
+        "shark_tank"
+      ]
+    },
+    {
+      "path": "props/volcano_lair.png",
+      "chroma": "magenta",
+      "size": [
+        96,
+        112
+      ],
+      "boxes": [
+        [
+          1298,
+          19,
+          1591,
+          337
+        ]
+      ],
+      "names": [
+        "rocket_silo"
+      ]
+    },
+    {
+      "path": "props/volcano_lair.png",
+      "chroma": "magenta",
+      "size": [
+        48,
+        48
+      ],
+      "boxes": [
+        [
+          340,
+          653,
+          633,
+          926
+        ],
+        [
+          45,
+          670,
+          290,
+          914
+        ],
+        [
+          1319,
+          672,
+          1576,
+          918
+        ]
+      ],
+      "names": [
+        "laser_grid",
+        "lava_crack",
+        "conveyor_right"
+      ]
+    },
+    {
+      "path": "props/volcano_lair.png",
+      "chroma": "magenta",
+      "size": [
+        72,
+        60
+      ],
+      "boxes": [
+        [
+          644,
+          655,
+          971,
+          925
+        ]
+      ],
+      "names": [
+        "roulette"
+      ]
+    }
+  ]
+}

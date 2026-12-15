@@ -1,0 +1,6 @@
+{
+  "mini_of": "mm_cart_full_nakatomato",
+  "output": "games/maze-mayhem/cart_full_nakatomato_mini.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "scale": 0.666667
+}

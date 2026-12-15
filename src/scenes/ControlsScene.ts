@@ -11,8 +11,11 @@ import { header, pulse } from './menu/widgets';
 import { SceneKeys } from './sceneKeys';
 
 const SCHEMES: KeyboardScheme[] = ['kb1', 'kb2'];
-const ROWS: ButtonId[] = ['up', 'down', 'left', 'right', 'a', 'b', 'x', 'y', 'l', 'r', 'start', 'select'];
+const ROWS: ButtonId[] = ['up', 'down', 'left', 'right', 'a', 'b', 'x', 'y', 'l', 'r', 'l2', 'r2', 'start', 'select'];
 const COLS = [468, 634, 800];
+// 14 rows must fit the 374 px panel, so the stride is 23 (it was 27 for 12 rows). Glyphs are 17 px tall.
+const ROW_Y = 110;
+const STRIDE = 23;
 
 export class ControlsScene extends MenuScene {
   private row = 4;
@@ -58,8 +61,8 @@ export class ControlsScene extends MenuScene {
     table.add(ui.text(this, 100, 77, t('controls.actions'), 'title', { color: PAL.focus }));
     const keys = SCHEMES.map(s => input.getBindings(s));
     ROWS.forEach((button, i) => {
-      const y = 110 + i * 27;
-      if (i % 2 === 0) table.add(this.add.rectangle(480, y + 9, 810, 26, PAL.ink, 0.54));
+      const y = ROW_Y + i * STRIDE;
+      if (i % 2 === 0) table.add(this.add.rectangle(480, y + 9, 810, STRIDE - 1, PAL.ink, 0.54));
       table.add(ui.text(this, 100, y - 3, t(`controls.action.${button}`), 'title'));
       const glyph = makeGlyph(this, 0, y, glyphSpec(pad, button));
       glyph.x = COLS[0] - Math.round(glyph.width / 2);
@@ -80,10 +83,10 @@ export class ControlsScene extends MenuScene {
 
   private refresh(): void {
     const x = COLS[this.col + 1];
-    const y = 106 + this.row * 27;
+    const y = ROW_Y - 3 + this.row * STRIDE;
     this.frame.clear();
-    strokeCutRect(this.frame, x - 70, y, 140, 25, 4, PAL.focus, 2);
-    this.marker.setPosition(x - 80, y + 12);
+    strokeCutRect(this.frame, x - 70, y, 140, STRIDE - 2, 4, PAL.focus, 2);
+    this.marker.setPosition(x - 80, y + 10);
     const button = t(`button.${ROWS[this.row]}`);
     const capture = this.mode === 'capture';
     this.prompt.setText(capture ? t('controls.press_key', { button }) :

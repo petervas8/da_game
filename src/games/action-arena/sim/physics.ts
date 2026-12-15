@@ -59,6 +59,21 @@ export function overlapsSolid(platforms: readonly PlatformState[], x: number, y:
   return false;
 }
 
+/**
+ * Nearest x at or beside `x` (searching outward, `prefer` side first) where the body is clear of every
+ * solid, or null. Used when a body can be set down inside a solid by something other than walking, for
+ * example a wide fighter held next to a narrow grabber that stands at a wall.
+ */
+export function clearSpotX(platforms: readonly PlatformState[], x: number, y: number, w: number, h: number, prefer: -1 | 1): number | null {
+  for (let d = 0; d <= 60; d += 2) {
+    for (const side of [prefer, -prefer] as const) {
+      const nx = x + d * side;
+      if (!overlapsSolid(platforms, nx, y, w, h)) return nx;
+    }
+  }
+  return null;
+}
+
 function sweepX(platforms: readonly PlatformState[], x: number, y: number, w: number, h: number, dx: number, opts: MoveOpts,
   out: { x: number; y: number; wall: -1 | 0 | 1; popped: boolean; floor: number }): void {
   let nx = x + dx;

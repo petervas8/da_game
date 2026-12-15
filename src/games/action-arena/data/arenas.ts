@@ -1,9 +1,12 @@
 /**
  * Arena layouts as data (GAME_DESIGN 6.5). 960x540 view; blast zones lie outside the frame.
- * Five arenas: rooftop (blimp), temple (rolling boulder, crumbling ledges), jungle (swinging log over
- * a rope bridge), server (moving lift, laser sweep) and wedding (swinging chandeliers, cork volley).
+ * Nine arenas: rooftop (blimp), temple (rolling boulder, crumbling ledges), jungle (swinging log over
+ * a rope bridge), server (moving lift, laser sweep) and wedding (swinging chandeliers, cork volley),
+ * plus four story places (UPDATE_2 section 2): doomas_manor (stairs, dumbwaiter lift, a charging goat),
+ * nostromop (loader cage that rides sideways, steam jets), incontinental (two winch chandeliers, a gold
+ * coin shower) and thunderdump (a war-rig flatbed that drives across, a concert truck that barrels through).
  * The format also covers moving lifts (`motion.path`), swinging platforms (`motion.swing`), laser
- * sweeps (`hazard.kind 'mover'`), swinging logs ('swing') and cork volleys ('volley').
+ * sweeps (`hazard.kind 'mover'`), swinging logs ('swing'), cork volleys ('volley') and steam jets ('jet').
  */
 import type { ArenaDef } from '../sim/types';
 
@@ -150,12 +153,139 @@ export const WEDDING: ArenaDef = {
   },
 };
 
+export const DOOMAS_MANOR: ArenaDef = {
+  id: 'doomas_manor',
+  name: 'Le Doomas Manor',
+  envKey: 'doomas_manor',
+  platforms: [
+    { id: 'hall', kind: 'solid', x: 50, y: 420, w: 860, h: 140, sprite: 'arena_doomas_manor_floor' },
+    // Two grand staircases climb from the walls. The dumbwaiter between them rides up to the chandelier.
+    { id: 'stairL1', kind: 'thin', x: 60, y: 350, w: 150, h: 10, sprite: 'arena_doomas_manor_step' },
+    { id: 'stairL2', kind: 'thin', x: 200, y: 280, w: 150, h: 10, sprite: 'arena_doomas_manor_step' },
+    { id: 'stairR1', kind: 'thin', x: 750, y: 350, w: 150, h: 10, sprite: 'arena_doomas_manor_step' },
+    { id: 'stairR2', kind: 'thin', x: 610, y: 280, w: 150, h: 10, sprite: 'arena_doomas_manor_step' },
+    {
+      id: 'dumbwaiter', kind: 'thin', x: 430, y: 350, w: 100, h: 12, sprite: 'arena_doomas_manor_lift',
+      motion: { kind: 'path', points: [{ x: 0, y: 0 }, { x: 0, y: -120 }], period: 480 },
+    },
+    { id: 'chandelier', kind: 'thin', x: 420, y: 170, w: 120, h: 12, sprite: 'arena_doomas_manor_chandelier' },
+  ],
+  blast: BLAST,
+  spawns: [{ x: 160, y: 420 }, { x: 800, y: 420 }, { x: 320, y: 420 }, { x: 640, y: 420 }],
+  respawns: [{ x: 300, y: 150 }, { x: 660, y: 150 }, { x: 480, y: 100 }],
+  itemZone: { minX: 110, maxX: 850, y: 30 },
+  hazard: {
+    // The family goat bursts out of a servants' door at floor level and charges across the hall.
+    // The staircases are out of its way: hop up a step.
+    kind: 'roller', id: 'goat', interval: [60 * 14, 60 * 20], warn: 100, maxTicks: 420,
+    w: 40, h: 34, spawns: [{ x: 76, y: 420, vx: 3.8 }, { x: 884, y: 420, vx: -3.8 }],
+    hit: { damage: 11, kbBase: 44, kbGrowth: 50, angle: 45, dir: 'facing', hitstop: 5 },
+    sprite: 'arena_hazard_goat',
+  },
+};
+
+export const NOSTROMOP: ArenaDef = {
+  id: 'nostromop',
+  name: 'Freighter Nostromop',
+  envKey: 'nostromop',
+  platforms: [
+    { id: 'deck', kind: 'solid', x: 60, y: 430, w: 840, h: 150, sprite: 'arena_nostromop_floor' },
+    { id: 'rackL', kind: 'solid', x: 60, y: 330, w: 40, h: 100, sprite: 'arena_nostromop_rack' },
+    { id: 'rackR', kind: 'solid', x: 860, y: 330, w: 40, h: 100, sprite: 'arena_nostromop_rack' },
+    { id: 'shelfL', kind: 'thin', x: 130, y: 300, w: 140, h: 10, sprite: 'arena_nostromop_shelf' },
+    { id: 'shelfR', kind: 'thin', x: 690, y: 300, w: 140, h: 10, sprite: 'arena_nostromop_shelf' },
+    { id: 'shelfTop', kind: 'thin', x: 410, y: 220, w: 140, h: 10, sprite: 'arena_nostromop_shelf' },
+    {
+      // The power loader's cargo cage rides across the bay and carries whoever stands on it.
+      id: 'loader', kind: 'thin', x: 250, y: 350, w: 100, h: 12, sprite: 'arena_nostromop_lift',
+      motion: { kind: 'path', points: [{ x: 0, y: 0 }, { x: 360, y: 0 }], period: 600 },
+    },
+  ],
+  blast: BLAST,
+  spawns: [{ x: 260, y: 430 }, { x: 700, y: 430 }, { x: 360, y: 430 }, { x: 600, y: 430 }],
+  respawns: [{ x: 300, y: 160 }, { x: 660, y: 160 }, { x: 480, y: 120 }],
+  itemZone: { minX: 140, maxX: 820, y: 30 },
+  hazard: {
+    // A steam pipe bursts under one of three floor grilles. The grille glows first, then the jet
+    // shoots up for about a second and a half. The shelves and the loader's upper path stay clear.
+    kind: 'jet', id: 'steam', interval: [60 * 11, 60 * 17], warn: 100, duration: 90,
+    w: 40, h: 120, vents: [{ x: 170, y: 430 }, { x: 480, y: 430 }, { x: 790, y: 430 }],
+    hit: { damage: 9, kbBase: 46, kbGrowth: 42, angle: 80, dir: 'position', rehit: 30, hitstop: 4 },
+    sprite: 'arena_hazard_steam',
+  },
+};
+
+export const INCONTINENTAL: ArenaDef = {
+  id: 'incontinental',
+  name: 'The Incontinental Hotel',
+  envKey: 'incontinental',
+  platforms: [
+    { id: 'lobby', kind: 'solid', x: 50, y: 420, w: 860, h: 140, sprite: 'arena_incontinental_floor' },
+    { id: 'stageL', kind: 'thin', x: 60, y: 330, w: 150, h: 10, sprite: 'arena_incontinental_stage' },
+    { id: 'stageR', kind: 'thin', x: 750, y: 330, w: 150, h: 10, sprite: 'arena_incontinental_stage' },
+    { id: 'stageTop', kind: 'thin', x: 405, y: 225, w: 150, h: 10, sprite: 'arena_incontinental_stage' },
+    // Two chandeliers hang on winches and trade places: one rises while the other sinks.
+    {
+      id: 'winchL', kind: 'thin', x: 240, y: 350, w: 120, h: 12, sprite: 'arena_incontinental_chandelier',
+      motion: { kind: 'path', points: [{ x: 0, y: 0 }, { x: 0, y: -80 }], period: 360 },
+    },
+    {
+      id: 'winchR', kind: 'thin', x: 600, y: 270, w: 120, h: 12, sprite: 'arena_incontinental_chandelier',
+      motion: { kind: 'path', points: [{ x: 0, y: 0 }, { x: 0, y: 80 }], period: 360 },
+    },
+  ],
+  blast: BLAST,
+  spawns: [{ x: 160, y: 420 }, { x: 800, y: 420 }, { x: 320, y: 420 }, { x: 640, y: 420 }],
+  respawns: [{ x: 300, y: 150 }, { x: 660, y: 150 }, { x: 480, y: 110 }],
+  itemZone: { minX: 110, maxX: 850, y: 30 },
+  hazard: {
+    // Gold coin shower: the coin counter overflows. Coins rain down from a corner of the ceiling in
+    // a fan toward the middle. Slow, but they come in a crowd, so find a gap.
+    kind: 'volley', id: 'coins', interval: [60 * 13, 60 * 19], warn: 90, duration: 300,
+    origins: [{ x: 40, y: 50 }, { x: 920, y: 50 }], count: 10, speed: 5, angles: [-52, -16],
+    w: 14, h: 14, gravity: 0.12,
+    hit: { damage: 6, kbBase: 34, kbGrowth: 36, angle: 55, hitstop: 3 }, sprite: 'arena_hazard_coin',
+  },
+};
+
+export const THUNDERDUMP: ArenaDef = {
+  id: 'thunderdump',
+  name: 'Thunderdump Scrapyard',
+  envKey: 'thunderdump',
+  platforms: [
+    { id: 'rig', kind: 'solid', x: 130, y: 420, w: 700, h: 160, sprite: 'arena_thunderdump_roof' },
+    { id: 'ledgeL', kind: 'thin', x: 170, y: 290, w: 150, h: 10, sprite: 'arena_thunderdump_ledge' },
+    { id: 'ledgeR', kind: 'thin', x: 640, y: 290, w: 150, h: 10, sprite: 'arena_thunderdump_ledge' },
+    {
+      // A trailer flatbed drives back and forth over the deck and carries whoever stands on it.
+      id: 'trailer', kind: 'thin', x: 140, y: 360, w: 150, h: 10, sprite: 'arena_thunderdump_ledge',
+      motion: { kind: 'path', points: [{ x: 0, y: 0 }, { x: 520, y: 0 }], period: 720 },
+    },
+  ],
+  blast: BLAST,
+  spawns: [{ x: 220, y: 420 }, { x: 740, y: 420 }, { x: 360, y: 420 }, { x: 600, y: 420 }],
+  respawns: [{ x: 300, y: 150 }, { x: 660, y: 150 }, { x: 480, y: 120 }],
+  itemZone: { minX: 170, maxX: 790, y: 30 },
+  hazard: {
+    // The guitar-flame concert truck barrels across the deck at floor height with a long warning.
+    // Its roof is below the ledges: jump up.
+    kind: 'mover', id: 'truck', interval: [60 * 16, 60 * 23], warn: 120, duration: 300,
+    w: 112, h: 90, from: { x: -130, y: 374 }, to: { x: 1090, y: 374 }, mirror: true,
+    hit: { damage: 13, kbBase: 52, kbGrowth: 55, angle: 45, dir: 'position', rehit: 40, hitstop: 5 },
+    sprite: 'arena_hazard_truck',
+  },
+};
+
 export const ARENAS: Readonly<Record<string, ArenaDef>> = {
   rooftop: ROOFTOP,
   temple: TEMPLE,
   jungle: JUNGLE,
   server: SERVER,
   wedding: WEDDING,
+  doomas_manor: DOOMAS_MANOR,
+  nostromop: NOSTROMOP,
+  incontinental: INCONTINENTAL,
+  thunderdump: THUNDERDUMP,
 };
 
 export const ARENA_IDS: readonly string[] = Object.keys(ARENAS);

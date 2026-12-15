@@ -1,0 +1,139 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/mz2_doomas_manor_furn.png",
+  "prompt_file": "art_src/prompts/mz2_kits.md",
+  "rows": [
+    {
+      "path": "props/mz2_doomas_manor.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          72,
+          68,
+          262,
+          287
+        ],
+        [
+          351,
+          43,
+          591,
+          284
+        ],
+        [
+          688,
+          48,
+          877,
+          279
+        ],
+        [
+          975,
+          61,
+          1206,
+          284
+        ]
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "names": [
+        "barrel",
+        "cake",
+        "candles",
+        "trophy"
+      ]
+    },
+    {
+      "path": "props/mz2_doomas_manor.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          67,
+          339,
+          269,
+          601
+        ],
+        [
+          357,
+          342,
+          584,
+          602
+        ],
+        [
+          697,
+          330,
+          867,
+          602
+        ],
+        [
+          969,
+          395,
+          1217,
+          570
+        ]
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "names": [
+        "stove",
+        "armchair",
+        "clock",
+        "trunk"
+      ]
+    },
+    {
+      "path": "props/mz2_doomas_manor.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          25,
+          681,
+          289,
+          894
+        ],
+        [
+          316,
+          704,
+          621,
+          889
+        ],
+        [
+          639,
+          681,
+          927,
+          880
+        ]
+      ],
+      "size": [
+        64,
+        32
+      ],
+      "names": [
+        "piano",
+        "banquet",
+        "books"
+      ]
+    },
+    {
+      "path": "props/mz2_doomas_manor.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          994,
+          635,
+          1188,
+          917
+        ]
+      ],
+      "size": [
+        32,
+        64
+      ],
+      "names": [
+        "bed"
+      ]
+    }
+  ]
+}

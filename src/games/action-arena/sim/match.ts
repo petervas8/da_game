@@ -5,6 +5,7 @@ import {
 } from './constants';
 import { clamp, type Ctx, centreY, inPlay } from './ctx';
 import { endMove, leaveGround, releaseGrab, setAct } from './fighter';
+import { finishInterrupted } from './finisher';
 import { dropItem } from './items';
 import { STATUS_KINDS, type FighterState, type KoDir } from './types';
 
@@ -22,6 +23,10 @@ export function alive(ctx: Ctx): FighterState[] {
 export function koFighter(ctx: Ctx, v: FighterState, dir: KoDir | null): void {
   const s = ctx.state;
   if (!inPlay(v) || v.eliminated) return;
+  if (s.phase === 'finish' && (v.index === s.finish.winner || v.index === s.finish.victim)) {
+    finishInterrupted(ctx);
+    return;
+  }
   const b = s.stage.blast;
   const cy = centreY(ctx, v);
   const outside = cy < b.y || cy > b.y + b.h || v.x < b.x || v.x > b.x + b.w;
@@ -109,11 +114,14 @@ export function respawn(ctx: Ctx, f: FighterState): void {
   f.hitstun = 0;
   f.comboCount = 0;
   f.stunChain = 0;
-  f.jumpsLeft = ctx.kits[f.index].stats.airJumps;
+  f.jumpsLeft = ctx.kits[f.index].stats.airJumps + ctx.kits[f.index].mods.extraAirJumps;
   f.recUsed = false;
   f.airDodgeUsed = false;
   f.airOnceUsed.length = 0;
   f.lastHitBy = -1;
+  f.juggle = 0;
+  f.juggleLock = false;
+  f.crouching = false;
   f.blink = true;
   ctx.events.push({ type: 'respawn', player: f.index, x: f.x, y: f.y });
 }
@@ -148,6 +156,8 @@ export function endMatch(ctx: Ctx, winner: number, reason: 'last-standing' | 'ti
   s.endReason = reason;
   ctx.events.push({ type: 'matchEnd', winner, reason });
   if (winner >= 0) ctx.events.push({ type: 'voice', player: winner, event: 'victory' });
+  const w = s.fighters[winner];
+  if (w && s.settings.mode === 'deathmatch' && w.hp >= w.maxHp) ctx.events.push({ type: 'noScratch', player: winner });
 }
 
 /** Ends the match when one (or no) fighter is left. Returns true if over. */

@@ -1,0 +1,6 @@
+{
+  "mini_of": "cc_obs_incontinental",
+  "output": "games/chaos-crew/obs_incontinental_mini.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "scale": 0.666667
+}

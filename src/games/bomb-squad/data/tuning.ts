@@ -25,6 +25,8 @@ export const TUNING = {
   stickThreshold: 0.35,
   /** Mud slows heroes to this factor. */
   mudFactor: 0.7,
+  /** Conveyor belt drift in px per tick (0.6 = 36 px/s: noticeable, never faster than walking). */
+  beltSpeed: 0.6,
 
   // --- bombs ---
   startBombs: 1,
@@ -45,6 +47,13 @@ export const TUNING = {
   powerupWeights: { bomb: 30, range: 30, speed: 15, kick: 12, shield: 13 } as Record<string, number>,
   /** Share of soft blocks that hide a power-up, by the "powerups" setting. */
   powerupRates: { low: 0.2, normal: 0.35, high: 0.5 } as Record<string, number>,
+  /** Lava crack: ticks between eruptions, warning glow length, first eruption (+ per ring of distance). */
+  lavaCycle: 420,
+  lavaWarn: 75,
+  lavaFirst: 330,
+  lavaStagger: 40,
+  /** Explosive drum blast range (it goes off when its crate-like body finishes crumbling). */
+  drumRange: 2,
   /** Soft block density on eligible floor. */
   softDensity: 0.75,
   shieldTicks: 20 * 60,

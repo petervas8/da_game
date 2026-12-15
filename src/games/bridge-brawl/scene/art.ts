@@ -405,6 +405,26 @@ function bumper(p: Paint, frame: 0 | 1 | 2): void {
   p.px(5, 6, 0xffffff);
 }
 
+// ---- security drone ------------------------------------------------------------------------------
+
+/** 24x24 round drone: dark hull, red eye, two rotor blades that swap between frames 0 and 1. */
+function drone(p: Paint, frame: 0 | 1 | 2): void {
+  const hull = frame === 2 ? 0xffffff : 0x625565;
+  const m = ellipseMask(20, 16);
+  p.mask(m, hull, INK, 2, 6);
+  p.rect(5, 9, 14, 2, frame === 2 ? 0xc7dcd0 : 0x9babb2);
+  // eye
+  p.rect(10, 12, 4, 4, INK);
+  p.rect(11, 13, 2, 2, frame === 2 ? 0xffffff : 0xe83b3b);
+  // rotors
+  const blade = frame === 0 ? [[0, 4, 9], [15, 4, 9]] : [[1, 3, 7], [16, 3, 7]];
+  for (const [x, y, w] of blade) {
+    p.rect(x, y, w, 2, INK);
+    p.rect(x + 1, y, w - 2, 1, 0xc7dcd0);
+  }
+  p.rect(11, 4, 2, 3, INK);
+}
+
 // ---- small FX and HUD ----------------------------------------------------------------------------
 
 function sparkle(p: Paint, f: number): void {
@@ -550,10 +570,20 @@ function ropePost(p: Paint): void {
   p.rect(1, 0, 2, 1, COL.wood[3]);
 }
 
+/** Which of the three hand-drawn strip looks a story map borrows while its painted atlas is missing. */
+const STYLE: Record<ArenaId, 'canyon' | 'rooftop' | 'mansion'> = {
+  canyon: 'canyon', rooftop: 'rooftop', mansion: 'mansion',
+  nakatomato: 'rooftop', nostromop: 'rooftop', volcano_lair: 'canyon', thunderdump: 'canyon',
+};
+
 const ARENA_SURF: Record<ArenaId, { top: number; light: number; base: number; dark: number; spot: number }> = {
   canyon: { top: 0xfbb954, light: 0xe6904e, base: 0xcd683d, dark: 0x9e4539, spot: 0x7a3045 },
   rooftop: { top: 0xc7dcd0, light: 0x9babb2, base: 0x7f708a, dark: 0x625565, spot: 0x3e3546 },
   mansion: { top: 0xffffff, light: 0xc7dcd0, base: 0x9babb2, dark: 0x7f708a, spot: 0xf9c22b },
+  nakatomato: { top: 0xc7dcd0, light: 0x9babb2, base: 0x7f708a, dark: 0x625565, spot: 0xe83b3b },
+  nostromop: { top: 0xc7dcd0, light: 0x8ff8e2, base: 0x625565, dark: 0x3e3546, spot: 0xf9c22b },
+  volcano_lair: { top: 0xfbb954, light: 0xe6904e, base: 0x7a3045, dark: 0x45293f, spot: 0xe83b3b },
+  thunderdump: { top: 0xfbb954, light: 0xe6904e, base: 0xcd683d, dark: 0x9e4539, spot: 0x7a3045 },
 };
 
 function ledge(p: Paint, a: ArenaId): void {
@@ -563,9 +593,9 @@ function ledge(p: Paint, a: ArenaId): void {
   p.rect(0, 1, 36, 2, s.light);
   p.rect(0, 1, 36, 1, s.top);
   p.rect(0, 7, 36, 1, s.dark);
-  if (a === 'canyon') {
+  if (STYLE[a] === 'canyon') {
     for (const [x, y] of [[5, 4], [14, 5], [22, 4], [30, 5], [9, 6], [26, 6]] as const) p.px(x, y, s.dark);
-  } else if (a === 'rooftop') {
+  } else if (STYLE[a] === 'rooftop') {
     for (let x = 0; x < 36; x += 12) p.rect(x, 3, 1, 4, s.dark);
     p.rect(0, 5, 36, 1, s.dark);
   } else {
@@ -576,14 +606,14 @@ function ledge(p: Paint, a: ArenaId): void {
 
 function ledgeEnd(p: Paint, a: ArenaId): void {
   const s = ARENA_SURF[a];
-  if (a === 'canyon') {
+  if (STYLE[a] === 'canyon') {
     // wooden anchor post with rope
     p.rect(3, 0, 6, 16, INK);
     p.rect(4, 1, 4, 15, COL.wood[2]);
     p.rect(4, 1, 1, 15, COL.wood[3]);
     p.rect(7, 1, 1, 15, COL.wood[1]);
     p.rect(2, 5, 8, 2, COL.lime[0]);
-  } else if (a === 'rooftop') {
+  } else if (STYLE[a] === 'rooftop') {
     // steel pole with a warning light
     p.rect(4, 3, 4, 13, INK);
     p.rect(5, 4, 2, 12, s.light);
@@ -602,7 +632,7 @@ function ledgeEnd(p: Paint, a: ArenaId): void {
 
 function rock(p: Paint, a: ArenaId): void {
   const s = ARENA_SURF[a];
-  if (a === 'canyon') {
+  if (STYLE[a] === 'canyon') {
     const m = emptyMask(48, 24);
     for (let y = 0; y < 24; y++) for (let x = 0; x < 48; x++) m[y][x] = !(y < 3 && (x < 3 || x > 44)) && !(y < 1 && (x < 5 || x > 42));
     p.mask(m, s.base, INK);
@@ -610,7 +640,7 @@ function rock(p: Paint, a: ArenaId): void {
     for (const y of [8, 14, 19]) p.rect(1, y, 46, 1, s.dark);
     for (const [x, y, w] of [[6, 5, 8], [24, 11, 12], [10, 16, 6], [34, 5, 6]] as const) p.rect(x, y, w, 1, s.light);
     p.rect(40, 3, 7, 21, s.dark);
-  } else if (a === 'rooftop') {
+  } else if (STYLE[a] === 'rooftop') {
     // AC unit with a fan grille and a small neon sign
     p.rect(0, 0, 48, 24, INK);
     p.rect(1, 1, 46, 22, s.base);
@@ -775,7 +805,10 @@ export function codeFrames(): FrameDef[] {
   add('strip_rope_post', 4, 20, ropePost);
   add('strip_trophy_0', 32, 32, (p) => trophy(p, 0));
   add('strip_trophy_1', 32, 32, (p) => trophy(p, 1));
-  for (const a of ['canyon', 'rooftop', 'mansion'] as const) {
+  add('drone_0', 24, 24, (p) => drone(p, 0));
+  add('drone_1', 24, 24, (p) => drone(p, 1));
+  add('drone_hit', 24, 24, (p) => drone(p, 2));
+  for (const a of ['canyon', 'rooftop', 'mansion', 'nakatomato', 'nostromop', 'volcano_lair', 'thunderdump'] as const) {
     add(`strip_${a}_ledge`, 36, 8, (p) => ledge(p, a));
     add(`strip_${a}_ledge_end`, 12, 16, (p) => ledgeEnd(p, a));
     add(`strip_${a}_rock`, 48, 24, (p) => rock(p, a));

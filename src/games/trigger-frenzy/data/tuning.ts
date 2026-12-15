@@ -133,17 +133,25 @@ export const TUNING = {
   },
 
   /**
-   * Solo medals: [bronze, silver, gold] level totals for ONE player. From soak runs: bronze is about the
-   * level-1 bot, silver a level-2 bot, gold a level-3 bot. Revisit after human playtests.
+   * Solo medals per ladder level: [bronze, silver, gold] level totals for ONE player. From soak runs (8 seeds,
+   * normal): bronze is about the level-1 bot, silver a level-2 bot, gold a level-3 bot. Revisit after human playtests.
    */
   medals: [
-    [900, 1500, 1950],
-    [900, 1700, 2200],
-    [950, 1900, 2650],
-    [1000, 1950, 2550],
-    [1050, 2200, 3000],
-    [1100, 2200, 2900],
-    [1200, 2400, 3300],
+    [900, 950, 1050],
+    [1050, 1200, 1250],
+    [600, 1050, 1150],
+    [700, 1200, 1300],
+    [1300, 1900, 2150],
+    [1050, 2200, 2400],
+    [1150, 2150, 2500],
+    [1200, 2200, 2500],
+    [1050, 2450, 2950],
+    [900, 2300, 2900],
+    [1250, 2900, 3300],
+    [1100, 2750, 3250],
+    [1250, 2550, 3250],
+    [1150, 2700, 3650],
+    [1300, 2950, 3400],
   ] as readonly (readonly [number, number, number])[],
 } as const;
 

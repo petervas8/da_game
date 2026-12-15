@@ -7,7 +7,9 @@ async function shot(page: Page, name: string): Promise<void> {
   await page.locator('canvas').screenshot({ path: `test-results/screens/trigger_${name}.png` });
 }
 
-async function start(page: Page, solo: boolean): Promise<string[]> {
+interface StartOpts { startLevel?: number; theme?: string; levels?: number }
+
+async function start(page: Page, solo: boolean, opts: StartOpts = {}): Promise<string[]> {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(String(e)));
   page.on('console', m => {
@@ -19,7 +21,7 @@ async function start(page: Page, solo: boolean): Promise<string[]> {
   await page.routeWebSocket(/\/\?token=/, () => {});
   await page.goto('/?fast=1&mute=1&seed=1&dev=1');
   await page.waitForFunction(() => (window as any).__AA__?.scene() === 'DevLauncher');
-  await page.evaluate(human => {
+  await page.evaluate(([human, o]) => {
     const aa = (window as any).__AA__;
     if (human) {
       (window as any).__pad = aa.input.addVirtualDevice('virt0');
@@ -27,10 +29,17 @@ async function start(page: Page, solo: boolean): Promise<string[]> {
     } else {
       for (const level of [2, 1, 2, 1]) aa.session.addBot(level);
     }
-    aa.flow.launch('trigger-frenzy', { levels: 3, difficulty: 'normal', theme: human ? 'random' : 'studio' });
-  }, solo);
+    const settings: Record<string, string | number> = { levels: o.levels ?? 3, difficulty: 'normal', theme: o.theme ?? 'level' };
+    if (o.startLevel) settings.startLevel = o.startLevel;
+    aa.flow.launch('trigger-frenzy', settings);
+  }, [solo, opts] as const);
   await page.waitForFunction(key => (window as any).__AA__.game.scene.getScene(key)?.phase === 'playing', KEY);
   return errors;
+}
+
+const REVIEW = 'art_src/review/u2/trigger-frenzy';
+async function review(page: Page, name: string): Promise<void> {
+  await page.locator('canvas').screenshot({ path: `${REVIEW}/${name}.png` });
 }
 
 type Moment = 'calm' | 'crew' | 'bandit' | 'peak' | 'card' | 'final' | 'play' | 'solo' | 'skip';
@@ -72,7 +81,7 @@ async function advance(page: Page, moment: Moment) {
     // Hold this frame while Playwright takes the screenshot.
     sc.sys.sceneUpdate = () => {};
     if (!reached()) throw Error(`Missed ${moment} at level ${s.levelIndex + 1}, ${s.phase}, tick ${s.tick}`);
-    return { level: s.levelIndex, cards: s.cards, tick: s.tick };
+    return { level: s.levelIndex, cards: s.cards, tick: s.tick, ladder: s.ladderLevel };
   }, { key: KEY, moment });
 }
 
@@ -104,7 +113,7 @@ async function finish(page: Page, count: number) {
 
 test('four CPU seats play three levels, reach results and rematch', async ({ page }) => {
   test.setTimeout(180_000);
-  const errors = await start(page, false);
+  const errors = await start(page, false, { startLevel: 8 });
   await advance(page, 'calm');
   await shot(page, 'calm');
   await advance(page, 'crew');
@@ -191,3 +200,59 @@ test('one virtual pad aims, fires, skips a card and finishes a solo match', asyn
   await finish(page, 1);
   expect(errors).toEqual([]);
 });
+
+test('a match that starts at a late level plays the ladder numbers, saves progress and finishes', async ({ page }) => {
+  test.setTimeout(180_000);
+  const errors = await start(page, false, { startLevel: 13 });
+  const first = await advance(page, 'play');
+  expect(first.ladder).toBe(13);
+  await advance(page, 'peak');
+  await review(page, 'l13_city_peak');
+  const last = await advance(page, 'final');
+  expect(last.cards.map(c => c[0].level)).toEqual([13, 14, 15]);
+  await review(page, 'l15_final_card');
+  await resume(page);
+  await page.waitForFunction(() => (window as any).__AA__.flow.step === 'results');
+  const saved = await page.evaluate(() => localStorage.getItem('action-arcade.progress.v1') ?? '');
+  expect(saved).toContain('tf_13');
+  expect(errors).toEqual([]);
+});
+
+test('level 1 is targets only and ends when the targets are popped', async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await start(page, false, { startLevel: 1, levels: 1 });
+  await advance(page, 'calm');
+  await review(page, 'l01_studio_intro');
+  const seen = await page.evaluate(key => {
+    const sc = (window as any).__AA__.game.scene.getScene(key);
+    sc.sys.sceneUpdate = sc.update;
+    const kinds = new Set<string>();
+    const s: TriggerState = sc.sim.state;
+    let i = 0;
+    for (; i < 9000 && s.phase !== 'clear' && s.phase !== 'over'; i++) {
+      for (const p of s.players) { const f = sc.botInput(p.index, 3); void f; }
+      sc.sys.step(performance.now(), 1000 / 60);
+      for (const t of s.things) kinds.add(t.kind);
+      if (s.bandits.length > 0) kinds.add('bandit');
+    }
+    sc.sys.sceneUpdate = () => {};
+    return { kinds: [...kinds], reason: s.endReason, done: s.goalDone, goal: s.goal, ticks: i };
+  }, KEY);
+  expect(seen.kinds).not.toContain('friendly');
+  expect(seen.kinds).not.toContain('bandit');
+  expect(seen.kinds).not.toContain('drone');
+  expect(seen.goal).toBeGreaterThanOrEqual(12);
+  expect(seen.reason === 'cleared' || seen.reason === 'timeout').toBe(true);
+  expect(errors).toEqual([]);
+});
+
+// One screenshot per story map and for the last level, to look at (art may still be a placeholder).
+for (const [id, level] of [['nakatomato', 4], ['doomas_manor', 7], ['volcano_lair', 9], ['thunderdump', 11], ['thunderdump', 15]] as const) {
+  test(`map ${id} (level ${level}) draws without errors`, async ({ page }) => {
+    test.setTimeout(90_000);
+    const errors = await start(page, false, { startLevel: level, levels: 1 });
+    await advance(page, 'peak');
+    await review(page, `l${String(level).padStart(2, '0')}_${id}_play`);
+    expect(errors).toEqual([]);
+  });
+}

@@ -71,7 +71,7 @@ describe('bot soak', () => {
     for (let s = 0; s < 6; s++) {
       const r = runBotMatch({
         kits: [KIT_IDS[s], KIT_IDS[(s + 2) % KIT_IDS.length]], levels: [2, 2], seed: 300 + s, checks: true,
-        settings: { arena: arenaAt(s + 1), items: 'low', hazards: true, lives: 5, timeLimit: 120 },
+        settings: { mode: 'knockout', arena: arenaAt(s + 1), items: 'low', hazards: true, lives: 5, timeLimit: 120 },
         // force a tie one tick before time-up
         onTick: (sim) => {
           if (sim.state.timeLeft !== 1) return;

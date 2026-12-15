@@ -1,8 +1,11 @@
 import { SIM_DT, neutralInput } from '@/core/contracts';
 import type { GameSim, InputFrame, Placement, SettingValue } from '@/core/contracts';
 import { Rng } from '@/core/rng';
+import { levelsToPlay, startLevelFrom } from '@/core/progress/ladder';
+import { BRIDGE_LADDER } from '../data/ladder';
+import { LAYOUTS } from '../data/layouts';
 import { TUNING } from '../data/tuning';
-import type { ArenaSetting } from '../data/types';
+import type { ArenaSetting, LayoutPick } from '../data/types';
 import { ARENA_IDS } from '../data/types';
 import { BRICK_CHARS, expandLayout, pickLayouts, reachableCells } from '../data/validate';
 import {
@@ -17,6 +20,8 @@ import type { Box, SweepHit } from './geometry';
 import type {
   Ball,
   BridgeEvent,
+  Drone,
+  Mover,
   BridgeSettings,
   BridgeState,
   Brick,
@@ -68,13 +73,15 @@ export function resolveBridgeSettings(raw: Record<string, SettingValue>): Bridge
   };
   const arenaRaw = raw.arena;
   const arena: ArenaSetting =
-    typeof arenaRaw === 'string' && (arenaRaw === 'random' || (ARENA_IDS as readonly string[]).includes(arenaRaw))
+    typeof arenaRaw === 'string' &&
+    (arenaRaw === 'random' || arenaRaw === 'by_level' || (ARENA_IDS as readonly string[]).includes(arenaRaw))
       ? (arenaRaw as ArenaSetting)
-      : 'random';
+      : 'by_level';
   return {
     levels: num(raw.levels, T.levels.min, T.levels.max, T.levels.default),
     steps: num(raw.steps, T.steps.min, T.steps.max, T.steps.default),
     arena,
+    startLevel: startLevelFrom(raw, BRIDGE_LADDER.length),
   };
 }
 
@@ -95,13 +102,15 @@ export function countPlanks(state: BridgeState): number {
   return n;
 }
 
-function makePaddle(side: number): Paddle {
+function makePaddle(side: number, wide = false): Paddle {
+  const baseH = wide ? T.paddle.wideH : T.paddle.h;
   return {
     x: side === 0 ? T.paddle.leftX : T.paddle.rightX,
     y: T.paddle.startY,
     vy: 0,
     w: T.paddle.w,
-    h: T.paddle.h,
+    h: baseH,
+    baseH,
     wideTimer: 0,
     dashTimer: 0,
     dashCooldown: 0,
@@ -110,7 +119,7 @@ function makePaddle(side: number): Paddle {
   };
 }
 
-function makePlayer(side: number, runningTotal = 0, trophies = 0): PlayerState {
+function makePlayer(side: number, runningTotal = 0, trophies = 0, wide = false): PlayerState {
   return {
     steps: 0,
     blockPoints: 0,
@@ -120,7 +129,7 @@ function makePlayer(side: number, runningTotal = 0, trophies = 0): PlayerState {
     bricksBroken: 0,
     planksBroken: 0,
     twinTimer: 0,
-    paddle: makePaddle(side),
+    paddle: makePaddle(side, wide),
     runningTotal,
     trophies,
   };
@@ -144,8 +153,14 @@ function brickPoints(type: BrickType): number {
 }
 
 interface Cand extends SweepHit {
-  kind: 'wall' | 'brick' | 'paddle' | 'bumper';
+  kind: 'wall' | 'brick' | 'paddle' | 'bumper' | 'drone';
   idx: number;
+}
+
+/** Triangle wave -1..1 with period `period` ticks (exact, no trig: the sim stays bit-exact). */
+function tri(tick: number, period: number, phase: number): number {
+  const u = (((tick / period + phase) % 1) + 1) % 1;
+  return u < 0.5 ? -1 + 4 * u : 3 - 4 * u;
 }
 
 const TOP_WALL: Box = { l: -1000, t: -1000, r: 2000, b: T.field.top };
@@ -164,7 +179,19 @@ export function createBridgeSim(config: {
   // a lone seat with a CPU rival and heats (3-4 players) run duels one after another.
   const settings = resolveBridgeSettings(config.settings);
   const rng = new Rng(config.seed);
-  const picks = pickLayouts(settings.arena, settings.levels, rng);
+  // By level: the ladder decides (start level + how many levels in a row, clamped at the end of the
+  // ladder). Any other arena keeps the old behaviour: layouts of that arena, seeded order.
+  let picks: LayoutPick[];
+  if (settings.arena === 'by_level') {
+    const plan = levelsToPlay(BRIDGE_LADDER, settings.startLevel, settings.levels);
+    picks = plan.map((l) => {
+      const row = BRIDGE_LADDER.find((q) => q.id === l.id)!;
+      const layout = LAYOUTS.find((q) => q.id === row.layout)!;
+      return { layout, flipV: false, remix: 0, ladderId: row.id, wideShields: row.wideShields };
+    });
+  } else {
+    picks = pickLayouts(settings.arena, settings.levels, rng);
+  }
 
   let events: BridgeEvent[] = [];
   const emit = (e: BridgeEvent) => { events.push(e); };
@@ -179,15 +206,20 @@ export function createBridgeSim(config: {
     phase: 'playing',
     phaseTimer: 0,
     level: 0,
-    levels: settings.levels,
+    levels: picks.length,
     stepsToTrophy: settings.steps,
     arena: 'canyon',
     layoutId: '',
     layoutName: '',
+    ladderId: '',
+    ladderNumber: 0,
+    ladderTotal: 0,
     bricks: [],
     cols: COLS,
     rows: ROWS,
     bumpers: [],
+    drones: [],
+    movers: [],
     players: [makePlayer(0), makePlayer(1)],
     balls: [],
     blasts: [],
@@ -206,6 +238,9 @@ export function createBridgeSim(config: {
     state.arena = lay.arena;
     state.layoutId = lay.id;
     state.layoutName = lay.name;
+    state.ladderId = pick.ladderId ?? '';
+    state.ladderNumber = pick.ladderId ? BRIDGE_LADDER.findIndex((q) => q.id === pick.ladderId) + 1 : 0;
+    state.ladderTotal = pick.ladderId ? BRIDGE_LADDER.length : 0;
     state.bricks = new Array<Brick | null>(COLS * ROWS).fill(null);
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
@@ -220,9 +255,16 @@ export function createBridgeSim(config: {
       x: b.x, y: b.y, r: T.bumper.radius, baseY: b.y, amp: b.amp, period: b.period, phase: b.phase,
     }));
     updateBumpers(0);
+    state.drones = lay.drones.map((d): Drone => ({
+      x: d.x, y: d.y, r: T.drone.radius, baseX: d.x, baseY: d.y, ampX: d.ampX, ampY: d.ampY,
+      periodX: d.periodX, periodY: d.periodY, phase: d.phase,
+    }));
+    updateDrones(0);
+    state.movers = lay.movers.map((m): Mover => ({ ...m, timer: 0 }));
+    const wide = pick.wideShields === true;
     state.players = [
-      makePlayer(0, state.players[0].runningTotal, state.players[0].trophies),
-      makePlayer(1, state.players[1].runningTotal, state.players[1].trophies),
+      makePlayer(0, state.players[0].runningTotal, state.players[0].trophies, wide),
+      makePlayer(1, state.players[1].runningTotal, state.players[1].trophies, wide),
     ];
     state.blasts = [];
     state.balls = [];
@@ -238,6 +280,7 @@ export function createBridgeSim(config: {
     pendingWinner = null;
     emit({
       type: 'level_start', level, levels: state.levels, arena: lay.arena, layoutId: lay.id, name: lay.name,
+      ladderId: state.ladderId, ladderNumber: state.ladderNumber,
     });
   }
 
@@ -268,6 +311,42 @@ export function createBridgeSim(config: {
     }
   }
 
+  function updateDrones(levelTick: number): void {
+    for (const d of state.drones) {
+      d.x = d.baseX + d.ampX * tri(levelTick, d.periodX, d.phase);
+      d.y = d.baseY + d.ampY * tri(levelTick, d.periodY, d.phase + 0.25);
+    }
+  }
+
+  /** True when a live ball is in or next to a band: the band waits so it never squeezes a ball. */
+  function ballNearBand(m: Mover): boolean {
+    const l = cellBox(m.c0, m.row).l - R - 2;
+    const r = cellBox(m.c1, m.row).r + R + 2;
+    const t = cellBox(m.c0, m.row).t - R - 2;
+    const b = cellBox(m.c0, m.row).b + R + 2;
+    for (const ball of state.balls) {
+      if (ball.mode !== 'live') continue;
+      if (ball.x >= l && ball.x <= r && ball.y >= t && ball.y <= b) return true;
+    }
+    return false;
+  }
+
+  /** Slide every due band one cell (bricks wrap round inside the band). */
+  function shiftMovers(): void {
+    for (const m of state.movers) {
+      m.timer++;
+      if (m.timer < m.every) continue;
+      if (m.timer < m.every + T.moverMaxWait && ballNearBand(m)) continue;
+      m.timer = 0;
+      const base = m.row * COLS;
+      const band: (Brick | null)[] = [];
+      for (let c = m.c0; c <= m.c1; c++) band.push(state.bricks[base + c]);
+      const n = band.length;
+      for (let i = 0; i < n; i++) state.bricks[base + m.c0 + ((i + m.dir + n) % n)] = band[i];
+      emit({ type: 'row_shift', row: m.row, c0: m.c0, c1: m.c1, dir: m.dir });
+    }
+  }
+
   // ------------------------------------------------------------------ paddles
 
   function updatePaddleVelocity(side: number, input: InputFrame): void {
@@ -292,7 +371,7 @@ export function createBridgeSim(config: {
       const a = (braking ? T.paddle.brake : T.paddle.accel) * SIM_DT;
       pad.vy += clamp(target - pad.vy, -a, a);
     }
-    pad.h = pad.wideTimer > 0 ? T.paddle.wideH : T.paddle.h;
+    pad.h = pad.wideTimer > 0 ? T.paddle.wideH : pad.baseH;
   }
 
   // ------------------------------------------------------------------ ball movement
@@ -393,6 +472,20 @@ export function createBridgeSim(config: {
         emit({ type: 'bumper_hit', ball: b.id, owner: b.owner, x: b.x, y: b.y, bumper: i });
       }
     }
+    // Drones (they move through bricks, so a ball can end up in a drone between ticks)
+    for (let i = 0; i < state.drones.length; i++) {
+      const dr = state.drones[i];
+      const po = pushOutCircleCircle(b.x, b.y, R, dr.x, dr.y, dr.r);
+      if (po) {
+        b.x = po.x;
+        b.y = po.y;
+        const r = reflect(b.vx, b.vy, po.nx, po.ny);
+        b.vx = r.vx;
+        b.vy = r.vy;
+        normalizeBall(b);
+        emit({ type: 'drone_hit', ball: b.id, owner: b.owner, x: b.x, y: b.y, drone: i });
+      }
+    }
     // Bricks (only after a plank respawn or a ball-ball shove put a ball into one)
     const c0 = Math.max(0, Math.floor((b.x - R - GX0) / CW));
     const c1 = Math.min(COLS - 1, Math.floor((b.x + R - GX0) / CW));
@@ -438,6 +531,11 @@ export function createBridgeSim(config: {
         h = sweepCircleCircle(b.x, b.y, dx, dy, R, bu.x, bu.y, bu.r);
         if (h) cands.push({ ...h, kind: 'bumper', idx: i });
       }
+      for (let i = 0; i < state.drones.length; i++) {
+        const dr = state.drones[i];
+        h = sweepCircleCircle(b.x, b.y, dx, dy, R, dr.x, dr.y, dr.r);
+        if (h) cands.push({ ...h, kind: 'drone', idx: i });
+      }
       const minX = Math.min(b.x, b.x + dx) - R;
       const maxX = Math.max(b.x, b.x + dx) + R;
       const minY = Math.min(b.y, b.y + dy) - R;
@@ -479,6 +577,11 @@ export function createBridgeSim(config: {
         b.vx = r.vx;
         b.vy = r.vy;
         emit({ type: 'bumper_hit', ball: b.id, owner: b.owner, x: b.x, y: b.y, bumper: best.idx });
+      } else if (best.kind === 'drone') {
+        const r = reflect(b.vx, b.vy, best.nx, best.ny);
+        b.vx = r.vx;
+        b.vy = r.vy;
+        emit({ type: 'drone_hit', ball: b.id, owner: b.owner, x: b.x, y: b.y, drone: best.idx });
       } else {
         const r = reflect(b.vx, b.vy, best.nx, best.ny);
         b.vx = r.vx;
@@ -801,6 +904,8 @@ export function createBridgeSim(config: {
 
     for (let s = 0; s < 2; s++) updatePaddleVelocity(s, inp(s));
     updateBumpers(state.levelTick);
+    updateDrones(state.levelTick);
+    shiftMovers();
 
     // Launch stuck balls (A, or automatically after a while).
     for (const b of state.balls) {
@@ -866,7 +971,7 @@ export function createBridgeSim(config: {
       if (pl.paddle.wideTimer > 0) {
         pl.paddle.wideTimer--;
         if (pl.paddle.wideTimer === 0) {
-          pl.paddle.h = T.paddle.h;
+          pl.paddle.h = pl.paddle.baseH;
           emit({ type: 'special_expired', player: s, kind: 'wide' });
         }
       }

@@ -1,0 +1,11 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/elevator_nakatomato.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "path": "props/nakatomato.png",
+  "chroma": "green",
+  "boxes": [
+    [39, 749, 322, 1054]
+  ],
+  "size": [48, 48]
+}

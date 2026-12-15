@@ -1,0 +1,6 @@
+{
+  "mini_of": "mm_cart_full_incontinental",
+  "output": "games/maze-mayhem/cart_full_incontinental_mini.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "scale": 0.666667
+}

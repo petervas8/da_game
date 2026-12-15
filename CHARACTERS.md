@@ -1,4 +1,4 @@
-# CHARACTERS.md — the 20 heroes
+# CHARACTERS.md — the 23 heroes
 
 All heroes are original parodies of action-movie *archetypes*. No actor likeness, no film costume, no
 film dialogue. Before any commercial release, a human must do an IP review of names and designs.
@@ -31,8 +31,16 @@ Ids are fixed. They are used for file names, atlas keys and voice folders.
 | 18 | `gran` | Gran Hellsing | Sweet Old Monster Hunter | monster hunter | L | 3 | sweet grandma with sudden menace |
 | 19 | `creditor` | The Creditor | Collects Across the Galaxy | alien trophy hunter | M | 3 | cold, clicking, corporate |
 | 20 | `major` | Major Malfunction | Some Assembly Required | drill sergeant veteran | M | 3 | shouting drill sergeant with glitches |
+| 21 | `smirk` | Smirk Lazarus | Never Drops Character | award-hoarding method actor lost in his war-film role | M | 3 | overwrought, theatrical, drifts between made-up accents mid-sentence |
+| 22 | `bossman` | Les Bossman | Head of Studio. Does Not Negotiate. | screaming movie-studio boss | H | 2 | rapid-fire shouting, bleeped threats, sudden joyful dance breaks |
+| 23 | `slayclaus` | Slay Claus | Naughty List Enforcer | burned-out Santa turned action hero | H | 3 | gruff, weary, a jolly "ho ho" that turns into menace |
 
 Weight: L light, M medium, H heavy. Speed 1-5. These only matter in Action Arena.
+
+Rows 21-23 were added in Update 3 (the film-set trio). They are our own parodies: no real names, no film
+costumes, no film dialogue, no actor likeness. Swear words in their lines are always shown as `#@!%`.
+**`smirk` never wears blackface or any disguise of another ethnicity, and nobody gets slurs.** The art
+review must check this by eye.
 
 ## Visual designs
 
@@ -60,6 +68,9 @@ Shared rules are in `ART_BIBLE.md` (2.5 heads tall, 96 px cell, ink outline, one
 | `gran` | Tiny granny, grey bun, round glasses, sweet smile. Purple dress, floral shawl, garlic necklace, fluffy slippers. | big handbag, knitting-needle crossbow | purple, floral pink, cream |
 | `creditor` | Tall alien, teal mottled skin, four small tusks, head tentacles tied back in a ponytail. Net armour, a business tie, wrist calculator. | briefcase, shoulder stapler cannon | teal, grey, red tie |
 | `major` | Stocky woman drill sergeant, wide-brim campaign hat, whistle, one twitching eye. Olive uniform with medals. Left arm is a chunky, sparking robot arm with a red light. | the robot arm | olive, brass, grey metal |
+| `smirk` | Lean man in an over-the-top war-movie costume: torn camo shirt with the sleeves ripped off, a bandolier of rubber prop bullets, dented helmet with a "STAR" name strip, a big glued-on moustache half peeling off, tragic-actor eyebrows, a script rolled in his belt. His own fair skin; nothing that suggests another ethnicity. | golden acting-award statuette (a golden theatre mask on a plinth) | olive, cream, gold |
+| `bossman` | Stocky bald man, thick black glasses, very hairy forearms and chest showing through an open dress shirt, gold chains, big gold watch, pleated brown slacks, hairy hands. A cartoon type, not any actor's face. | huge old brick mobile phone with a long antenna; stacks of cash | tan, brown, gold, black |
+| `slayclaus` | Big burly Santa: torn red coat with dirty fur trim, fingerless gloves, a black eye, messy white beard, belt with a candy-cane holster, a sack. A cartoon type, not any actor's face. | huge sledgehammer with a candy-stripe handle ("The Naughty Stick") | red, white, black, candy stripes |
 
 Each hero has 3 alternative palettes (costume hue swaps) for duplicate picks.
 
@@ -106,7 +117,12 @@ Tags tell the engine which move template is used:
 | `gran` | **Handbag of Holding** | **Knitting Needles** - crossbow bolts `proj` | **Rocking Chair** - rides it forward `dash` | **Bat Lift** - bats carry her up `rec` | **Garlic Bomb** - lobbed stink cloud `arc` `trap` |
 | `creditor` | **Final Notice** (briefcase uppercut) | **Stapler Cannon** - laser dots, then a fast shot `proj` | **Repo Net** - roots the target `proj` | **Cloak Leap** - invisible jump `rec` | **Compound Interest** - beacon whose blast grows over time `trap` |
 | `major` | **Attitude Adjustment** (robot punch) | **Give Me Twenty!** - whistle shout wave `cone` | **Rocket Fist** - arm flies out and returns `boom` | **Malfunction** - arm helicopters her up `rec` | **Field Strip** - arm pound, small quake `slam` |
+| `smirk` | **Take Two** (prop-explosion spin) | **Golden Statuette** - thrown on a short arc `proj` | **Slow-Mo Dive** - long dramatic pause, then a dive `dash` | **Stunt Wire** - swings to the nearest ledge `rec` | **Stay in Character** - counter, long whiff `counter` |
+| `bossman` | **Dance Break** (long two-sided spin) | **Speakerphone Scream** - short shove that silences specials `cone` | **Cash Stack** - lobbed, bursts into bills `arc` | **Helicopter Call** - rotor blast, hauled up `rec` | **You're Fired** - armoured charge, command grab `grab` `armor` |
+| `slayclaus` | **The Naughty Stick** (tall overhead smash) | **Lump of Coal** - short arc, sets foes smouldering `proj` | **Sleigh Dash** - run of small hits, bell finisher `dash` | **Reindeer Lift** - leap, then a slow glide `rec` | **Chimney Drop** - ground pound, soot waves `slam` |
 
+The idea "sack pull gives a random gift item" (Slay Claus) was dropped: it needs hero-specific engine code, and
+kits are data only (AGENTS rule 5). The sack is a costume prop. Take Two is a plain two-sided hitbox, not a spawned object.
 Balance rules (details in `GAME_DESIGN.md`):
 
 - Every strong move has a clear wind-up pose (`special_0`) of at least 14 ticks, or a visible warning.

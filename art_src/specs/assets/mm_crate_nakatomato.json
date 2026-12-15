@@ -1,0 +1,11 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/crate_nakatomato.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "path": "props/nakatomato.png",
+  "chroma": "green",
+  "boxes": [
+    [769, 59, 1040, 324]
+  ],
+  "size": [48, 48]
+}

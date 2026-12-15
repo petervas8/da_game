@@ -2,9 +2,31 @@ import { bfs, centre, dirBetween, tileOf } from './maze';
 import type { CartState, ChaserState, HeroState } from './types';
 import { guardPass, type World } from './world';
 
-/** Respawn timers for pickups and carts, crate slide animation. Runs once per play tick. */
+/** True while tile i lies in the cloud of a smoke machine that is fogging right now. */
+export function inSmoke(w: World, i: number): boolean {
+  const k = w.s.maze.smokeZone[i];
+  return k >= 0 && w.s.smokeOn[k] === true;
+}
+
+/** Smoke machine k at level tick n: on for smokeOnTicks, then off for smokeOffTicks, staggered by k. */
+export function smokeMachineOn(t: World['t'], k: number, n: number): boolean {
+  const period = t.smokeOnTicks + t.smokeOffTicks;
+  return (n + period - ((k * t.smokeStaggerTicks) % period)) % period < t.smokeOnTicks;
+}
+
+/** Respawn timers for pickups and carts, crate slide animation, smoke machines. Runs once per play tick. */
 export function tickObjects(w: World): void {
   const s = w.s;
+  for (let k = 0; k < s.smokeOn.length; k++) {
+    const on = smokeMachineOn(w.t, k, s.levelTick);
+    if (on === s.smokeOn[k]) continue;
+    s.smokeOn[k] = on;
+    w.emit({ type: 'smoke', machine: k, on });
+  }
+  if (s.smokeOn.length > 0) {
+    const g = s.maze;
+    for (const h of s.heroes) h.hidden = h.status === 'active' && inSmoke(w, tileOf(h.y) * g.cols + tileOf(h.x));
+  }
   for (const cr of s.crates) if (cr.slideTicks > 0) cr.slideTicks--;
   for (const p of s.pickups) {
     if (!p.present && p.respawnTicks > 0 && --p.respawnTicks === 0) {
@@ -111,7 +133,8 @@ export function contacts(w: World): void {
   const s = w.s;
   const t = w.t;
   for (const h of s.heroes) {
-    if (h.status !== 'active' || h.inPen) continue;
+    // Pens and coin floor are safe ground.
+    if (h.status !== 'active' || h.inPen || h.safe) continue;
     for (const ch of s.chasers) {
       if (!isDangerous(ch)) continue;
       const d2 = (h.x - ch.x) ** 2 + (h.y - ch.y) ** 2;
@@ -155,6 +178,9 @@ export function capture(w: World, h: HeroState, ch: ChaserState): void {
   h.bufDir = null;
   h.disguiseTicks = 0;
   h.inPen = true;
+  h.safe = false;
+  h.hidden = false;
+  h.ventLock = -1;
   h.captures++;
   h.totalCaptures++;
   if (s.lives !== null) s.lives = Math.max(0, s.lives - 1);

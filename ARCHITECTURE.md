@@ -105,10 +105,10 @@ export interface VirtualDevice {
 }
 ```
 
-Defaults: `kb1` = WASD move, `F` a, `G` x, `H` y, `R` b, `Q` l, `E` r, `Escape` start, `Tab` select.
-`kb2` = arrows move, `K` a, `L` x, `Semicolon` y, `O` b, `I` l, `P` r, `Enter` start, `Backspace` select.
+Defaults: `kb1` = WASD move, `F` a, `G` x, `H` y, `R` b, `Q` l, `E` r, `Z` l2, `X` r2, `Escape` start, `Tab` select.
+`kb2` = arrows move, `K` a, `L` x, `Semicolon` y, `O` b, `I` l, `P` r, `Comma` l2, `Period` r2, `Enter` start, `Backspace` select.
 Numpad 1/2/3/0 are extra kb2 bindings for a/x/y/b. Gamepads use the standard mapping (A0 B1 X2 Y3 LB4
-RB5 Select8 Start9, d-pad 12-15, left stick axes 0/1, right stick 2/3) with a best-effort fallback.
+RB5 LT6 RT7 (triggers count from 0.35) Select8 Start9, d-pad 12-15, left stick axes 0/1, right stick 2/3) with a best-effort fallback.
 Stick dead zone 0.25 (radial, rescaled). Digital direction threshold 0.5. Menu repeat: 350 ms, then 120 ms.
 
 One physical device controls at most one seat. `window.__AA__` (dev and test builds) exposes

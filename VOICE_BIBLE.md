@@ -9,6 +9,8 @@ Voices are a big part of the charm. Each hero should be known from one bark with
 
 - **Tone:** Saturday-morning action movie. Loud, warm, silly. Never mean.
 - **Family-friendly:** no swearing (not even mild), no slurs, no sexual jokes, no jokes about real people.
+  **Update 3 exception:** the film-set heroes (`bossman`, `smirk`) may have a bleeped swear in the *text*, always
+  written `#@!%` and never a real word. PG-13 at most. No slurs, ever. See section 3 for how those lines are generated.
 - **Original only:** no film quotes, no close paraphrases of famous catchphrases, no real actor names or impressions.
   Heroes parody *archetypes*, not people. Accents are light flavour, never a mockery of a group.
 - **Short:** barks are 1-7 words, nothing over 12. They play over fast gameplay.
@@ -57,6 +59,10 @@ Example for `tuxinator/ko_1`: voice `Charon`, text `Your process has been termin
 Example with a line style, `gran/battlecry_1`: text `<growl> Granny's ANGRY now!`, style
 `Sweet, warm old grandmother, slightly frail and cosy. Medium-high pitch, kind, with sudden low menace. sudden deep menace`.
 
+**Bleeped words (`#@!%`).** The subtitle keeps `#@!%`. For the TTS request the writer swaps each `#@!%` for the word
+"beep" (so the model leaves a short gap); the post step then lays a 1 kHz censor bleep over that word. The engine plays
+no bleep of its own yet.
+
 Capital words (`NOT`, `ANGRY`) mean emphasis. `...` means a short pause. Make 3 takes per line, keep the best.
 
 ## 4. Audio post-processing
@@ -73,7 +79,7 @@ Keep effects light. The words must stay clear. If an effect hurts clarity, turn 
 
 ## 5. Speakers
 
-Every speaker below is also in `art_src/voice/lines.json`. The JSON wins if they ever disagree; both are generated from the same source, so they should not.
+Every speaker below except `smirk`, `bossman` and `slayclaus` (Update 3) is also in `art_src/voice/lines.json`. The JSON wins if they ever disagree for those 18. The three newer speakers are defined here and in `src/data/voices.ts` until the voice tool adds them to the JSON.
 
 ### John McPain (`mcpain`)
 
@@ -275,6 +281,36 @@ Every speaker below is also in `art_src/voice/lines.json`. The JSON wins if they
 - **Pronunciation:** "Atten-SHUN" = drill call for "attention". "Ma-ma-malfunction" is a written stutter, keep it.
 - **Post-processing:** pitch +0 semitones, tempo 1.0, effect `none`.
 
+### Smirk Lazarus (`smirk`)
+
+- **Voice candidates (audition in this order):** Algieba, Enceladus, Iapetus. Smooth gives the plummy actor's voice; Breathy for the tragic hush; Clear if the others blur.
+- **Style string:** "Overwrought, theatrical method actor, drifting between made-up accents mid-sentence. Medium-low pitch, dramatic pauses, deadly serious."
+- **Accent:** Invented. He drifts between vague stage accents inside one line (a stray "zey", a stray "ahoy"). None of them is a real place or group.
+- **Personality:** A method actor still in his war-film role long after the film wrapped. Collects awards, treats every fight as a scene, and is sure he is being filmed.
+- **Emotional range:** Always on stage. Pain is "that one was real". Defeat is a tragedy, victory is a wrap party. Quick, dry flashes of panic when the moustache slips.
+- **Pronunciation:** "Smirk" = SMURK. "Lazarus" = LAZ-uh-russ. "moustache" = muh-STASH.
+- **Post-processing:** pitch +0 semitones, tempo 0.98, effect `none`.
+
+### Les Bossman (`bossman`)
+
+- **Voice candidates (audition in this order):** Fenrir, Zephyr, Pulcherrima. Excitable is the rapid-fire shouting; Bright for the manic joy; Forward for the bullying.
+- **Style string:** "Rapid-fire shouting studio boss, loud and bullying, with sudden joyful bursts. Medium pitch, fast, every sentence an order."
+- **Accent:** Neutral American.
+- **Personality:** A screaming movie-studio boss who fires people mid-sentence and always has a phone in his hand. Cannot stay angry when the dance break starts.
+- **Emotional range:** Loud, louder, then a sudden happy yelp. Threats are bleeped (`#@!%`). Defeat is a lawsuit.
+- **Pronunciation:** "Bossman" = BOSS-man. "Les" = LESS.
+- **Post-processing:** pitch +1 semitones, tempo 1.08, effect `none`.
+
+### Slay Claus (`slayclaus`)
+
+- **Voice candidates (audition in this order):** Algenib, Umbriel, Orus. Gravelly gives the worn-out growl; Easy-going for the weary drawl; Firm for the menace.
+- **Style string:** "Gruff, weary, burned-out old man. Low pitch, slow, a jolly 'ho ho' that turns into quiet menace."
+- **Accent:** Neutral.
+- **Personality:** A burned-out Santa turned action hero. Tired of the sleigh and the elves, never tired of the list. Hits things because he does not know how the magic works.
+- **Emotional range:** Flat and weary. Jolly for one second, then cold. Wins sound like a bad Christmas shift ending.
+- **Pronunciation:** "Slay Claus" = SLAY KLAWZ.
+- **Post-processing:** pitch -2 semitones, tempo 0.96, effect `none`.
+
 ### Announcer (`announcer`)
 
 - **Voice candidates (audition in this order):** Fenrir, Puck, Sadachbia. Excitable is the classic big-ring energy; Upbeat and Lively as backups. Must not share a voice with a hero who is likely to speak at the same time; Fenrir is only a third-choice candidate for Maxine and Major.
@@ -287,7 +323,7 @@ Every speaker below is also in `art_src/voice/lines.json`. The JSON wins if they
 
 ## 6. Approved lines
 
-Generated from `art_src/voice/lines.json`. Total: **740** lines. A per-line style (if any) is added after the speaker style, see section 3.
+Generated from `art_src/voice/lines.json` (v1 heroes). The three Update 3 heroes (`smirk`, `bossman`, `slayclaus`) and their announcer name lines live in `src/data/voices.ts` and here until the voice tool syncs `lines.json`. Total: **842** lines. A per-line style (if any) is added after the speaker style, see section 3.
 
 ### John McPain (`mcpain`) - 33 lines
 
@@ -1049,7 +1085,121 @@ Generated from `art_src/voice/lines.json`. Total: **740** lines. A per-line styl
 | surprise | `surprise_1` | &lt;gasp&gt; Who moved my whistle?! | outraged |
 | cheer | `cheer_1` | &lt;cheer&gt; HOO-RAH! | victory shout |
 
-### Announcer (`announcer`) - 80 lines
+### Smirk Lazarus (`smirk`) - 33 lines
+
+| Event | Id | Text | Line style |
+|---|---|---|---|
+| select | `select_1` | I am the role. The role is me. |  |
+| select | `select_2` | Is this the scene? I will MAKE it the scene. |  |
+| select | `select_3` | Call me Smirk. Or, as zey say... destiny. |  |
+| intro | `intro_1` | Roll the cameras. I was born ready. Twice. |  |
+| intro | `intro_2` | My motivation? The golden trophy. |  |
+| intro | `intro_3` | I prepared for this role for... a whole day. |  |
+| attack | `attack_1` | For the ART! |  |
+| attack | `attack_2` | Take! Two! |  |
+| attack | `attack_3` | Method punch! |  |
+| special | `special_1` | Behold! The golden mask! |  |
+| special | `special_2` | Slow. Motion. Dive. | slow, breathy, dramatic |
+| special | `special_3` | Stay in character! |  |
+| victory | `victory_1` | That's a wrap. Hold your applause. |  |
+| victory | `victory_2` | Put it on the shelf with the others. |  |
+| victory | `victory_3` | A performance for the ages. Mine. |  |
+| hurt | `hurt_1` | Cut! Cut! That one was REAL! |  |
+| hurt | `hurt_2` | Where is my stunt double?! |  |
+| nearmiss | `nearmiss_1` | Close! Dramatically close! |  |
+| nearmiss | `nearmiss_2` | Careful! The moustache! |  |
+| ko | `ko_1` | And... scene. |  |
+| ko | `ko_2` | Exit, stage floor. |  |
+| defeat | `defeat_1` | I was robbed. Of the ending. |  |
+| defeat | `defeat_2` | Tragic. Beautifully tragic. |  |
+| pickup | `pickup_1` | A prop! For me? |  |
+| pickup | `pickup_2` | Props department, you spoil me. |  |
+| taunt | `taunt_1` | Is that your best take? |  |
+| taunt | `taunt_2` | I have seen better acting from a lamp. |  |
+| grunt | `grunt_1` | &lt;grunt&gt; Hrrrgh! So dramatic! | effortful, theatrical |
+| grunt | `grunt_2` | &lt;groan&gt; Ahh, the pain! The ART! | over-the-top agony |
+| laugh | `laugh_1` | Ha! &lt;laugh&gt; Oh, I am good. | theatrical, self-pleased |
+| battlecry | `battlecry_1` | &lt;shout&gt; And... ACTION! | full volume, heroic |
+| surprise | `surprise_1` | &lt;gasp&gt; That was not in the script! | outraged |
+| cheer | `cheer_1` | &lt;cheer&gt; A standing ovation! For me! | delighted |
+
+### Les Bossman (`bossman`) - 33 lines
+
+| Event | Id | Text | Line style |
+|---|---|---|---|
+| select | `select_1` | Get me my agent, my lawyer and a #@!% sandwich! |  |
+| select | `select_2` | I'm here! I'm loud! I'm on the phone! |  |
+| select | `select_3` | Who approved this hero? ME! Good! |  |
+| intro | `intro_1` | Everybody stop! I am making a decision! |  |
+| intro | `intro_2` | Cut the budget! Add explosions! |  |
+| intro | `intro_3` | Where's my phone? It's in my hand! Good! |  |
+| attack | `attack_1` | Fired! |  |
+| attack | `attack_2` | Take a memo! |  |
+| attack | `attack_3` | Not on my lot! |  |
+| special | `special_1` | Speakerphone! Hear THIS! |  |
+| special | `special_2` | Cash! Catch! Do not catch! |  |
+| special | `special_3` | You're fired! Out! Gone! |  |
+| victory | `victory_1` | Record box office! Mine! All mine! |  |
+| victory | `victory_2` | Dance break! Everybody dance! That's an order! |  |
+| victory | `victory_3` | I'm not in a good mood. I'm in a GREAT mood! |  |
+| hurt | `hurt_1` | Who touched the suit?! |  |
+| hurt | `hurt_2` | That's coming out of your #@!% salary! |  |
+| nearmiss | `nearmiss_1` | Watch the gold chains! |  |
+| nearmiss | `nearmiss_2` | Do you know who I am?! ME! |  |
+| ko | `ko_1` | You're off the project! |  |
+| ko | `ko_2` | Go home! Take a bonus! No bonus! |  |
+| defeat | `defeat_1` | I'll sue! I'll sue EVERYBODY! |  |
+| defeat | `defeat_2` | Get me a lawyer! Two lawyers! |  |
+| pickup | `pickup_1` | Cash! Lovely, lovely cash! |  |
+| pickup | `pickup_2` | Is it taxable? Who cares! |  |
+| taunt | `taunt_1` | You're fired. Also, you're promoted. Also, fired. |  |
+| taunt | `taunt_2` | My phone has more power than you! |  |
+| grunt | `grunt_1` | &lt;grunt&gt; Hrraah! Overtime! | effortful |
+| grunt | `grunt_2` | &lt;groan&gt; Ugh! Union break! | pained |
+| laugh | `laugh_1` | &lt;laugh&gt; Ha! Put it in the trailer! | loud, barking laugh |
+| battlecry | `battlecry_1` | &lt;shout&gt; This is MY set! | full volume |
+| surprise | `surprise_1` | &lt;gasp&gt; Who #@!% cut my scene?! | outraged |
+| cheer | `cheer_1` | &lt;cheer&gt; Jackpot! Jackpot! Dance break! | sudden joy |
+
+### Slay Claus (`slayclaus`) - 33 lines
+
+| Event | Id | Text | Line style |
+|---|---|---|---|
+| select | `select_1` | Ho ho... no. | flat and weary |
+| select | `select_2` | Another year. Another list. |  |
+| select | `select_3` | Don't ask about the elves. |  |
+| intro | `intro_1` | Checking the list. You are on it. |  |
+| intro | `intro_2` | Ho. Ho. Ho. Let us get this over with. |  |
+| intro | `intro_3` | I have not slept since December. Any December. |  |
+| attack | `attack_1` | Naughty! |  |
+| attack | `attack_2` | Coal for you! |  |
+| attack | `attack_3` | Down the chimney! |  |
+| special | `special_1` | Delivery! |  |
+| special | `special_2` | Sleigh time. |  |
+| special | `special_3` | Special delivery. No signature. |  |
+| victory | `victory_1` | You just made the list. Not the good one. |  |
+| victory | `victory_2` | Merry... whatever. |  |
+| victory | `victory_3` | Tell the elves I won. They will pretend to care. |  |
+| hurt | `hurt_1` | Ow! My back! Forty years of chimneys! |  |
+| hurt | `hurt_2` | Not the beard! |  |
+| nearmiss | `nearmiss_1` | Missed! Still got the reflexes. |  |
+| nearmiss | `nearmiss_2` | Watch the beard! |  |
+| ko | `ko_1` | Naughty. Very naughty. |  |
+| ko | `ko_2` | Sleep tight. Nobody's coming. |  |
+| defeat | `defeat_1` | I didn't want to deliver tonight anyway. |  |
+| defeat | `defeat_2` | Cancel Christmas. I am done. |  |
+| pickup | `pickup_1` | A gift? For me? Finally. |  |
+| pickup | `pickup_2` | Is it milk and cookies? Say yes. |  |
+| taunt | `taunt_1` | I don't know how the magic works. I just hit things. |  |
+| taunt | `taunt_2` | I know if you have been bad. You have. |  |
+| grunt | `grunt_1` | &lt;grunt&gt; Hnnng! | effortful |
+| grunt | `grunt_2` | &lt;groan&gt; Too old for this sleigh. | weary |
+| laugh | `laugh_1` | Ho ho ho. &lt;chuckle&gt; ...No. | a jolly laugh that sours halfway |
+| battlecry | `battlecry_1` | &lt;growl&gt; Ho. Ho. HO! | jolly turning to menace |
+| surprise | `surprise_1` | &lt;gasp&gt; Who touched my sleigh?! | outraged |
+| cheer | `cheer_1` | &lt;cheer&gt; Ho ho HOORAY! ...Tell nobody. | a rare burst of joy, then embarrassed |
+
+### Announcer (`announcer`) - 83 lines
 
 | Event | Id | Text | Line style |
 |---|---|---|---|
@@ -1123,6 +1273,9 @@ Generated from `art_src/voice/lines.json`. Total: **740** lines. A per-line styl
 | name_gran | `name_gran` | Gran... HELLSING! |  |
 | name_creditor | `name_creditor` | The... CREDITOR! |  |
 | name_major | `name_major` | Major... MALFUNCTION! |  |
+| name_smirk | `name_smirk` | Smirk... LAZARUS! |  |
+| name_bossman | `name_bossman` | Les... BOSSMAN! |  |
+| name_slayclaus | `name_slayclaus` | Slay... CLAUS! |  |
 | hype | `hype_1` | What a move! |  |
 | hype | `hype_2` | Unbelievable! |  |
 | hype | `hype_3` | The crowd goes wild! |  |

@@ -6,12 +6,13 @@
  */
 import * as Phaser from 'phaser';
 import { PLAYER_COLORS } from '@/core/contracts';
+import { popActor } from '@/core/fx';
 import { settings } from '@/core/settings';
 import { cssColor } from '@/core/ui/palette';
 import type { ArenaId } from '../data/arenas';
 import { TUNING } from '../data/tuning';
 import {
-  F_CENTER, F_DOWN, F_LEFT, F_RIGHT, F_UP, G_ICE, G_MUD, T_HARD, T_SOFT, T_STEEL,
+  F_CENTER, F_DOWN, F_LEFT, F_RIGHT, F_UP, G_BELT, G_ICE, G_LAVA, G_MUD, G_PAD, G_VENT, T_HARD, T_SOFT, T_STEEL,
   type BombState, type FlameTile, type PowerUpKind,
 } from '../sim';
 import { SPRITES, tilesKey } from '../assets';
@@ -58,7 +59,11 @@ export class Field {
   private readonly sdShadow: Phaser.GameObjects.Image;
   private readonly sdTarget: Phaser.GameObjects.Image;
   private readonly sdBlock: Phaser.GameObjects.Image;
+  /** Orange glow over each lava crack: grows in the last LAVA_WARN ticks before it erupts. */
+  private readonly lavaGlow = new Map<number, Phaser.GameObjects.Rectangle>();
   private arena: ArenaId = 'bunker';
+  private pillarFrame = 'pillar';
+  private drumFrame = '';
 
   constructor(private readonly scene: Phaser.Scene) {
     this.floor = scene.add.image(OX, OY, '__DEFAULT').setOrigin(0, 0).setDepth(10).setVisible(false);
@@ -77,6 +82,12 @@ export class Field {
   build(s: BombState, corners: readonly number[], seats: readonly number[]): void {
     this.arena = s.arena;
     const key = tilesKey(s.arena);
+    // Optional art: a missing frame falls back to the plain one (ART_STATUS.md lists which).
+    const has = (frame: string): boolean => this.scene.textures.exists(key) && this.scene.textures.get(key).has(frame);
+    const pick = (frame: string, fallback: string): string => (has(frame) ? frame : fallback);
+    this.pillarFrame = pick('tyre_wall', 'pillar');
+    if (s.arena !== 'thunderdump') this.pillarFrame = 'pillar';
+    this.drumFrame = has('oil_drum') ? 'oil_drum' : '';
     const tex = this.scene.textures.exists(FLOOR_KEY)
       ? (this.scene.textures.get(FLOOR_KEY) as Phaser.Textures.CanvasTexture)
       : this.scene.textures.createCanvas(FLOOR_KEY, COLS * TILE, ROWS * TILE)!;
@@ -92,8 +103,13 @@ export class Field {
       let frame = h < 0.72 ? 'floor_a' : h < 0.9 ? 'floor_b' : 'floor_c';
       if (g === G_ICE) frame = h < 0.5 ? 'ice_a' : 'ice_b';
       else if (g === G_MUD) frame = h < 0.5 ? 'mud_a' : 'mud_b';
+      else if (g === G_BELT) frame = pick(`conveyor_${s.flow[i] ?? 'right'}`, frame);
+      else if (g === G_LAVA) frame = pick('lava_crack', frame);
+      else if (g === G_VENT) frame = pick('vent', frame);
+      else if (g === G_PAD) frame = pick('elevator', frame);
       else if (spawn.has(i)) frame = 'floor_spawn';
-      tex.drawFrame(key, frame, tx * TILE, ty * TILE, false);
+      tex.drawFrame(key, has(frame) ? frame : 'floor_a', tx * TILE, ty * TILE, false);
+      if (g === G_VENT && s.flow[i]) this.ventArrow(ctx, tx * TILE, ty * TILE, s.flow[i]!);
       // soft contact shadow under a hard wall: walls stand up, floor lies down
       if (ty > 0 && s.tiles[i - COLS] === T_HARD && s.tiles[i] !== T_HARD) {
         ctx.fillStyle = cssColor(0x18141f, 0.28);
@@ -115,6 +131,12 @@ export class Field {
     });
     tex.refresh();
     this.floor.setTexture(FLOOR_KEY).setVisible(true);
+    for (const r of this.lavaGlow.values()) r.destroy();
+    this.lavaGlow.clear();
+    for (let i = 0; i < N; i++) {
+      if (s.lava[i] < 0) continue;
+      this.lavaGlow.set(i, this.scene.add.rectangle(tileX(i % COLS), tileY(Math.floor(i / COLS)), TILE - 4, TILE - 4, 0xff9a2c, 1).setAlpha(0).setDepth(12));
+    }
 
     this.blockFrame.fill('');
     this.flameFrame.fill('');
@@ -125,7 +147,10 @@ export class Field {
     for (const p of this.pads) p.destroy();
     this.pads.length = 0;
     for (const i of s.pads) {
-      this.pads.push(this.scene.add.image(tileX(i % COLS), tileY(Math.floor(i / COLS)), key, 'pad_0').setDepth(12));
+      const pad = this.scene.add.image(tileX(i % COLS), tileY(Math.floor(i / COLS)), key, 'pad_0').setDepth(12);
+      // two lift shafts: the second pair is tinted so you can tell which stop leads where
+      if (s.pads.indexOf(i) >= 2) pad.setTint(0xffa860);
+      this.pads.push(pad);
     }
     this.sdShadow.setVisible(false);
     this.sdTarget.setVisible(false);
@@ -142,7 +167,10 @@ export class Field {
       if (t === T_HARD) {
         const tx = i % COLS;
         const ty = Math.floor(i / COLS);
-        frame = tx === 0 || ty === 0 || tx === COLS - 1 || ty === ROWS - 1 ? 'wall_border' : 'pillar';
+        frame = tx === 0 || ty === 0 || tx === COLS - 1 || ty === ROWS - 1 ? 'wall_border' : this.pillarFrame;
+      } else if (t === T_SOFT && s.drum[i] && this.drumFrame) {
+        // a lit drum glows hot until it goes off
+        frame = s.burning[i] > 0 ? '*drum_hot' : '*drum';
       } else if (t === T_SOFT) {
         const b = s.burning[i];
         frame = b > 0 ? `crate_burn_${Math.min(3, Math.floor(((FLAME_TICKS - b) / FLAME_TICKS) * 4))}` : 'crate';
@@ -151,8 +179,11 @@ export class Field {
         this.blockFrame[i] = frame;
         const img = this.blocks[i];
         if (!frame) img.setVisible(false);
-        else if (frame === '*steel') img.setTexture(SPRITES, 'steel_block').setVisible(true);
-        else img.setTexture(key, frame).setVisible(true);
+        else if (frame === '*steel') img.clearTint().setTexture(SPRITES, 'steel_block').setVisible(true);
+        else if (frame === '*drum' || frame === '*drum_hot') {
+          img.setTexture(key, this.drumFrame).setVisible(true);
+          if (frame === '*drum_hot') img.setTint(0xffb066); else img.clearTint();
+        } else img.clearTint().setTexture(key, frame).setVisible(true);
       }
       // flames
       const fl = s.flame[i];
@@ -180,12 +211,32 @@ export class Field {
     for (const [i, v] of this.powers) this.animatePower(i, v, now, still);
     const padFrame = `pad_${still ? 0 : Math.floor(now / 110) % 4}`;
     for (const p of this.pads) p.setFrame(padFrame);
+    this.syncLava(s, now, still);
     this.syncSuddenDeath(s, now, still);
     for (let k = this.flashes.length - 1; k >= 0; k--) {
       if (now < this.flashes[k].until) continue;
       this.flashes[k].img.setVisible(false);
       this.freeFlashes.push(this.flashes[k].img);
       this.flashes.splice(k, 1);
+    }
+  }
+
+  /** A bright chevron that says which way a vent shoves a bomb. Drawn into the floor canvas. */
+  private ventArrow(ctx: CanvasRenderingContext2D, x: number, y: number, dir: 'up' | 'down' | 'left' | 'right'): void {
+    const v = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[dir];
+    const cx = x + TILE / 2;
+    const cy = y + TILE / 2;
+    for (const [grow, c] of [[1, 0x18141f], [0, 0xfbff86]] as const) {
+      ctx.fillStyle = cssColor(c, 0.95);
+      // a 3-step pixel arrow: tip ahead, two wings behind
+      for (let k = 0; k < 4; k++) {
+        const along = (3 - k) * 3 - 2;
+        for (const side of [-1, 1]) {
+          const px = cx + v[0] * along - v[1] * side * k * 3 - grow;
+          const py = cy + v[1] * along + v[0] * side * k * 3 - grow;
+          ctx.fillRect(Math.round(px), Math.round(py), 3 + grow * 2, 3 + grow * 2);
+        }
+      }
     }
   }
 
@@ -208,6 +259,7 @@ export class Field {
     const y = tileY(Math.floor(i / COLS));
     const glow = this.scene.add.image(x, y, SPRITES, 'pu_glow_0').setDepth(16);
     const icon = this.scene.add.image(x, y, SPRITES, `pu_${kind}`).setDepth(19);
+    popActor(this.scene, icon);
     const spark = this.scene.add.image(x + 12, y - 12, SPRITES, 'pu_sparkle_0').setDepth(19);
     return { kind, icon, glow, spark, born: now };
   }
@@ -266,6 +318,20 @@ export class Field {
     if (fall) {
       const u = s.sdTimer / 10;
       this.sdBlock.setPosition(x, Math.round(y - 260 * u * u));
+    }
+  }
+
+  /** The warning glow: fades up as the eruption nears. Reduced motion / no flashes: a steady glow, no pulse. */
+  private syncLava(s: BombState, now: number, still: boolean): void {
+    const calm = still || !settings.get('flashes');
+    for (const [i, r] of this.lavaGlow) {
+      const t = s.lava[i];
+      const live = t >= 0 && t <= TUNING.lavaWarn && s.flame[i] === 0 && s.tiles[i] === 0;
+      r.setVisible(live);
+      if (!live) continue;
+      const k = 1 - t / TUNING.lavaWarn;
+      const pulse = calm ? 0 : 0.12 * Math.sin(now / (90 - 50 * k));
+      r.setAlpha(Math.max(0.3, Math.min(0.9, 0.4 + 0.5 * k + pulse)));
     }
   }
 

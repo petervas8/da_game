@@ -261,9 +261,12 @@ describe('levels and match flow', () => {
 
 describe('settings', () => {
   it('defaults and clamping', () => {
-    expect(resolveBridgeSettings({})).toEqual({ levels: 3, steps: 8, arena: 'random' });
-    expect(resolveBridgeSettings({ levels: 5, steps: 10, arena: 'mansion' })).toEqual({ levels: 5, steps: 10, arena: 'mansion' });
-    expect(resolveBridgeSettings({ levels: 99, steps: 1, arena: 'moon' })).toEqual({ levels: 9, steps: 4, arena: 'random' });
+    // Default arena is "By level" (the ladder picks the map), starting at level 1.
+    expect(resolveBridgeSettings({})).toEqual({ levels: 3, steps: 8, arena: 'by_level', startLevel: 1 });
+    expect(resolveBridgeSettings({ levels: 5, steps: 10, arena: 'mansion' })).toEqual({ levels: 5, steps: 10, arena: 'mansion', startLevel: 1 });
+    expect(resolveBridgeSettings({ levels: 99, steps: 1, arena: 'moon' })).toEqual({ levels: 9, steps: 4, arena: 'by_level', startLevel: 1 });
+    expect(resolveBridgeSettings({ arena: 'thunderdump', startLevel: 7 })).toMatchObject({ arena: 'thunderdump', startLevel: 7 });
+    expect(resolveBridgeSettings({ startLevel: 99 }).startLevel).toBe(12);
     expect(resolveBridgeSettings({ levels: 'x', steps: 'y' })).toMatchObject({ levels: 3, steps: 8 });
   });
 

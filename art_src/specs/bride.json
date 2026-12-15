@@ -85,6 +85,12 @@
     [0, 73, 96, 88, "e83b3b", "ae2334", "ffffff", "c7dcd0", "9babb2"]
   ],
   "regions": {
+    "crouch_0": [[0, 68, 96, 88, "ffffff", "c7dcd0", "9babb2"], [0, 79, 96, 88, "e83b3b", "ae2334", "ffffff", "c7dcd0", "9babb2"]],
+    "low_0": [[0, 68, 96, 88, "ffffff", "c7dcd0", "9babb2"], [0, 78, 96, 88, "e83b3b", "ae2334", "ffffff", "c7dcd0", "9babb2"], [66, 71, 90, 88, "e83b3b", "ae2334", "ffffff", "c7dcd0", "9babb2"]],
+    "kick_0": [[0, 55, 96, 88, "ffffff", "c7dcd0", "9babb2"], [0, 75, 96, 88, "e83b3b", "ae2334", "ffffff", "c7dcd0", "9babb2"], [66, 52, 87, 74, "e83b3b", "ae2334", "ffffff", "c7dcd0", "9babb2"]],
+    "kick_1": [[0, 55, 96, 88, "ffffff", "c7dcd0", "9babb2"], [0, 76, 96, 88, "e83b3b", "ae2334", "ffffff", "c7dcd0", "9babb2"], [66, 41, 88, 62, "e83b3b", "ae2334", "ffffff", "c7dcd0", "9babb2"]],
+    "uppercut_0": [[0, 56, 96, 88, "ffffff", "c7dcd0", "9babb2"], [0, 72, 96, 88, "e83b3b", "ae2334", "ffffff", "c7dcd0", "9babb2"]],
+    "throw_0": [[0, 64, 96, 88, "ffffff", "c7dcd0", "9babb2"], [0, 78, 96, 88, "e83b3b", "ae2334", "ffffff", "c7dcd0", "9babb2"]],
     "guard_0": [
       [0, 64, 96, 88, "ffffff", "c7dcd0", "9babb2"],
       [0, 73, 96, 88, "e83b3b", "ae2334", "ffffff", "c7dcd0", "9babb2"]
@@ -111,6 +117,11 @@
     ]
   },
   "nudges": {
+    "crouch_0": [-2, 0],
+    "low_0": [7, 0],
+    "kick_0": [7, 0],
+    "kick_1": [4, 0],
+    "throw_0": [6, 0],
     "run_1": [-2, 0],
     "run_3": [-2, 0],
     "attack_0": [-5, 0],

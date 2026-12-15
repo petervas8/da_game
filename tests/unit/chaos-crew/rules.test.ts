@@ -1,6 +1,6 @@
 import { neutralInput } from '@/core/contracts';
 import { describe, expect, it } from 'vitest';
-import { levelNumbers, levelRow, populationTarget } from '@/games/chaos-crew/data/levels';
+import { LEVELS, levelNumbers, populationTarget } from '@/games/chaos-crew/data/levels';
 import { analyseRuns, buildCard, cardRows, tailRun } from '@/games/chaos-crew/sim/scoring';
 import { heartsView, livePoints } from '@/games/chaos-crew/sim/view';
 import type { Follower, GuestTrait, GuestType } from '@/games/chaos-crew/sim/types';
@@ -32,7 +32,7 @@ function endLevel(sim: ReturnType<typeof makeSim>, followers?: Follower[]) {
 
 describe('hearts and time', () => {
   it('30 hearts at level 1 = 60 s of play; one heart goes every 2 s; the clock waits for play to start', () => {
-    const sim = makeSim(1, { levels: 1, arena: 'wedding_hall' });
+    const sim = makeSim(1, { levels: 1, arena: 'wedding_hall', startLevel: 1 });
     const s = sim.state;
     expect(s.phase).toBe('intro');
     expect(s.heartsTotal).toBe(30);
@@ -59,16 +59,18 @@ describe('hearts and time', () => {
     expect(s.phase).toBe('timeup');
   });
 
-  it('hearts grow on later levels and bonus rounds are shorter', () => {
-    expect([1, 2, 3, 4, 5, 6, 7].map((l) => levelRow(l).hearts)).toEqual([30, 32, 24, 34, 36, 24, 38]);
-    expect(levelRow(3).bonus && levelRow(6).bonus && !levelRow(4).bonus).toBe(true);
-    expect(levelNumbers(1, 1, 'easy').hearts).toBe(34);
-    expect(levelNumbers(1, 1, 'hard').hearts).toBe(26);
-    expect(levelNumbers(60, 1, 'easy').hearts).toBeLessThanOrEqual(44);
+  it('hearts grow on later ladder levels and bonus rounds are shorter', () => {
+    const normal = LEVELS.filter((r) => !r.bonus).map((r) => r.hearts);
+    expect(normal[0]).toBe(30);
+    expect(Math.max(...normal)).toBeGreaterThan(normal[0]);
+    for (const r of LEVELS.filter((q) => q.bonus)) expect(r.hearts).toBeLessThan(30);
+    expect(levelNumbers(LEVELS[0], 1, 'easy').hearts).toBe(34);
+    expect(levelNumbers(LEVELS[0], 1, 'hard').hearts).toBe(26);
+    for (const r of LEVELS) expect(levelNumbers(r, 1, 'easy').hearts).toBeLessThanOrEqual(44);
   });
 
   it('heartsView reports whole hearts and how full the draining one is', () => {
-    const sim = makeSim(1, { levels: 1 });
+    const sim = makeSim(1, { levels: 1, startLevel: 1 });
     runToPlay(sim);
     expect(heartsView(sim.state)).toMatchObject({ full: 30, total: 30, partial: 1 });
     stepN(sim, 60, neutrals(1));
@@ -76,11 +78,11 @@ describe('hearts and time', () => {
   });
 
   it('the level-intro state shows the VIP and holds the clock', () => {
-    const sim = makeSim(1, { levels: 3 });
+    const sim = makeSim(1, { levels: 3, startLevel: 1 });
     const ev = sim.step(neutrals(1));
     // The first step hands out the level-1 intro event.
     const intro = eventsOf(ev, 'level_intro')[0];
-    expect(intro).toMatchObject({ level: 1, levelCount: 3, bonus: false, hearts: 30, quota: 4 });
+    expect(intro).toMatchObject({ level: 1, levelCount: 3, bonus: false, hearts: 30, quota: 3 });
     expect(intro.vip).toBe(sim.state.plan.vip);
     expect(sim.state.phase).toBe('intro');
   });
@@ -160,8 +162,8 @@ describe('scoring', () => {
 });
 
 describe('quota (solo)', () => {
-  it('level 1 asks for 4; reaching it announces once and passes', () => {
-    const sim = scenario(1, { levels: 3, arena: 'wedding_hall' });
+  it('ladder level 2 asks for 4; reaching it announces once and passes', () => {
+    const sim = scenario(1, { levels: 3, arena: 'wedding_hall', startLevel: 2 });
     expect(sim.state.plan.quota).toBe(4);
     const l = sim.state.leaders[0];
     placeLeader(l, 700, 262, 0);
@@ -169,7 +171,7 @@ describe('quota (solo)', () => {
     const d = { x: 716, y: 262 };
     sim.state.dancers.push({
       id: 1, type: 'dog', trait: 'normal', x: d.x, y: d.y, heading: 0, speed: 0, mode: 'wander', life: 1e6, dazed: 0, vx: 0, vy: 0, tx: 0, ty: 0,
-      steerTimer: 1e6, wantHeading: 0, anim: 0, stuckTicks: 0, stuckCount: 0, anchorX: 0, anchorY: 0, frozen: false,
+      steerTimer: 1e6, wantHeading: 0, anim: 0, stuckTicks: 0, stuckCount: 0, anchorX: 0, anchorY: 0, frozen: false, groove: 0,
     });
     const ev = stepN(sim, 4, [frame()]);
     expect(eventsOf(ev, 'quota_reached')).toMatchObject([{ player: 0, quota: 4, lineLength: 4 }]);
@@ -181,7 +183,7 @@ describe('quota (solo)', () => {
   it('missing the quota at time-out ends the run after the card', () => {
     const sim = makeSim(1, { levels: 5, arena: 'wedding_hall' });
     runToPlay(sim);
-    const ev = endLevel(sim, line(['dog', 'dog', 'dog'])); // quota is 4
+    const ev = endLevel(sim, line(['dog', 'dog', 'dog'])); // quota is 5 on ladder level 4
     expect(sim.state.cards[0].failed).toBe(true);
     expect(sim.state.runFailed).toBe(true);
     expect(eventsOf(ev, 'level_end')[0].runFailed).toBe(true);
@@ -193,11 +195,13 @@ describe('quota (solo)', () => {
   });
 
   it('quotas rise on later levels, scale with difficulty and vanish with more than one player', () => {
-    expect([1, 2, 4, 5, 7].map((l) => levelRow(l).quota)).toEqual([4, 5, 6, 7, 8]);
-    expect(levelNumbers(1, 1, 'easy').quota).toBe(3);
-    expect(levelNumbers(1, 1, 'hard').quota).toBe(5);
-    expect(levelNumbers(1, 2, 'normal').quota).toBe(0);
-    expect(levelNumbers(3, 1, 'normal').quota).toBe(0);
+    const quotas = LEVELS.filter((r) => !r.bonus).map((r) => r.quota);
+    for (let i = 1; i < quotas.length; i++) expect(quotas[i]).toBeGreaterThanOrEqual(quotas[i - 1]);
+    expect(quotas[quotas.length - 1]).toBeGreaterThan(quotas[0]);
+    expect(levelNumbers(LEVELS[1], 1, 'easy').quota).toBe(3);
+    expect(levelNumbers(LEVELS[1], 1, 'hard').quota).toBe(5);
+    expect(levelNumbers(LEVELS[1], 2, 'normal').quota).toBe(0);
+    expect(levelNumbers(LEVELS.find((r) => r.bonus)!, 1, 'normal').quota).toBe(0);
   });
 
   it('two players: no quota, nobody can fail', () => {
@@ -211,14 +215,14 @@ describe('quota (solo)', () => {
 });
 
 describe('bonus round', () => {
-  it('every third level floods the floor with the VIP type, with no quota and a shorter clock', () => {
+  it('a bonus level floods the floor with the VIP type, with no quota and a shorter clock', () => {
+    // Ladder levels 4 then 5 (VIP Flood).
     const sim = makeSim(1, { levels: 5, arena: 'wedding_hall' }, 3);
-    for (let lvl = 1; lvl < 3; lvl++) {
-      endLevel(sim, line(['dog', 'dog', 'dog', 'dog', 'dog'])); // passes the quota
-      skip(sim);
-      skip(sim);
-    }
-    expect(sim.state.level).toBe(3);
+    endLevel(sim, line(['dog', 'dog', 'dog', 'dog', 'dog'])); // passes the quota
+    skip(sim);
+    skip(sim);
+    expect(sim.state.level).toBe(2);
+    expect(sim.state.plan.ladderId).toBe('cc_05');
     expect(sim.state.plan.bonus).toBe(true);
     expect(sim.state.plan.quota).toBe(0);
     expect(sim.state.plan.hearts).toBe(24);
@@ -272,7 +276,7 @@ describe('match flow', () => {
     expect(sim.state.phase).toBe('intermission');
     const sim2 = makeSim(1, { levels: 3 });
     runToPlay(sim2);
-    endLevel(sim2, line(['dj', 'dj', 'dj', 'dj']));
+    endLevel(sim2, line(['dj', 'dj', 'dj', 'dj', 'dj', 'dj'])); // above the solo quota
     stepN(sim2, TUNING.cardMaxTicks + 2, neutrals(1));
     expect(sim2.state.phase).toBe('intermission');
   });
@@ -314,6 +318,10 @@ describe('match flow', () => {
     expect(chaosCrewDef.settings.map((s) => s.id)).toEqual(['levels', 'difficulty', 'arena']);
     expect(chaosCrewDef.settings[0].choices.map((c) => c.value)).toEqual([1, 3, 5]);
     expect(chaosCrewDef.settings[2].choices.map((c) => c.value)).toContain('random');
+    // UPDATE_2: "By level" comes first and is the default.
+    expect(chaosCrewDef.settings[2].choices[0].value).toBe('ladder');
+    expect(chaosCrewDef.settings[2].default).toBe('ladder');
+    expect(chaosCrewDef.ladder?.length).toBe(12);
     for (const s of chaosCrewDef.settings) expect(s.choices.some((c) => c.value === s.default)).toBe(true);
     expect(chaosCrewDef.rules.length).toBeGreaterThanOrEqual(3);
     expect(chaosCrewDef.rules.length).toBeLessThanOrEqual(5);

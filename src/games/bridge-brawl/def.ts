@@ -1,4 +1,8 @@
-import type { MinigameDef } from '@/core/contracts';
+import type { LadderLevel, MinigameDef } from '@/core/contracts';
+import { BRIDGE_LADDER } from './data/ladder';
+
+/** The ladder as the framework sees it: the table without the sim-only fields. */
+const LADDER: LadderLevel[] = BRIDGE_LADDER.map(({ id, name, location, stars, intro }) => ({ id, name, location, stars, intro }));
 
 /** Static description of Bridge Brawl. Pure data. */
 export const bridgeBrawlDef: MinigameDef = {
@@ -20,6 +24,19 @@ export const bridgeBrawlDef: MinigameDef = {
     { button: 'x', label: 'Dash' },
     { button: 'start', label: 'Pause' },
   ],
+  howTo: {
+    goal: 'Smash bricks to build your bridge. First across to the trophy wins.',
+    do: [
+      { icon: 'pg:ball', text: 'Bounce your ball off your shield into the bricks' },
+      { icon: 'pg:plank', text: 'Plank bricks lay one bridge step' },
+      { icon: 'pg:shield', text: 'Ball past their shield: +100' },
+      { icon: 'pg:tnt', text: 'Special bricks: multipliers, wide shield, twin ball, TNT' },
+    ],
+    dont: [
+      { icon: 'pg:shield', text: "Don't let your ball past your own shield: -75" },
+      { icon: 'pg:trophy', text: "Don't let them reach the trophy first" },
+    ],
+  },
   minPlayers: 1, // a lone player gets a CPU rival
   maxPlayers: 2,
   kind: 'versus',
@@ -50,15 +67,21 @@ export const bridgeBrawlDef: MinigameDef = {
       id: 'arena',
       label: 'Arena',
       choices: [
+        { value: 'by_level', label: 'By level' },
         { value: 'random', label: 'Random' },
         { value: 'canyon', label: 'Canyon Outpost' },
         { value: 'rooftop', label: 'Rooftop Gap' },
         { value: 'mansion', label: 'Mansion Hall' },
+        { value: 'nakatomato', label: 'Nakatomato Plaza' },
+        { value: 'nostromop', label: 'Freighter Nostromop' },
+        { value: 'volcano_lair', label: "Dr. Nope's Volcano Lair" },
+        { value: 'thunderdump', label: 'Thunderdump Scrapyard' },
       ],
-      default: 'random',
-      help: 'Random picks a new arena every level.',
+      default: 'by_level',
+      help: 'By level follows the ladder: each level sets its own arena. Random picks a new arena every level.',
     },
   ],
+  ladder: LADDER,
   sceneKey: 'BridgeBrawl',
   previewKey: 'preview_bridge_brawl',
   musicKey: 'bridge',

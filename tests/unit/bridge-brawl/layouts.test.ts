@@ -20,10 +20,13 @@ const GOOD_ROWS = LAYOUTS[0].rows;
 const bad = (patch: Partial<LayoutDef>): LayoutDef => ({ ...LAYOUTS[0], id: 'bad', ...patch });
 
 describe('layout set', () => {
-  it('has at least nine layouts, three per arena, unique ids', () => {
+  it('has at least nine layouts, three per classic arena, two per story map, unique ids', () => {
     expect(LAYOUTS.length).toBeGreaterThanOrEqual(9);
     for (const arena of ['canyon', 'rooftop', 'mansion']) {
-      expect(LAYOUTS.filter((l) => l.arena === arena).length).toBeGreaterThanOrEqual(3);
+      expect(LAYOUTS.filter((l) => l.arena === arena && !l.ladderOnly).length).toBeGreaterThanOrEqual(3);
+    }
+    for (const arena of ['nakatomato', 'nostromop', 'volcano_lair', 'thunderdump']) {
+      expect(LAYOUTS.filter((l) => l.arena === arena && !l.ladderOnly).length).toBeGreaterThanOrEqual(2);
     }
     expect(new Set(LAYOUTS.map((l) => l.id)).size).toBe(LAYOUTS.length);
   });
@@ -57,6 +60,8 @@ describe('layout set', () => {
 
       it('has some variety: colour, big or special bricks, not only planks', () => {
         expect(countChars(lay, (t) => t === 'color')).toBeGreaterThan(4);
+        // Ladder level 1 is a plain wall on purpose (colour + planks only).
+        if (def.id === 'bb_plain') return;
         expect(countChars(lay, (t) => t !== 'color' && t !== 'plank' && t !== 'stone')).toBeGreaterThan(0);
       });
 
@@ -72,7 +77,7 @@ describe('layout set', () => {
 
 describe('arena twists', () => {
   it('Rooftop Gap: two stone walls with a gap, and moving bumpers', () => {
-    for (const def of LAYOUTS.filter((l) => l.arena === 'rooftop')) {
+    for (const def of LAYOUTS.filter((l) => l.arena === 'rooftop' && !l.ladderOnly)) {
       const lay = expandLayout(def);
       expect(def.bumpers?.length ?? 0).toBeGreaterThanOrEqual(2);
       // A stone column that spans several rows but not all of them = a wall with a gap.
@@ -95,7 +100,7 @@ describe('arena twists', () => {
   });
 
   it('Rooftop layouts: bumpers sit on the field and never touch the paddles', () => {
-    for (const def of LAYOUTS.filter((l) => l.arena === 'rooftop')) {
+    for (const def of LAYOUTS.filter((l) => l.arena === 'rooftop' && !l.ladderOnly)) {
       for (const b of def.bumpers ?? []) {
         expect(b.y - b.amp - TUNING.bumper.radius).toBeGreaterThanOrEqual(TUNING.field.top);
         expect(b.y + b.amp + TUNING.bumper.radius).toBeLessThanOrEqual(TUNING.field.bottom);

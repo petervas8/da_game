@@ -3,7 +3,7 @@ import type { ButtonId, InputFrame } from '@/core/contracts';
 
 export interface InputDeviceInfo {
   id: string; // 'kb1', 'kb2', 'pad0'..'pad3', 'virt0'...
-  kind: 'keyboard' | 'gamepad' | 'virtual';
+  kind: 'keyboard' | 'gamepad' | 'virtual' | 'touch';
   label: string; // "Keyboard (WASD)", "Xbox Controller 1"
   glyphs: 'kb1' | 'kb2' | 'xbox' | 'playstation' | 'generic';
   connected: boolean;
@@ -41,6 +41,9 @@ export interface InputManager {
   off(event: DeviceEvent, cb: (deviceId: string) => void): void;
   addVirtualDevice(id?: string): VirtualDevice;
   removeVirtualDevice(id: string): void;
+  /** The on-screen touch pad as an input device (id 'touch'). Same handle as a virtual device. */
+  addTouchDevice(): VirtualDevice;
+  removeTouchDevice(): void;
   getBindings(scheme: KeyboardScheme): Record<ButtonId, string[]>;
   setBinding(scheme: KeyboardScheme, button: ButtonId, codes: string[]): void;
   resetBindings(): void;

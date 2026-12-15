@@ -1,0 +1,61 @@
+{
+  "mode": "sprite",
+  "output": "games/bridge-brawl/strip_nostromop.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "rows": [
+    {
+      "path": "env/nostromop_wall.png",
+      "size": [
+        36,
+        8
+      ],
+      "boxes": [
+        [
+          0,
+          0,
+          357,
+          95
+        ]
+      ],
+      "names": [
+        "strip_nostromop_ledge"
+      ]
+    },
+    {
+      "path": "env/nostromop_wall.png",
+      "size": [
+        12,
+        16
+      ],
+      "boxes": [
+        [
+          839,
+          231,
+          962,
+          600
+        ]
+      ],
+      "names": [
+        "strip_nostromop_ledge_end"
+      ]
+    },
+    {
+      "path": "env/nostromop_wall.png",
+      "size": [
+        48,
+        24
+      ],
+      "boxes": [
+        [
+          850,
+          220,
+          1324,
+          604
+        ]
+      ],
+      "names": [
+        "strip_nostromop_rock"
+      ]
+    }
+  ]
+}

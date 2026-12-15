@@ -1,0 +1,37 @@
+{
+  "mode": "backdrop",
+  "output": "games/bridge-brawl/strip_volcano_lair_bg.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "env/volcano_lair.png",
+  "size": [
+    960,
+    80
+  ],
+  "depth": "far",
+  "levels": [
+    12,
+    162
+  ],
+  "ramp": [
+    "2e222f",
+    "323353",
+    "3e3546",
+    "484a77",
+    "625565",
+    "7f708a"
+  ],
+  "warm": [
+    "2e222f",
+    "45293f",
+    "753c54",
+    "966c6c",
+    "966c6c"
+  ],
+  "crop": [
+    0,
+    452,
+    1254,
+    625
+  ],
+  "smooth": true
+}

@@ -1,0 +1,61 @@
+{
+  "mode": "sprite",
+  "output": "games/bridge-brawl/strip_thunderdump.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "rows": [
+    {
+      "path": "env/thunderdump_wall.png",
+      "size": [
+        36,
+        8
+      ],
+      "boxes": [
+        [
+          521,
+          0,
+          867,
+          79
+        ]
+      ],
+      "names": [
+        "strip_thunderdump_ledge"
+      ]
+    },
+    {
+      "path": "env/thunderdump_wall.png",
+      "size": [
+        12,
+        16
+      ],
+      "boxes": [
+        [
+          685,
+          80,
+          728,
+          172
+        ]
+      ],
+      "names": [
+        "strip_thunderdump_ledge_end"
+      ]
+    },
+    {
+      "path": "env/thunderdump_wall.png",
+      "size": [
+        48,
+        24
+      ],
+      "boxes": [
+        [
+          512,
+          356,
+          870,
+          468
+        ]
+      ],
+      "names": [
+        "strip_thunderdump_rock"
+      ]
+    }
+  ]
+}

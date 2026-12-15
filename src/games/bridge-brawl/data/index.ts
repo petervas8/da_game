@@ -16,7 +16,9 @@ export {
   validateAllLayouts,
   validateLayout,
 } from './validate';
-export { ARENA_IDS } from './types';
+export { ARENA_IDS, CLASSIC_ARENAS } from './types';
+export { BRIDGE_LADDER, ladderLevelById } from './ladder';
+export type { BridgeLadderLevel } from './ladder';
 export type {
   ArenaId,
   ArenaSetting,
@@ -25,5 +27,7 @@ export type {
   ExpandedLayout,
   LayoutDef,
   LayoutPick,
+  MoverDef,
+  DroneDef,
   SpecialKind,
 } from './types';

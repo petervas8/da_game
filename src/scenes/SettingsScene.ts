@@ -3,7 +3,7 @@ import { audio } from '@/core/audio';
 import { t } from '@/core/i18n';
 import { input } from '@/core/input';
 import { flow } from '@/core/session';
-import { settings } from '@/core/settings';
+import { settings, RULES_CARD_VALUES, TOUCH_CONTROLS_VALUES } from '@/core/settings';
 import { isFullscreen, MenuList, PAL, toggleFullscreen, ui } from '@/core/ui';
 import { SceneKeys } from './sceneKeys';
 import { MenuScene } from './menu/MenuScene';
@@ -13,7 +13,7 @@ import { menuIconKey } from './menu/emblems';
 
 const KEYS = [
   'masterVolume', 'musicVolume', 'sfxVolume', 'voiceVolume', 'subtitles', 'screenShake',
-  'flashes', 'reducedMotion', 'highContrastTags', 'integerScaling', 'fullscreen', 'rumble', 'reset',
+  'flashes', 'reducedMotion', 'highContrastTags', 'integerScaling', 'fullscreen', 'rumble', 'touchControls', 'rulesCard', 'reset',
 ] as const;
 type Key = typeof KEYS[number];
 
@@ -33,7 +33,7 @@ export class SettingsScene extends MenuScene {
     ui.panel(this, 66, 70, 490, 412, { cut: 10 }).setDepth(10);
     this.info = this.add.container(576, 70).setDepth(10);
     this.list = ui.menu(this, 90, 82, this.items(), {
-      width: 444, itemHeight: 26, gap: 4, font: 'title',
+      width: 444, itemHeight: 24, gap: 2, font: 'title',
       onBack: () => flow.toMainMenu(),
       onFocus: () => this.describe(),
       onSelect: (_, i) => this.change(KEYS[i], 1),
@@ -49,6 +49,7 @@ export class SettingsScene extends MenuScene {
     return KEYS.map(id => {
       const label = t(id === 'flashes' ? 'settings.reduce_flashes' : `settings.${id}`);
       if (id === 'reset') return { id, label };
+      if (id === 'touchControls' || id === 'rulesCard') return { id, label, value: t(`settings.value.${settings.get(id)}`) };
       const v = id === 'fullscreen' ? isFullscreen() : id === 'flashes' ? !settings.get(id) : settings.get(id);
       const value = typeof v === 'number' ? t('settings.percent', { value: Math.round(v * 100) }) : t(v ? 'common.on' : 'common.off');
       return { id, label, value };
@@ -65,13 +66,13 @@ export class SettingsScene extends MenuScene {
     const c = this.info;
     c.removeAll(true);
     c.add(ui.panel(this, 0, 0, 316, 412, { cut: 10 }));
-    const icon = id === 'rumble' ? 'controls' : 'settings';
+    const icon = id === 'rumble' || id === 'touchControls' ? 'controls' : 'settings';
     c.add(this.add.image(158, 95, menuIconKey(this, icon)).setScale(6));
     c.add(ui.text(this, 158, 174, this.confirming ? t('settings.reset_confirm') : this.list.focused!.label, 'title',
       { align: 'center', color: PAL.focus, maxWidth: 284 }));
     const help = this.confirming ? 'settings.reset_warning' : id === 'flashes' ? 'settings.reduce_help' : `settings.help.${id}`;
     c.add(ui.text(this, 158, 226, t(help), 'title', { align: 'center', color: PAL.textDim, maxWidth: 274 }));
-    const value = id !== 'reset' && id !== 'fullscreen' ? settings.get(id) : null;
+    const value = id !== 'reset' && id !== 'fullscreen' && id !== 'touchControls' && id !== 'rulesCard' ? settings.get(id) : null;
     if (typeof value === 'number') {
       const g = this.make.graphics({}, false);
       for (let i = 0; i < 10; i++) {
@@ -103,6 +104,14 @@ export class SettingsScene extends MenuScene {
         if (before === isFullscreen()) ui.toast(this, t('settings.fullscreen_hint'));
         this.refresh();
       });
+      return;
+    }
+    if (id === 'touchControls' || id === 'rulesCard') {
+      const all: readonly string[] = id === 'touchControls' ? TOUCH_CONTROLS_VALUES : RULES_CARD_VALUES;
+      const next = all[(all.indexOf(settings.get(id)) + dir + all.length) % all.length];
+      settings.set(id, next as never);
+      audio.sfx('ui_tick');
+      this.refresh();
       return;
     }
     const value = settings.get(id);

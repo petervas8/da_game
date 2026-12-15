@@ -1,9 +1,11 @@
 import type { GameSim, InputFrame, Placement, SettingValue } from '@/core/contracts';
+import { startLevelFrom } from '@/core/progress/ladder';
 import { Rng } from '@/core/rng';
+import { MAZE_LADDER } from '../data/ladder';
 import { TUNING, type Difficulty, type Tuning } from '../data/tuning';
-import { newChasers, stepChaser } from './chasers';
+import { CHASER_IDS, newChasers, stepChaser } from './chasers';
 import { newHero, stepHeroes } from './hero';
-import { planLevels, type LevelPlanItem } from './levels';
+import { planLadder, type LevelPlanItem } from './levels';
 import { centre, dirBetween, parseMaze } from './maze';
 import { rankHeroes, scoreCard } from './scoring';
 import { contacts, tickObjects } from './tools';
@@ -13,12 +15,16 @@ import { rebuildCrateIndex, recountTiles, type World } from './world';
 export { buildCrateIndex } from './world';
 export { pushBlockReason, type PushBlock } from './crates';
 export { readDirs } from './hero';
-export { planLevels } from './levels';
+export { planLadder } from './levels';
 
 export interface MazeSimConfig {
   /** Number of sim players (1 = solo with lives, 2-4 = versus). */
   players: number;
-  /** Resolved settings: levels (1/3/5), difficulty ('easy'|'normal'|'hard'), theme. */
+  /**
+   * Resolved settings: levels (1/3/5, versus only: solo keeps going up the ladder until the lives
+   * run out), difficulty ('easy'|'normal'|'hard'), theme ('ladder' = each level's own place, a
+   * place id, or 'random'), startLevel (1-based ladder level, see src/core/progress).
+   */
   settings: Record<string, SettingValue>;
   seed: number;
   /** PlayerSlot.index per sim player, used in placements(). Defaults to 0..n-1. */
@@ -57,13 +63,20 @@ export class MazeSim implements GameSim<MazeState, MazeEvent> {
       ? cfg.settings.difficulty
       : 'normal') as Difficulty;
     const count = settingNumber(cfg.settings.levels, 3);
-    const levelCount = count === 1 || count === 5 ? count : 3;
+    const versusCount = count === 1 || count === 5 ? count : 3;
     if (cfg.customMazes && cfg.customMazes.length > 0) {
       const list = cfg.customMazes;
-      this.plan = Array.from({ length: levelCount }, (_, i) => ({ rows: list[i % list.length], def: null }));
+      this.plan = Array.from({ length: versusCount }, (_, i) => ({
+        rows: list[i % list.length], def: null, level: null, ladderNo: 0, theme: 'nakatomato' as const,
+        chasers: CHASER_IDS, speed: null,
+      }));
     } else {
-      this.plan = planLevels(String(cfg.settings.theme ?? 'random'), levelCount, rng);
+      const start = startLevelFrom(cfg.settings, MAZE_LADDER.length);
+      // Solo is a run: level after level until the lives run out or the ladder ends.
+      const wanted = n === 1 ? MAZE_LADDER.length : versusCount;
+      this.plan = planLadder(String(cfg.settings.theme ?? 'ladder'), start, wanted, rng);
     }
+    const levelCount = this.plan.length;
     const first = this.parseLevel(0);
     this.state = {
       mode: n === 1 ? 'solo' : 'versus',
@@ -74,6 +87,9 @@ export class MazeSim implements GameSim<MazeState, MazeEvent> {
       levelTick: 0,
       level: 0,
       levelCount,
+      levelId: null,
+      ladderNo: 0,
+      ladderTotal: cfg.customMazes && cfg.customMazes.length > 0 ? 0 : MAZE_LADDER.length,
       maze: first,
       stamps: [],
       tilesLeft: 0,
@@ -83,6 +99,7 @@ export class MazeSim implements GameSim<MazeState, MazeEvent> {
       crates: [],
       pickups: [],
       carts: [],
+      smokeOn: [],
       gateOpen: false,
       gateTicks: -1,
       lives: n === 1 ? tun.soloLives : null,
@@ -103,6 +120,11 @@ export class MazeSim implements GameSim<MazeState, MazeEvent> {
       endLevel: (reason) => this.endLevel(reason),
     };
     this.loadLevel(0, first);
+  }
+
+  /** The ladder's intro line for the current level (what is new), null for test mazes. */
+  levelIntro(): string | null {
+    return this.plan[this.state.level]?.level?.intro ?? null;
   }
 
   get over(): boolean {
@@ -137,9 +159,9 @@ export class MazeSim implements GameSim<MazeState, MazeEvent> {
     const p = this.plan[i];
     return parseMaze(p.rows, {
       id: p.def?.id ?? `custom_${i}`,
-      name: p.def?.name ?? 'Test Maze',
-      theme: p.def?.theme ?? 'jungle',
-      tier: p.def?.tier ?? 1,
+      name: p.level?.name ?? p.def?.name ?? 'Test Maze',
+      theme: p.theme,
+      tier: p.level?.stars ?? p.def?.tier ?? 1,
     });
   }
 
@@ -147,7 +169,10 @@ export class MazeSim implements GameSim<MazeState, MazeEvent> {
     const s = this.state;
     const w = this.w;
     const t = w.t;
+    const item = this.plan[level];
     s.level = level;
+    s.levelId = item.level?.id ?? null;
+    s.ladderNo = item.ladderNo;
     s.maze = grid;
     s.levelTick = 0;
     s.stamps = grid.tiles.map(() => -1);
@@ -167,7 +192,9 @@ export class MazeSim implements GameSim<MazeState, MazeEvent> {
       ...grid.horns.map((b): PickupState => ({ id: pid++, kind: 'horn', c: b.c, r: b.r, present: true, respawnTicks: 0 })),
     ];
     s.carts = grid.carts.map((c, id): CartState => ({ id, c: c.c, r: c.r, full: true, refillTicks: 0 }));
-    const steps = Math.min(level, t.levelSpeedMaxSteps) * t.levelSpeedStep;
+    // Machines start off; tickObjects switches them on by their cycle (and tells the scene).
+    s.smokeOn = grid.smokers.map(() => false);
+    const steps = item.speed ?? Math.min(level, t.levelSpeedMaxSteps) * t.levelSpeedStep;
     s.guardSpeed = t.heroSpeed * (t.guardSpeed[s.difficulty] + steps);
     s.droneSpeed = t.heroSpeed * (t.droneSpeed + steps);
 
@@ -181,10 +208,10 @@ export class MazeSim implements GameSim<MazeState, MazeEvent> {
       h.inPen = true;
       h.graceTicks = t.graceTicks;
     }
-    s.chasers = newChasers(w, grid);
+    s.chasers = newChasers(w, grid, item.chasers);
     recountTiles(w);
     s.phase = 'ready';
-    s.phaseTicks = level === 0 ? t.firstReadyTicks : t.readyTicks;
+    s.phaseTicks = level === 0 ? t.firstReadyTicks : item.level ? t.introReadyTicks : t.readyTicks;
     w.emit({ type: 'levelStart', level, mazeId: grid.id, theme: grid.theme });
     if (s.phaseTicks <= 0) {
       s.phase = 'play';

@@ -1,0 +1,27 @@
+{
+  "mode": "block",
+  "output": "games/action-arena/arena_thunderdump_ledge.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "env/thunderdump_wall.png",
+  "size": [
+    150,
+    10
+  ],
+  "top": [
+    "fdcbb0",
+    "cd683d",
+    "45293f"
+  ],
+  "joint": 30,
+  "tile": [
+    150,
+    4
+  ],
+  "crop": [
+    517,
+    0,
+    1103,
+    79
+  ],
+  "height": 3
+}

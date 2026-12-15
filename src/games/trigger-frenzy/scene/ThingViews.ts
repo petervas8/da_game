@@ -4,6 +4,7 @@
  * README draw order: lane 0 -> 20s, lane 1 -> 30s, lane 2 -> 40s; friendlies above targets of a lane.
  */
 import type * as Phaser from 'phaser';
+import { popActor } from '@/core/fx';
 import { settings } from '@/core/settings';
 import type { Thing } from '../sim/types';
 import { CATWALK_Y, CRIT_BOTTOM } from './art/stage';
@@ -64,8 +65,15 @@ export class ThingViews {
   }
 
   private take(): Phaser.GameObjects.Image {
-    const img = this.freeImgs.pop() ?? this.scene.add.image(0, 0, SHEET.targets, 'disc_red_f_up');
+    const img = this.freeImgs.pop() ?? this.newImage();
     img.setVisible(true).setAlpha(1).setFlipX(false).setCrop().clearTint();
+    return img;
+  }
+
+  /** Pool image with an UPDATE_2 pop rim (the same pool also shows signs and glows: no rim on those). */
+  private newImage(): Phaser.GameObjects.Image {
+    const img = this.scene.add.image(0, 0, SHEET.targets, 'disc_red_f_up');
+    popActor(this.scene, img, { rim: { frames: (name) => !name.startsWith('crew_sign') && !name.endsWith('_glow') } });
     return img;
   }
 

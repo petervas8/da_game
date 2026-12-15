@@ -44,7 +44,7 @@ async function start(page: Page, mode: 'cpu4' | 'pad' | 'longNames', settings: R
   return errors;
 }
 
-type Moment = 'calm' | 'peak' | 'hurry' | 'round2' | 'round_end' | 'sd' | 'final' | 'ice' | 'pads';
+type Moment = 'calm' | 'peak' | 'hurry' | 'round2' | 'round_end' | 'sd' | 'final' | 'ice' | 'pads' | 'lava_glow' | 'belts' | 'card';
 
 /**
  * Advance the real MatchScene loop (one sim tick per step) until a moment is reached, then hold
@@ -66,6 +66,9 @@ async function advance(page: Page, moment: Moment, max = 60000) {
         case 'sd': return s.suddenDeath && s.sdNext >= 0 && s.sdTimer <= 6 && s.tiles.filter(t => t === 3).length >= 6;
         case 'ice': return s.arena === 'ice_station' && s.phase === 'play' && s.roundTick >= 200;
         case 'pads': return s.arena === 'server_farm' && s.phase === 'play' && s.roundTick >= 200;
+        case 'lava_glow': return s.phase === 'play' && s.lava.some(t => t >= 0 && t <= 50 && t >= 30);
+        case 'card': return s.phase === 'play' && s.roundTick >= 12;
+        case 'belts': return s.phase === 'play' && s.roundTick >= 150;
         case 'final': return s.phase === 'over';
       }
     };
@@ -238,5 +241,50 @@ test('Server Farm fits long names and high-contrast tags with reduced effects', 
     expect(label.width).toBeLessThanOrEqual(96);
     expect(label.height).toBeLessThanOrEqual(48);
   }
+  expect(errors).toEqual([]);
+});
+
+
+const REVIEW = 'art_src/review/u2/bomb-squad';
+const L_NAME = ['', 'open_floor', 'mud_trail', 'server_room', 'nakatomato_lifts', 'cold_storage', 'airlock_run', 'scrapyard_kegs', 'belt_line', 'lava_run', 'doomsday_lair'];
+
+test('the ladder: every level starts on its own arena, with its level card, and the last one plays to results', async ({ page }) => {
+  test.setTimeout(300_000);
+  const errors = await start(page, 'cpu4', { arena: 'by_level', startLevel: 1, wins: 1, roundTime: 60 });
+  for (const level of [1, 4, 6, 7, 8, 9, 10]) {
+    if (level !== 1) {
+      await page.evaluate(({ key, level }) => {
+        const aa = (window as any).__AA__;
+        aa.game.scene.getScene(key).sys.resume();
+        aa.flow.launch('bomb-squad', { arena: 'by_level', startLevel: level, wins: 1, roundTime: 60, powerups: 'high', suddenDeath: true });
+      }, { key: KEY, level });
+      await page.waitForFunction(({ key, level }) => (window as any).__AA__.game.scene.getScene(key)?.sim?.state.level === level && (window as any).__AA__.game.scene.getScene(key).phase === 'playing', { key: KEY, level });
+    }
+    // the level card is up in the first second; shoot it, then the board a moment later
+    await advance(page, 'card');
+    await page.locator('canvas').screenshot({ path: `${REVIEW}/level_${String(level).padStart(2, '0')}_${L_NAME[level]}_card.png` });
+    await advance(page, level === 9 ? 'lava_glow' : level === 8 ? 'belts' : 'calm');
+    await page.locator('canvas').screenshot({ path: `${REVIEW}/level_${String(level).padStart(2, '0')}_${L_NAME[level]}.png` });
+    const st = await page.evaluate(key => {
+      const s = (window as any).__AA__.game.scene.getScene(key).sim.state;
+      return { level: s.level, id: s.levelId, arena: s.arena, lava: s.lava.filter((t: number) => t >= 0).length, belts: s.ground.filter((g: number) => g === 4).length, vents: s.ground.filter((g: number) => g === 6).length };
+    }, KEY);
+    expect(st.level).toBe(level);
+    expect(st.id).toBe(`bs_${String(level).padStart(2, '0')}`);
+    await resume(page);
+  }
+  // the last level (3 CPU-vs-CPU rounds worth of lava, belts and crates) runs to the results screen
+  await toResults(page, 4);
+  expect(errors).toEqual([]);
+});
+
+test('a player who finishes a ladder round gets the level saved, and a late start level is honoured', async ({ page }) => {
+  test.setTimeout(240_000);
+  const errors = await start(page, 'pad', { arena: 'by_level', startLevel: 9, wins: 1, roundTime: 60, suddenDeath: true });
+  const lvl = await page.evaluate(key => (window as any).__AA__.game.scene.getScene(key).sim.state.level, KEY);
+  expect(lvl).toBe(9);
+  await toResults(page, 2);
+  const saved = await page.evaluate(() => Object.entries(localStorage).map(([k, v]) => `${k}=${v}`).join('\n'));
+  expect(saved).toContain('bs_09');
   expect(errors).toEqual([]);
 });

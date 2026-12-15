@@ -1,0 +1,6 @@
+{
+  "mini_of": "cc_obs_nakatomato",
+  "output": "games/chaos-crew/obs_nakatomato_mini.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "scale": 0.666667
+}

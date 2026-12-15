@@ -10,12 +10,29 @@ export interface SettingsData {
   highContrastTags: boolean;
   integerScaling: boolean;
   rumble: boolean;
+  /** On-screen touch controls: 'auto' detects a phone or tablet. */
+  touchControls: TouchControlsSetting;
+  /** When the rules card shows before a match. */
+  rulesCard: RulesCardSetting;
+  /** Games whose rules card was shown once (for rulesCard 'first'). Keys are GameIds. */
+  rulesSeen: Record<string, boolean>;
   bindings: { kb1: Record<string, string[]>; kb2: Record<string, string[]> } | null;
   lastMatchSettings: Record<string, Record<string, SettingValue>>; // by GameId
   lastCharacterByDevice: Record<string, string>;
 }
 
 export type SettingsKey = keyof SettingsData;
+
+export type TouchControlsSetting = 'auto' | 'on' | 'off';
+export type RulesCardSetting = 'always' | 'first' | 'off';
+export const TOUCH_CONTROLS_VALUES: readonly TouchControlsSetting[] = ['auto', 'on', 'off'];
+export const RULES_CARD_VALUES: readonly RulesCardSetting[] = ['always', 'first', 'off'];
+
+/** Settings that hold one of a fixed list of strings. */
+const ENUM_KEYS: Partial<Record<SettingsKey, readonly string[]>> = {
+  touchControls: TOUCH_CONTROLS_VALUES,
+  rulesCard: RULES_CARD_VALUES,
+};
 
 export const SETTINGS_STORAGE_KEY = 'action-arcade.settings.v1';
 export const SETTINGS_VERSION = 1;
@@ -33,6 +50,9 @@ export function defaultSettings(): SettingsData {
     highContrastTags: false,
     integerScaling: false,
     rumble: true,
+    touchControls: 'auto',
+    rulesCard: 'always',
+    rulesSeen: {},
     bindings: null,
     lastMatchSettings: {},
     lastCharacterByDevice: {},
@@ -75,6 +95,8 @@ function sanitize(raw: unknown): SettingsData {
     if (key === 'bindings') {
       if (v === null) o[key] = null;
       else if (isPlainObject(v) && validBindingTable(v.kb1) && validBindingTable(v.kb2)) o[key] = clone(v);
+    } else if (ENUM_KEYS[key]) {
+      if (typeof v === 'string' && ENUM_KEYS[key]!.includes(v)) o[key] = v;
     } else if (typeof def === 'number') {
       if (typeof v === 'number' && Number.isFinite(v)) o[key] = UNIT_KEYS.includes(key) ? clamp01(v) : v;
     } else if (typeof def === 'boolean') {

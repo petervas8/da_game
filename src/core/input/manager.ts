@@ -3,7 +3,7 @@ import { BUTTON_IDS, emptyButtons, neutralInput, type ButtonId, type ButtonMap, 
 import { t } from '@/core/i18n';
 import type { Settings } from '@/core/settings';
 import { clampLength, digitalVector, digitalWithHysteresis, type Vec } from './analog';
-import { cloneTable, defaultBindings, mergeStored, type BindingTable } from './bindings';
+import { cloneTable, defaultBindings, mergeStored, storedCodes, type BindingTable } from './bindings';
 import { padInfo, readPad, type GlyphFamily } from './gamepad';
 import type {
   Clock, DeviceEvent, GamepadSnapshot, GamepadSource, InputDeviceInfo, InputManager, KeyboardScheme,
@@ -18,6 +18,8 @@ export const MENU_REPEAT_INTERVAL_MS = 120;
  */
 export const SAMPLE_STALE_MS = 250;
 export const MAX_PADS = 4;
+/** Id of the on-screen touch device. */
+export const TOUCH_DEVICE_ID = 'touch';
 
 /** Keys that also act as menu confirm/back for menu('any'), but only while no scheme binds them. */
 export const MENU_EXTRA_CONFIRM = ['Enter', 'NumpadEnter', 'Space'];
@@ -363,7 +365,7 @@ export class InputManagerCore implements InputManager {
   // ------------------------------------------------------------------ queries
 
   devices(): InputDeviceInfo[] {
-    const order = (d: InputDeviceInfo) => (d.kind === 'keyboard' ? 0 : d.kind === 'gamepad' ? 1 : 2);
+    const order = (d: InputDeviceInfo) => (d.kind === 'keyboard' ? 0 : d.kind === 'gamepad' ? 1 : d.kind === 'touch' ? 2 : 3);
     return [...this.devs.values()].map((d) => ({ ...d.info })).sort((a, b) => order(a) - order(b));
   }
 
@@ -438,10 +440,28 @@ export class InputManagerCore implements InputManager {
       do vid = `virt${this.virtCounter++}`;
       while (this.devs.has(vid));
     }
+    return this.makeHandle(vid, 'virtual');
+  }
+
+  removeVirtualDevice(id: string): void {
+    this.removeHandle(id, 'virtual');
+  }
+
+  /** The touch layer drives this device. Calling it twice returns a handle to the same device. */
+  addTouchDevice(): VirtualDevice {
+    return this.makeHandle(TOUCH_DEVICE_ID, 'touch');
+  }
+
+  removeTouchDevice(): void {
+    this.removeHandle(TOUCH_DEVICE_ID, 'touch');
+  }
+
+  private makeHandle(vid: string, kind: 'virtual' | 'touch'): VirtualDevice {
     let dev = this.devs.get(vid);
-    if (dev && dev.info.kind !== 'virtual') throw new Error(`[input] device id '${vid}' is taken by a real device`);
+    if (dev && dev.info.kind !== kind) throw new Error(`[input] device id '${vid}' is taken by a real device`);
     if (!dev) {
-      dev = new Device({ id: vid, kind: 'virtual', label: t('device.virtual', { id: vid }), glyphs: 'generic', connected: true }, () => this.clock());
+      const label = kind === 'touch' ? t('device.touch') : t('device.virtual', { id: vid });
+      dev = new Device({ id: vid, kind, label, glyphs: 'generic', connected: true }, () => this.clock());
       this.devs.set(vid, dev);
       this.emit('connected', vid);
     }
@@ -464,9 +484,9 @@ export class InputManagerCore implements InputManager {
     };
   }
 
-  removeVirtualDevice(id: string): void {
+  private removeHandle(id: string, kind: 'virtual' | 'touch'): void {
     const dev = this.devs.get(id);
-    if (!dev || dev.info.kind !== 'virtual') return;
+    if (!dev || dev.info.kind !== kind) return;
     this.devs.delete(id);
     if (this.lastActive === id) this.lastActive = null;
     this.emit('disconnected', id);
@@ -557,7 +577,8 @@ export class InputManagerCore implements InputManager {
 
   private loadBindings(): Record<KeyboardScheme, BindingTable> {
     const stored = this.settings.get('bindings');
-    return { kb1: mergeStored('kb1', stored?.kb1), kb2: mergeStored('kb2', stored?.kb2) };
+    const taken = new Set([...storedCodes(stored?.kb1), ...storedCodes(stored?.kb2)]);
+    return { kb1: mergeStored('kb1', stored?.kb1, taken), kb2: mergeStored('kb2', stored?.kb2, taken) };
   }
 
   // ------------------------------------------------------------------ rumble

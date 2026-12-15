@@ -1,0 +1,51 @@
+{
+  "mode": "sprite",
+  "output": "games/chaos-crew/obs_nakatomato.png",
+  "prompt_file": "art_src/prompts/story_a.md",
+  "rows": [
+    {
+      "path": "props/nakatomato.png",
+      "chroma": "green",
+      "boxes": [
+        [52, 376, 307, 706]
+      ],
+      "size": [96, 112],
+      "names": [
+        "obs_tree"
+      ]
+    },
+    {
+      "path": "props/nakatomato.png",
+      "chroma": "green",
+      "boxes": [
+        [403, 411, 686, 690]
+      ],
+      "size": [56, 64],
+      "names": [
+        "obs_copier"
+      ]
+    },
+    {
+      "path": "props/nakatomato.png",
+      "chroma": "green",
+      "boxes": [
+        [740, 425, 1057, 694]
+      ],
+      "size": [64, 56],
+      "names": [
+        "obs_cubicle"
+      ]
+    },
+    {
+      "path": "props/nakatomato.png",
+      "chroma": "green",
+      "boxes": [
+        [761, 741, 1016, 1062]
+      ],
+      "size": [40, 52],
+      "names": [
+        "obs_gifts"
+      ]
+    }
+  ]
+}

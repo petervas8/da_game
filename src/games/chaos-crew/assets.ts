@@ -1,18 +1,16 @@
 import type * as Phaser from 'phaser';
+import { loadMiniCharacterAssets } from '@/core/characters';
 import { assetUrl, hasAsset, loadAtlasIfPresent, loadImageIfPresent, loadSheetIfPresent } from '@/core/assets';
 import { ensureTexture } from '@/core/ui/pixelTex';
-import { ARENA_IDS, ARENAS } from './data/arenas';
+import { THEME_IDS, THEMES } from './data/arenas';
 import { GUEST_TYPES } from './data/guests';
 import { floor, obstacleFrames } from './scene/arenaArt';
 import { fxFrames, hudFrames, powerupFrames } from './scene/fxArt';
 import { guestFrames, sashFrames, vipFrame } from './scene/guestArt';
 import { buildAtlas, buildImage, type FrameDef } from './scene/pix';
-import type { ArenaId } from './sim';
+import { bouncerFrames, storyAccentFrames } from './scene/storyArt';
 
 const dir = 'games/chaos-crew/';
-export const props: Record<ArenaId, string> = {
-  wedding_hall: 'obs_wedding', rooftop_party: 'obs_rooftop', street_parade: 'obs_street',
-};
 
 // FrameDef is also the size manifest for mixed-size atlases. Keep local accents
 // separate so that installing a painted atlas never removes a code-only frame.
@@ -30,18 +28,32 @@ const atlases: Record<string, FrameDef[]> = {
   fx_chaos: split(fxFrames(), /^(line_|guest_|tail_|catch_|fx_flame|fx_note)/),
   hud_chaos: split(hudFrames(GUEST_TYPES), /^(head_|tick|heart_warn)/),
   powerups: powerupFrames(),
-  obs_wedding: obstacleFrames.wedding_hall,
-  obs_rooftop: obstacleFrames.rooftop_party,
-  obs_street: obstacleFrames.street_parade,
+  ...obstacleFrames,
+  // Bouncer placeholder (awaiting art): a painted `cc_bouncer` atlas with the same frame names wins.
+  cc_bouncer: bouncerFrames,
   chaos_accents: accents,
+  // Local-only story accents (lasers, elevator doors): never replaced by painted atlases.
+  chaos_story: storyAccentFrames,
 };
 const images: FrameDef[] = [
   ...GUEST_TYPES.map(vipFrame),
-  ...ARENA_IDS.map(id => ({ name: ARENAS[id].floorKey, w: 960, h: 540, paint: p => floor(p, id) } satisfies FrameDef)),
+  ...THEME_IDS.map(id => ({ name: THEMES[id].floorKey, w: 960, h: 540, paint: p => floor(p, id) } satisfies FrameDef)),
 ];
 
+/**
+ * UPDATE_3: guests, sashes and props are the 2/3-size `_mini` files (made offline by the pipelines).
+ * The texture keys stay the same, so the scene asks for `guests` and `obs_wedding` as before. The
+ * full-size files are left on disk but no longer loaded.
+ */
+const isMini = (key: string) => key === 'guests' || key === 'guest_sash' || key.startsWith('obs_');
+
 export function preload(scene: Phaser.Scene): void {
-  for (const key of Object.keys(atlases)) loadAtlasIfPresent(scene, key, dir + key + '.png');
+  // The seats' heroes: `<id>_mini` atlases. A hero without shipped mini art gets a stand-in later.
+  loadMiniCharacterAssets(scene.load);
+  for (const key of Object.keys(atlases)) {
+    if (key === 'chaos_accents' || key === 'chaos_story') continue;
+    loadAtlasIfPresent(scene, key, dir + key + (isMini(key) ? '_mini' : '') + '.png');
+  }
   for (const f of images) loadImageIfPresent(scene, f.name, dir + f.name + '.png');
   const anchors = dir + 'guest_sash_anchors.json';
   if (hasAsset(anchors)) scene.load.json('guest_sash_anchors', assetUrl(anchors));

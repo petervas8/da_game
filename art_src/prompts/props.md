@@ -292,3 +292,21 @@ Make an original pixel art production sprite sheet for Action Arcade. Image 1 is
 References art_src/style/style_ref.png
 
 Make an original pixel art production sprite sheet for Action Arcade. Image 1 is the style reference only. Match its chunky 90s arcade pixel clusters, expressive shapes, deep blue-black closed outline, top-left golden edge light, three hard tones per material and purple shadows. Very low resolution designs enlarged nearest-neighbor. No text, letters, logos, borders, ground, cast shadow, gradients, blur, watermark, UI or scenery. Pure uniform #00FF00 chroma green everywhere behind and between separate sprites. No green in subjects. Big clear margins on all sides and wide blank gutters. Ultra wide landscape. Exactly three separate traffic markings from a street parade race, laid out on green. TOP ROW one thin long, perfectly horizontal rectangular strip filled completely with alternating broad diagonal yellow and black hazard stripes, 14 times wider than tall, edge to edge straight clean stripes. BOTTOM ROW exactly two short wide chunky right-pointing arrowhead chevrons, side by side, isolated. Both same shape. First bright vermilion red, second golden yellow with light yellow bevelled upper face. Each chevron is a bold, crisp and fat > shape for a tiny road marking 16px wide x 12px tall. Straight-on orthographic top view, no perspective, no shadows. No other objects.
+
+## Action Arena finishers.png and projectiles.png
+
+Original arcade game pixel art sprite atlas on uniform solid pure magenta #ff00ff chroma background. EXACTLY 5 equal columns by 5 equal rows, square. Each object isolated centered within its own equal square cell with 15% clear margin. No borders, text, ground shadows, glow or labels. Bold chunky 16-bit pixel clusters, dark violet black thick closed outlines, saturated bright colors, three flat shades, top left light. Detailed playful comic gag props. One object per cell, left to right rows:
+steel anvil, red barber chair, blue error CRT monitor with sad face, full wooden bookshelf, huge cracked rock
+yellow mop bucket, pink tiered wedding cake, goofy yellow rubber chicken, film clapperboard, wooden crate
+closed silver elevator doors with red arrow, red handbag gold latch, striped party hat, upright black piano, pink dismissal letter with red X
+red gift sack, server rack with green lamps, snowball, red rubber office stamp, bent brass steam pipe
+gold ticket, black tyre, gold whistle, flying green banknotes and gold coins burst, wide pale swirling dust ring
+
+Original arcade game pixel art sprite atlas on uniform solid pure magenta #ff00ff chroma background. EXACTLY 5 equal columns by 7 equal rows, portrait 5:7. Each object isolated centered within its own equal square cell with 15% clear margin. No borders, text, ground shadows, glow or labels. Bold chunky 16-bit pixel clusters, dark violet black thick closed outlines, saturated bright colors, three flat shades, top left light. Very simple tiny icons for 14px sprites. One object per cell, left to right rows:
+silver screw bolt, horizontal red ribbon bookmark, stack of books, wooden arrow pointing right, orange fire streak to right
+green stack of bills gold band, cyan chi orb, black coal with red lava crack, neon green code cube, colorful confetti cluster
+cookie, horizontal red feather dart pointing right, red mechanical punch fist facing right, cyan soap foam, round purple cartoon bomb with fork emblem
+garlic bulb, blue holy water flask gold cross, silver hubcap, yellow industrial robot fist facing right, yellow speed streak pointing right
+horizontal silver sewing needle, square rope net, diagonal blue pen, horizontal pencil pointing right, pink rose petal
+purple pixel cube, black cartoon bomb lit fuse, open red scissors pointing right, metal scrap, blue energy shot to right
+snowball, horizontal silver office staple, gold theatre mask trophy on pedestal, horizontal wavy leather whip, rolling black soot cloud

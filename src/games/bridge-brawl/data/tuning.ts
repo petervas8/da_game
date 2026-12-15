@@ -77,6 +77,12 @@ export const TUNING = {
 
   bumper: { radius: 10 },
 
+  /** The security drone (Update 2). Patrol limits keep it away from the shields. */
+  drone: { radius: 12, minX: 110, maxX: 850, maxSpeed: 300 },
+
+  /** A sliding band waits while a ball is inside it, but never longer than this many ticks. */
+  moverMaxWait: 60,
+
   /** Settings limits. */
   steps: { min: 4, max: 10, default: 8 },
   levels: { min: 1, max: 9, default: 3 },

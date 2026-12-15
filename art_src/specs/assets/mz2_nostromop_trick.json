@@ -1,0 +1,27 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/mz2_nostromop_trick.png",
+  "prompt_file": "art_src/prompts/mz2_kits.md",
+  "rows": [
+    {
+      "path": "props/mz2_nostromop.png",
+      "chroma": "magenta",
+      "boxes": [
+        [
+          958,
+          985,
+          1216,
+          1224
+        ]
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "names": [
+        "slime"
+      ],
+      "padding": 2
+    }
+  ]
+}

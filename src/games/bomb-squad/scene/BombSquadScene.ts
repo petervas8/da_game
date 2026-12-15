@@ -7,6 +7,8 @@ import * as Phaser from 'phaser';
 import { GAME_W, PLAYER_LABELS, type InputFrame } from '@/core/contracts';
 import { audio } from '@/core/audio';
 import { MatchScene } from '@/core/game/MatchScene';
+import { prebakeRims, quietBackdrop } from '@/core/fx';
+import { progress } from '@/core/progress';
 import { flags } from '@/core/game/flags';
 import { t } from '@/core/i18n';
 import { input } from '@/core/input';
@@ -17,7 +19,7 @@ import { getCharacter } from '@/data/characters';
 import { bombSquadDef } from '../def';
 import { createBombSquadSim, bombBot, type BombEvent, type BombSquadSim, type PowerUpKind } from '../sim';
 import type { ArenaId } from '../data/arenas';
-import { bgKey, ensureArenaTextures, ensureBombTextures } from '../assets';
+import { bgKey, ensureArenaTextures, ensureBombTextures, SPRITES } from '../assets';
 import { LAMPS } from './art/backdrop';
 import { Actors } from './Actors';
 import { Field, OX, OY, tileX, tileY } from './Field';
@@ -74,6 +76,11 @@ export class BombSquadScene extends MatchScene {
     this.field.build(s, s.players.map((p) => p.corner), this.seatIndices());
     this.actors.reset(s);
     this.actors.snapshot(s);
+    // UPDATE_2 pop: the stage behind the board recedes; the board floor steps down a little so
+    // heroes, bombs and power-ups (rimmed in Actors / Field) read first.
+    quietBackdrop(this, { depth: 7, amount: 0.36 });
+    quietBackdrop(this, { depth: 11, amount: 0.2, x: OX, y: OY, w: 15 * 48, h: 11 * 48 });
+    prebakeRims(this, [SPRITES]);
     this.draw(0, 0);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.onShutdown, this);
   }
@@ -165,11 +172,21 @@ export class BombSquadScene extends MatchScene {
           this.hurryMusic = false;
           audio.music('bomb', { fadeMs: 400 });
         }
+        const row = e.levelId ? bombSquadDef.ladder?.find((l) => l.id === e.levelId) : undefined;
+        if (row) {
+          // Ladder: every round, round 1 too, says which level it is and what is new about it.
+          this.showBanner(t('bomb.level', { n: e.level, total: s.ladderTotal, name: row.name }), {
+            subtitle: e.round > 1 ? t('bomb.level_round', { n: e.round, intro: row.intro ?? '' }) : row.intro ?? '', ms: e.round > 1 ? 1400 : 1500,
+            sfx: e.round > 1 ? 'drumroll' : undefined, y: 200,
+          });
+        }
         if (e.round > 1) {
           const last = s.players.every((p) => p.wins === s.winsNeeded - 1);
-          this.showBanner(last ? t('bomb.final_round') : t('bomb.round', { n: e.round }), {
-            subtitle: this.arenaLine(e.arena), ms: 1000, sfx: 'drumroll', y: 200,
-          });
+          if (!row) {
+            this.showBanner(last ? t('bomb.final_round') : t('bomb.round', { n: e.round }), {
+              subtitle: this.arenaLine(e.arena), ms: 1000, sfx: 'drumroll', y: 200,
+            });
+          }
           if (last) audio.announce('final_round', { priority: 1 });
           else if (e.round <= 5) audio.announce(`round_${e.round}`, { priority: 1 });
         }
@@ -280,7 +297,20 @@ export class BombSquadScene extends MatchScene {
         this.fx.shake(2, 90);
         break;
       }
+      case 'vent_push': {
+        audio.sfx('whoosh', { pan: this.pan(e.x), volume: 0.5 });
+        this.fx.burst(tileX(e.x), tileY(e.y), 'dust', { count: 4 });
+        break;
+      }
+      case 'lava_erupt': {
+        audio.sfx('bs_boom', { pan: this.pan(e.x), volume: 0.45, rate: 0.75 });
+        this.fx.burst(tileX(e.x), tileY(e.y), 'smoke', { count: 4 });
+        this.fx.burst(tileX(e.x), tileY(e.y), 'spark', { tint: 0xf79617, count: 6 });
+        this.fx.shake(1, 80);
+        break;
+      }
       case 'round_end':
+        this.recordLevel(s.levelId);
         this.onRoundEnd(e.winner);
         break;
       case 'match_end':
@@ -289,6 +319,13 @@ export class BombSquadScene extends MatchScene {
       default:
         break;
     }
+  }
+
+  /** A finished ladder round counts for the saved progress when a human played it (never when quit). */
+  private recordLevel(levelId: string): void {
+    const ladder = bombSquadDef.ladder;
+    if (!levelId || !ladder || !this.matchConfig.players.some((p) => !p.isBot)) return;
+    progress.recordFinished(bombSquadDef.id, ladder, levelId);
   }
 
   private arenaLine(arena: ArenaId): string {

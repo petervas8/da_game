@@ -21,6 +21,30 @@ export const GUESTS: Record<GuestType, GuestDef> = {
   dog: { id: 'dog', nameKey: 'guest_dog', weight: 1, walkAnimRate: 1.5 },
 };
 
+/**
+ * Each guest type has its own dance (UPDATE_2 section 6). The frames come from the `guests` atlas
+ * (`<type>_dance_0..7`); these numbers add the body motion on top. Pixels, at 60 ticks per second.
+ *  - fps: dance frames per second;
+ *  - hop: height of a hop on every `hopEvery` frames (flower kid hops, DJ pumps);
+ *  - sway: side-to-side pixels (granny's twist, the waiter's tray spin).
+ * The spins themselves are drawn in the frames, so the scene never mirrors a dance mid-loop.
+ */
+export interface DanceDef {
+  name: string;
+  fps: number;
+  hop: number;
+  hopEvery: number;
+  sway: number;
+}
+
+export const DANCES: Record<GuestType, DanceDef> = {
+  waiter: { name: 'Tray spin', fps: 8, hop: 1, hopEvery: 4, sway: 2 },
+  granny: { name: 'Twist', fps: 7, hop: 0, hopEvery: 2, sway: 3 },
+  dj: { name: 'Headphone pump', fps: 9, hop: 3, hopEvery: 2, sway: 0 },
+  flower_kid: { name: 'Hop and scatter petals', fps: 8, hop: 6, hopEvery: 4, sway: 1 },
+  dog: { name: 'Spin on hind legs', fps: 10, hop: 2, hopEvery: 8, sway: 0 },
+};
+
 export const GUEST_TRAITS: readonly GuestTrait[] = ['normal', 'speedy', 'dancing'];
 
 export interface PowerUpDef {
@@ -56,6 +80,14 @@ export const chaosStrings: Record<string, string> = {
   arena_wedding_hall: 'Wedding Hall',
   arena_rooftop_party: 'Rooftop Party',
   arena_street_parade: 'Street Parade',
+  arena_doomas_manor: 'Le Doomas Manor',
+  arena_nakatomato: 'Nakatomato Plaza',
+  arena_incontinental: 'The Incontinental',
+  arena_volcano_lair: "Dr. Nope's Volcano Lair",
+  crash_bouncer: 'Bounced!',
+  elevator: 'Ding! {n} guests',
+  lights_out: 'Lights out!',
+  spotlight: 'Spotlight!',
   level_n: 'Level {n}',
   level_bonus: 'Bonus Round!',
   vip_is: 'VIP: {guest}',

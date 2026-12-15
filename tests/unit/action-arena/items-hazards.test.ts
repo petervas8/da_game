@@ -73,16 +73,16 @@ describe('items', () => {
     expect(sim.state.fighters[1].bubble).toBe(false);
   });
 
-  it('Prop Bomb: pick up with X, throw with X, explodes on a foe', () => {
+  it('Prop Bomb: pick up with L1, throw with L1, explodes on a foe', () => {
     const { sim, pads } = makeSim();
     place(sim, 0, 300, 1); place(sim, 1, 460, -1);
     const bomb = dropItem(sim, 'bomb', 300);
     step(sim, pads, 5);
-    const e1 = tap(sim, pads, 0, 'x');
+    const e1 = tap(sim, pads, 0, 'l');
     expect(e1.some((e) => e.type === 'itemPickup' && e.kind === 'bomb')).toBe(true);
     expect(sim.state.fighters[0].heldItem).toBe(bomb.id);
     step(sim, pads, 3);
-    const ev = [...tap(sim, pads, 0, 'x'), ...step(sim, pads, 40)];
+    const ev = [...tap(sim, pads, 0, 'l'), ...step(sim, pads, 40)];
     expect(ev.some((e) => e.type === 'itemThrow')).toBe(true);
     expect(ev.some((e) => e.type === 'itemExplode')).toBe(true);
     expect(sim.state.fighters[1].damage).toBeGreaterThan(10);
@@ -93,7 +93,7 @@ describe('items', () => {
     place(sim, 0, 300, 1);
     dropItem(sim, 'bomb', 300);
     step(sim, pads, 5);
-    tap(sim, pads, 0, 'x');
+    tap(sim, pads, 0, 'l');
     const ev = step(sim, pads, 60 * 5 + 5);
     expect(ev.some((e) => e.type === 'itemExplode')).toBe(true);
     expect(sim.state.fighters[0].damage).toBeGreaterThan(10);

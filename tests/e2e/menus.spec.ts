@@ -92,7 +92,7 @@ test('pad tour, keyboard conflicts and saved preferences', async ({ page }) => {
       await tap(page, 'x');
       await tap(page, 'y');
       await tap(page, 'a');
-      expect(await page.evaluate(() => (window as any).__AA__.game.scene.getScene('Gallery').figure.sprite.texture.key)).toBe('major_v1');
+      expect(await page.evaluate(() => (window as any).__AA__.game.scene.getScene('Gallery').figure.sprite.texture.key)).toBe('slayclaus_v1'); // left from the first hero wraps to the last one
     } else if (key === 'Settings') {
       await tap(page, 'left');
       expect(await page.evaluate(() => (window as any).__AA__.settings.get('masterVolume'))).toBe(0.7);
@@ -162,6 +162,8 @@ test('four pads, shared hero, two complete matches and a return to the game grid
   await tap(page, 'start');
   await scene(page, 'CharacterSelect');
   await tap(page, 'right', 0, 1, 2, 3);
+  // The grid has 6 columns: tuxinator (col 4) needs a second step to wrap to the first hero.
+  await tap(page, 'right', 1);
   await tap(page, 'left', 0);
   await tap(page, 'a', 0, 1);
   const picks = await seats(page);
@@ -177,6 +179,7 @@ test('four pads, shared hero, two complete matches and a return to the game grid
   await tap(page, 'start');
   await scene(page, 'MatchSettings');
   await tap(page, 'down');
+  await tap(page, 'down'); // row 1 is "Start at level" since Update 2
   await tap(page, 'right');
   await shot(page, 'match_settings');
   await tap(page, 'start');

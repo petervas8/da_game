@@ -715,3 +715,264 @@ BOTTOM RIGHT: Normal idle like reference.
 ```text
 One bulging furious eye, one twitching eye squeezed shut, cheek scar and teeth bared in a drill sergeant snarl. Include whole campaign hat, gold stud and top of silver shoulder.
 ```
+
+## Combat sheet (any hero)
+
+The optional fourth six-pose sheet for Action Arena v2. It has the same layout as Move, Fight and Extra, so it goes through the same pipeline. Save the untouched PNG as `art_src/raw/characters/<id>_combat.png`. The pipeline picks it up by that name (no spec change) and adds six frames to the hero atlas in this cell order: `crouch_0`, `low_0`, `kick_0`, `kick_1`, `uppercut_0`, `throw_0`.
+
+Attach `art_src/style/style_ref.png` first and `art_src/style/<id>.png` second. Join Shared style + the hero's own `subject` block + Grid + the block below, with one newline between blocks and no headings. Keep the hero's chroma key (magenta for green clothing: replace the chroma phrase as in the other templates). Same standing scale as the other sheets: figure standing height 360 pixels in the 1536 by 1024 canvas, so the crouch is shorter and the kicks are wider, never bigger. Feet or the lowest point of the body on the same baseline in each row. Keep the hero's signature prop only if the hero carries it in idle (hold it low and out of the way), otherwise stowed out of sight. Keep every limb and the prop inside its own cell with clear gaps, and keep facing RIGHT. For the kicks, the extended leg may reach far to the right, so keep the body left of centre in that cell.
+
+```text
+TOP LEFT: Crouch. Squat deep and compact with knees bent and rump low, back straight, head up looking right, both fists up guarding chin and chest. About two thirds of standing height. Both feet flat and planted.
+TOP MIDDLE: Low kick, a crouching sweep. Stay low in a deep crouch, near hand planted on the ground in front, far leg swung out fully straight along the ground to the right with a big foot, other knee tucked under body.
+TOP RIGHT: Front kick. Stand on the far leg, lean back a little, near leg snapped straight out to the right at waist height with a big foreshortened foot, near fist by chin, far fist guarding.
+BOTTOM LEFT: Heavy roundhouse kick. Spin on the planted far foot, near leg swung wide and fully extended out to the right at head height, torso leaning back to the left for balance, arms flung out, determined face.
+BOTTOM MIDDLE: Uppercut. Bend the knees low then leap, near fist driven straight UP above the head with the whole body stretched upward, feet just off the ground, far fist back by hip, mouth wide open in a shout.
+BOTTOM RIGHT: Throw. Planted wide stance, lean forward to the right, both arms reaching far out in front at chest height with open grabbing hands as if gripping an unseen opponent about to be lifted. No opponent, no effects.
+```
+
+Notes for the art agent:
+
+- Poses 1 and 2 are the low poses. A hero with a big hat, crest or tail keeps it. Do not shrink the head.
+- Same face, same costume and same palette as the other sheets. No new props, no impact stars, no speed lines, no dust.
+- Check that the head size matches the idle and that no pose touches a cell edge before saving. A pose that splits or touches its neighbour fails the pipeline ("No gutter"): redraw the sheet.
+- The tool centres each pose on the feet anchor and puts its lowest pixel on the ground line. After the first build, use `nudges` in the spec (`"kick_1": [-6, 0]`, a negative y lifts the airborne uppercut) to move a pose. Look at `art_src/review/<id>_contact.png`: it now has eight rows.
+- Build and check: `flock art_src/.pipeline.lock python3 tools/sprite_pipeline.py --both <id>` then `python3 tools/check_sprites.py <id>`.
+
+## smirk (Update 3)
+
+Use Shared style + Idle with the lineup alone. Use both references for the standard Move, Fight, Extra, Portrait and Combat templates. Replace green with magenta and #00ff00 with #ff00ff in Shared style, Grid and Portrait.
+
+### smirk idle
+
+```text
+Use image 1 for style and proportions only. Draw ONE new original full-body sprite centered in a square canvas, three-quarter view facing screen RIGHT, idle ready stance with both feet planted, entire silhouette inside frame with wide empty margins. A lean, absurdly theatrical adult actor lost in a toy war movie. Natural fair peach skin, no makeup or face paint. Chestnut curls, arched tragic eyebrows, smug toothy smile and a huge brown curled stick-on moustache peeling away on one side. Dented olive helmet with a cream strip showing a single gold star symbol only. Torn sleeveless olive camo shirt, diagonal bandolier of chunky golden rubber toy prop bullets, rolled cream script at belt, short olive trousers and dark boots. Near fist down, far hand to screen right proudly holds a golden acting trophy: a laughing theatre mask atop a little gold plinth. No letters or writing anywhere. Original cartoon, no ethnic disguise.
+```
+
+### smirk subject
+
+```text
+Use image 1 for style only. The ONLY subject is the exact hero from image 2: Smirk Lazarus, lean theatrical actor with natural fair peach skin, no makeup, no face paint, no ethnic disguise. Chestnut curls, arched tragic eyebrows, toothy grin and huge curled brown moustache peeling on one side. Dented olive helmet with a single gold star symbol on cream patch, torn sleeveless olive camo shirt, golden rubber prop bandolier, rolled cream script at belt, dark boots. Laughing gold theatre mask trophy on plinth in idle and signature poses, stowed out of sight when hands are busy. Keep the same compact body, costume, palette, facial features and head size in all poses. No lettering.
+```
+
+### smirk extra
+
+```text
+TOP LEFT: Golden Statuette windup. Lean back dramatically, raise laughing gold theatre mask trophy behind head, ready to fling it.
+TOP MIDDLE: Release. Lunge to screen right throwing the golden trophy, base of trophy still touching fingertips of outstretched hand. No effects.
+TOP RIGHT: Action, extend one arm forward to screen right to toss an unseen object with open hand.
+BOTTOM LEFT: Victory. Stand tall, huge grin, hold the trophy beside head like an actor giving an acceptance speech, other hand over heart.
+BOTTOM MIDDLE: Same victory but lift that trophy triumphantly overhead, eyes squeezed shut with joy, keep other hand over heart and feet planted in identical position.
+BOTTOM RIGHT: Normal idle like reference.
+```
+
+### smirk expression
+
+```text
+Theatrically tragic raised brows, smug toothy grin. Show the peeling corner of the brown moustache, curls, whole helmet with star symbol and top of the bandolier. No trophy in portrait.
+```
+
+## bossman (Update 3)
+
+Use Shared style + Idle with the lineup alone. Use both references for the standard Move, Fight, Extra, Portrait and Combat templates. Replace green with magenta and #00ff00 with #ff00ff in Shared style, Grid and Portrait.
+
+### bossman idle
+
+```text
+Use image 1 for style and proportions only. Draw ONE new original full-body sprite centered in a square canvas, three-quarter view facing screen RIGHT, idle ready stance with both feet planted, entire silhouette inside frame with wide empty margins. A furious very stocky bald cartoon movie studio boss. Completely bald shiny round dome, tiny ears, enormous thick black square glasses with clear lenses framing angry eyes, clenched teeth, absurdly big chin. Tan open dress shirt with wide collar and rolled-up short sleeves, dark tufts of hair on exposed chest, very hairy forearms and knuckles, two thick gold chains, huge gold wristwatch, high pleated chocolate brown slacks, black shoes. In his far hand to screen right a huge black 1980s brick mobile phone with long antenna and big blank keypad buttons, held upright beside his face. A thick bundle of mint banknotes with a gold band tucked into his belt. Other fist down. No text, numbers, logos or symbols. Original toy shapes.
+```
+
+### bossman subject
+
+```text
+Use image 1 for style only. The ONLY subject is the exact hero from image 2: Les Bossman, furious stocky bald cartoon movie studio boss. Completely bald shiny round dome, huge thick black square glasses with clear lenses framing angry eyes, enormous chin. Tan open dress shirt with rolled sleeves, hairy chest, hairy forearms and knuckles, gold chains and huge gold watch on near wrist, mint cash bundle at belt, pleated chocolate brown slacks, black shoes. Huge black brick mobile phone with long antenna and blank buttons in idle and signature poses, stowed out of sight when hands are busy. Keep the same compact body, costume, palette, facial features and head size in all poses. No text or numbers.
+```
+
+### bossman extra
+
+```text
+TOP LEFT: Speakerphone Scream windup. Lean back, cheeks puffed drawing breath, hold huge black brick mobile phone in front of face with far hand, near fist pulled back.
+TOP MIDDLE: Release. Lunge to screen right, mouth as wide open as possible, yelling into the brick phone thrust forward. No effects.
+TOP RIGHT: Action, extend one arm forward to screen right to toss an unseen object with open hand.
+BOTTOM LEFT: Victory. Joyful disco dance with huge grin, near index finger pointing diagonally down across body, far hand on hip, both shoes planted. Phone stowed.
+BOTTOM MIDDLE: Same dance but near index finger now points diagonally up to the sky on screen left, keep huge grin, far hand on hip and feet planted in identical position. Phone stowed.
+BOTTOM RIGHT: Normal idle like reference.
+```
+
+### bossman expression
+
+```text
+Eyes bulging behind thick black glasses, one brow higher, huge mouth shouting furiously, prominent lower jaw. Include whole bald dome and top of the gold chains. No phone in portrait.
+```
+
+## slayclaus (Update 3)
+
+Use Shared style + Idle with the lineup alone. Use both references for the standard Move, Fight, Extra, Portrait and Combat templates. Use green throughout.
+
+### slayclaus idle
+
+```text
+Use image 1 for style and proportions only. Draw ONE new original full-body sprite centered in a square canvas, three-quarter view facing screen RIGHT, idle ready stance with both feet planted, entire silhouette inside frame with wide empty margins. A huge burly grumpy Santa toy, weary heavy white eyebrows, one purple bruised eye and one glaring eye, big rosy nose, messy white beard and a clenched scowl. Floppy red cap with cream pompom, battered torn bright red short coat with dirty white fur trim, black fingerless gloves on giant fists, wide black belt with golden buckle, candy cane in holster, black boots. A tied tan gift sack on his back. His far hand holds a huge toy sledgehammer with a broad chunky dark steel head and red and white candy-stripe handle resting upright beside him to screen right, no higher than the hat. Near fist down. Original cartoon, simple bold shapes, no lettering.
+```
+
+### slayclaus subject
+
+```text
+Use image 1 for style only. The ONLY subject is the exact hero from image 2: Slay Claus, burly grumpy Santa toy with one purple bruised eye, thick white eyebrows, big rosy nose and messy white beard. Floppy red cap, torn bright red short coat with dirty white fur trim, black fingerless gloves, gold buckle and candy cane in holster at belt, black boots and tied tan sack on back. Huge dark steel toy sledgehammer with red and white candy-stripe handle in idle and signature poses, stowed out of sight when hands are busy. Keep the same compact body, costume, palette, facial features and head size in all poses. Keep wide empty gaps between all sprites.
+```
+
+### slayclaus extra
+
+```text
+TOP LEFT: The Naughty Stick windup. Lean back, raise huge toy hammer up behind head with both hands, ready for an overhead smash. Keep hammer inside cell.
+TOP MIDDLE: Release. Wide low lunge, swing the same hammer down, both hands on candy-striped handle, steel head hitting the floor to the right of his boots. No effects.
+TOP RIGHT: Action, extend one arm forward to screen right to toss an unseen object with open hand. No hammer.
+BOTTOM LEFT: Victory. Stand tall, huge weary grin, near fist raised triumphantly beside head, far hand on the upright hammer like idle.
+BOTTOM MIDDLE: Same victory but pump that fist straight up above head, keep hammer and feet planted in identical position.
+BOTTOM RIGHT: Normal idle like reference.
+```
+
+### slayclaus expression
+
+```text
+Exhausted glare, one purple black eye, weary scowl showing gritted teeth, bright red nose, thick bushy white eyebrows and wild white beard. Include whole cap and pompom. No hammer in portrait.
+```
+
+## Combat sheet references and prompts for heroes 1–10
+
+For `mcpain`, `wuhoo`, `governator`, `bride`, `deadfool`, `tuxinator`, `wolfgang`, `germinator`, `riley`, `bones`, use the Combat sheet recipe above with the built-in image generator. Attach `art_src/raw/characters/<id>_move.png` as image 3 after the lineup and design. For `governator`, use “magenta margins” in Grid and the magenta backdrop in Shared style. Append this common block after the six poses, then the matching hero block below, each on a new line. McPain uses just the common block. These are the prompts for the accepted sheets.
+
+```text
+Image 3 is the same hero's existing sprite sheet. Match its scale, head size, outline, palette and grid exactly, with NEW poses as above. Keep feet on the same baseline within each row. Keep the two crouches low without shrinking the head. For all three kicks show a distinct straight leg reaching far out to the RIGHT with a large foot clearly beyond the fists. Body left of centre, clear gaps all around each sprite. Low sweep at floor level, front kick horizontal at belt level, heavy kick diagonally UP to head height. No new props or effects.
+```
+
+### wuhoo combat
+
+```text
+Pose emphasis for this tiny master: in TOP LEFT and TOP MIDDLE his big beard nearly touches his sandals, head low between his knees, hiding most of the robe, rump nearly on the ground, hat tilted left. These two sprites only 320 px tall including hat with large empty space above. BOTTOM MIDDLE: one enormous punching fist must rise visibly HIGH above the party hat, forearm vertical with elbow by ear, legs together trailing below. Keep his round head and big grin throughout.
+```
+
+### governator combat
+
+```text
+Push the contrast between poses. Knees high to the chest in both deep crouches, only 300 pixels tall with lots of room above the head. On uppercut, large fist clearly higher than the head, forearm vertical. Leave clear background between each pose and its neighbors. Match image 3’s MAGENTA background and keep the compact toy prop mounted behind him throughout.
+```
+
+### bride combat
+
+```text
+Push the contrast between poses. Knees high to the chest in both deep crouches, only 300 pixels tall with lots of room above the head. On uppercut, large fist clearly higher than the head, forearm vertical. Leave clear background between each pose and its neighbors. Keep both hands free throughout. Pin small red bouquet to belt. Show both chunky RED boots clearly on all kicks, veil flying left, dress as in image 3.
+```
+
+### deadfool combat
+
+```text
+Push the contrast between poses. Knees high to the chest in both deep crouches, only 300 pixels tall with lots of room above the head. On uppercut, large fist clearly higher than the head, forearm vertical. Leave clear background between each pose and its neighbors. As in the running poses of image 3, both hands are free, chicken stowed out of sight. Keep curled shoes clearly visible. Mask always has a playful toothy grin.
+```
+
+### tuxinator combat
+
+```text
+Push the contrast between poses. Knees high to the chest in both deep crouches, only 300 pixels tall with lots of room above the head. On uppercut, large fist clearly higher than the head, forearm vertical. Leave clear background between each pose and its neighbors. Squash round belly down low in the two crouches. Two orange webbed feet only per pose. For each kick stretch one navy leg far to right ending in a big bright orange webbed foot well clear of the white belly and flipper fists. Keep shiny sunglasses and all three fish.
+```
+
+### wolfgang combat
+
+```text
+Push the contrast between poses. Knees high to the chest in both deep crouches, only 300 pixels tall with lots of room above the head. On uppercut, large fist clearly higher than the head, forearm vertical. Leave clear background between each pose and its neighbors. Keep bow quiver, curled wig, moustache, red headband and costume as in the running poses of image 3. Hands free, violin stowed. Each kick has a dark boot at the very end of a long extended camo trouser leg.
+```
+
+### germinator combat
+
+```text
+Push the contrast between poses. Knees high to the chest in both deep crouches, only 300 pixels tall with lots of room above the head. On uppercut, large fist clearly higher than the head, forearm vertical. Leave clear background between each pose and its neighbors. The single friendly teal eye and blue smile mask remain clear throughout, even in uppercut. Keep his mop strapped behind him and his hands free. On each kick, the extended silver jointed leg ends in a large grey steel boot.
+```
+
+### riley combat
+
+```text
+Push the contrast between poses. Knees high to the chest in both deep crouches, only 300 pixels tall with lots of room above the head. On uppercut, large fist clearly higher than the head, forearm vertical. Leave clear background between each pose and its neighbors. CRITICAL asymmetric costume. In ALL six poses, including the uppercut, the large YELLOW loader arm is on the LEFT side of the picture, with a steel piston at the elbow. The smaller dark glove is on the RIGHT side of the picture. BOTTOM MIDDLE UPPERCUT: follow the jump in image 3 bottom right for which arm goes where. Only the yellow fist rises high up on screen LEFT beside her hair, clearly above the goggles; the small dark fist stays down at her belt on screen RIGHT. Bracing on yellow hand for sweep. Throw with one open yellow gauntlet and one open dark glove. Dark boots.
+```
+
+### bones combat
+
+```text
+Push the contrast between poses. Knees high to the chest in both deep crouches, only 300 pixels tall with lots of room above the head. On uppercut, large fist clearly higher than the head, forearm vertical. Leave clear background between each pose and its neighbors. Keep his round glasses, fedora, grinning jaw and red neckerchief clear. Both hands free with compact coiled whip tucked behind belt. Show a straight bony shin and big brown boot at the end of each extended kick. For the uppercut, one large bony fist punches above the hat. IMPORTANT for BOTTOM RIGHT: draw two clearly SEPARATE arms like a big open hug towards screen right, with a green gap between the arms. One open grabbing hand reaches up at eye height, the other open hand reaches forward at waist height. Both arms fully visible, one higher and one lower, NOT overlapped.
+```
+
+## Combat sheets for ohno through major
+
+Use the combat template with `art_src/raw/characters/<id>_move.png` as the third reference. Match the Grid standing height to the idle pose in that sheet. Use magenta for ohno, juan, creditor and major. Use green for the others.
+
+| Hero | Standing height in pixels |
+| --- | ---: |
+| ohno | 463 |
+| maxine | 472 |
+| juan | 428 |
+| yeti | 442 |
+| robochop | 434 |
+| ian | 432 |
+| shhnobi | 470 |
+| gran | 461 |
+| creditor | 458 |
+| major | 449 |
+
+Insert this block between Grid and the six poses. Append the hero’s block below after the poses. Ohno has no extra block.
+
+```text
+Use image 3 as the exact reference for sprite scale, head size, colors and outline. Draw six NEW unarmed poses in this exact order. All handheld items stowed out of sight. Keep the same head size even when crouching. Keep the body left of center for the three kicks so the fully stretched leg and big foot stick WAY OUT to screen RIGHT with a clear silhouette. Full figure visible, no overlap between sprites, leave clean gaps between rows and columns.
+```
+
+### maxine combat
+
+```text
+Each pose must have exactly ONE silver prosthetic leg and ONE black booted leg. In the top middle it is the silver leg extended out. Top right and bottom left the silver foot is planted, the black boot kicks.
+```
+
+### juan combat
+
+```text
+Keep scarf and coat tails short, blowing left around the back. Keep the legs clearly visible in front of the coat in each kick.
+```
+
+### yeti combat
+
+```text
+Allow enough clear green space between all six of these very wide figures. Emphasize the black trouser leg ending with a big black dress shoe with a glint of light on the toe, far to the right in each of the three kicks.
+```
+
+### robochop combat
+
+```text
+Both hands are armored in blue. Keep helmet crest and chest star. Leave a wedge of green between the two legs on each standing kick. Distinct oversized steel blue kicking boots.
+```
+
+### ian combat
+
+```text
+Short cape and hair streaming behind, leave clear space around each silhouette. Bare leg ends in a big brown boot kicked far to the right in each kick. No scissors, comb in belt.
+```
+
+### shhnobi combat
+
+```text
+The mask covers her mouth even during the uppercut. Keep her glasses on, and two pencils in her bun. Book is stowed behind her, both hands free.
+```
+
+### gran combat
+
+```text
+Each of the three kicks shows one visible fully extended leg with a VERY prominent fluffy cream slipper facing right at the end, well clear of her purple skirt. Keep pink floral shawl, joyful face. Both hands free, handbag stowed out of sight. IMPORTANT: bottom middle is a huge UPWARD punch, with arm stretched long vertically on screen right, clenched fist much HIGHER THAN HER BUN and open space between fist and head, body fully extended in midair, knees bent back behind her. This must be the tallest figure on the sheet.
+```
+
+### creditor combat
+
+```text
+Keep the teal ponytail and golden eyes, business suit and red tie. Briefcase stowed out of sight. Bottom middle rising punch with a clenched teal fist reaching above the ponytail. In each kick clearly show the extended gray trouser leg ending in a large black shoe.
+```
+
+### major combat
+
+```text
+Keep EXACTLY one robotic arm on the far side (viewer right) and one bare brown arm on the near side (viewer left) in EVERY sprite. Uppercut with the SILVER robot fist reaching much higher than the hat, bare brown fist down. On the sweep the bare hand is on the ground, metal fist guarding. Throw has one bare arm with fingerless glove and one silver mechanical hand. No sparks.
+```

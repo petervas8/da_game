@@ -1,4 +1,7 @@
-# Maze Mayhem — art needs
+# Maze Mayhem — art needs (v1, historical)
+
+> Out of date since Maze v2 (UPDATE_3): 32 px tiles, five building kits, no jungle / ruins / snow.
+> The current list is `ART_STATUS.md`; the kit keys are in `art_src/specs/maze_v2_kits.md`.
 
 Everything the Maze Mayhem scene needs to draw. Follow `ART_BIBLE.md`: Resurrect 64 palette, 1 px ink
 (`18141f`) outline on every **gameplay** sprite, top-left light, nearest neighbour, never scale by a

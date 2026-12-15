@@ -45,7 +45,7 @@ describe('Knockout', () => {
   it('losing the last life eliminates; the last one standing wins; placements follow elimination order', () => {
     const sim = createArenaSim({
       players: [{ kitId: 'default', slotIndex: 2 }, { kitId: 'default', slotIndex: 0 }, { kitId: 'default', slotIndex: 3 }],
-      settings: { lives: 1, arena: 'rooftop', items: 'off', hazards: false }, seed: 1, entranceTicks: 0,
+      settings: { mode: 'knockout', lives: 1, arena: 'rooftop', items: 'off', hazards: false }, seed: 1, entranceTicks: 0,
     });
     const pads = [new Pad(), new Pad(), new Pad()];
     fling(sim, 2);
@@ -67,7 +67,7 @@ describe('Knockout', () => {
   it('same-tick eliminations are ranked by KOs, then damage dealt', () => {
     const sim = createArenaSim({
       players: [{ kitId: 'default' }, { kitId: 'default' }, { kitId: 'default' }],
-      settings: { lives: 1, arena: 'rooftop', items: 'off', hazards: false }, seed: 1, entranceTicks: 0,
+      settings: { mode: 'knockout', lives: 1, arena: 'rooftop', items: 'off', hazards: false }, seed: 1, entranceTicks: 0,
     });
     const pads = [new Pad(), new Pad(), new Pad()];
     sim.state.fighters[1].stats.damageDealt = 50;
@@ -156,21 +156,23 @@ describe('Deathmatch', () => {
     expect(sim.over).toBe(false);
   });
 
-  it('a fall at 25 HP or less eliminates, and 0 HP from a hit eliminates', () => {
+  it('a fall at 25 HP or less eliminates, and 0 HP from a hit eliminates when more than two are left', () => {
     const { sim, pads } = makeSim({ settings: { mode: 'deathmatch', health: 100 } });
     sim.state.fighters[1].hp = 20;
     fling(sim, 1);
     step(sim, pads, 1);
     expect(sim.over).toBe(true);
-    const s2 = makeSim({ settings: { mode: 'deathmatch', health: 100 } });
-    place(s2.sim, 0, 400, 1); place(s2.sim, 1, 430, -1);
+    // three heroes: no finisher window, the hit simply eliminates
+    const s2 = makeSim({ kits: ['default', 'default', 'default'], settings: { mode: 'deathmatch', health: 100 } });
+    place(s2.sim, 0, 400, 1); place(s2.sim, 1, 430, -1); place(s2.sim, 2, 700, -1);
     s2.sim.state.fighters[1].hp = 2;
     s2.pads[0].hold('x');
     step(s2.sim, s2.pads, 1);
     s2.pads[0].release('x');
     const ev = step(s2.sim, s2.pads, 10);
     expect(ev.find((e) => e.type === 'ko')).toMatchObject({ victim: 1, by: 0, eliminated: true });
-    expect(s2.sim.over).toBe(true);
+    expect(ev.some((e) => e.type === 'finishWindow')).toBe(false);
+    expect(s2.sim.state.fighters[1].eliminated).toBe(true);
     expect(s2.sim.state.fighters[0].stats.kos).toBe(1);
   });
 
@@ -188,7 +190,9 @@ describe('settings', () => {
     const b = createArenaSim({ players: [{ kitId: 'x' }, { kitId: 'y' }], seed: 1, settings: { arena: 'random' } });
     expect(a.state.arenaId).toBe(b.state.arenaId);
     const seen = new Set<string>();
-    for (let s = 1; s < 30; s++) seen.add(createArenaSim({ players: [{ kitId: 'x' }, { kitId: 'y' }], seed: s, settings: {} }).state.arenaId);
+    expect(a.state.settings.mode).toBe('deathmatch'); // Health is the default mode
+    expect(a.state.settings.easySpecials).toBe(true);
+    for (let s = 1; s < 90; s++) seen.add(createArenaSim({ players: [{ kitId: 'x' }, { kitId: 'y' }], seed: s, settings: {} }).state.arenaId);
     expect(seen.size).toBe(ARENA_IDS.length);
     expect(a.state.fighters[0].act).toBe('entrance');
     expect(a.state.fighters[0].kitId).toBe('default');

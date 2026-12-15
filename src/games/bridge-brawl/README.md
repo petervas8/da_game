@@ -33,7 +33,8 @@ sim.placements();                            // [{ playerIndex: sim player, rank
 - Bots: `bridgeBot(sim.state, simPlayer, 1|2|3)` returns an `InputFrame`. Call it every tick for a CPU seat
   (the CPU level is the seat's level, not a setting). The bot also presses A on the score card.
 - Settings (all ids are in `def.ts`): `levels` 1/3/5 (any 1..9 works), `steps` 6/8/10 (4..10 works),
-  `arena` `canyon | rooftop | mansion | random`.
+  `arena` `by_level` (default) `| random | canyon | rooftop | mansion | nakatomato | nostromop | volcano_lair | thunderdump`,
+  and `startLevel` (1..12, set by the menus; only `by_level` reads it).
 - `liveLevelTotal(state, p)` gives the running level score for a HUD (the card total without the trophy bonus
   not yet earned).
 - Heroes are cosmetic: the sim never reads `characterId` (a unit test greps for it).
@@ -200,3 +201,52 @@ the state object: still deterministic, nothing in the sim changes.
 bounce table, spin, speed cap, goals and lost balls, every brick type and special with timers, TNT chains,
 trophy, safety timer, score card arithmetic, multi-level flow, layout validator, determinism, bot
 soak (all 9 layouts, all three bot levels, no stuck balls, level length 40-150 s, hard beats easy).
+
+
+## Update 2: the ladder, the story maps, the drone
+
+`data/ladder.ts` is the 12-level ladder (`def.ladder` is the same table without the sim fields). With the
+arena setting on **By level** (the default) the sim plays `levelsToPlay(ladder, startLevel, levels)`: that
+many levels in a row from the start level, clamped at the end of the ladder (`state.levels` is the real
+count). Any other arena keeps the old behaviour (layouts of that arena, seeded order, no ladder rules).
+`state.ladderId / ladderNumber / ladderTotal` and the `level_start` event say which ladder level is on.
+The scene records `progress.recordFinished` on `level_end` when a human sits at the match.
+
+| # | Name | Map | New thing |
+|---|---|---|---|
+| 1 | Plank Practice | canyon | nothing: plain wall, **wide shields** (108 px all level) |
+| 2 | Marble Hall | mansion | big bricks |
+| 3 | Roof Garden | rooftop | x2 / x3 |
+| 4 | Tower Gap | nakatomato | normal shields (glass panes = big bricks) |
+| 5 | Plank Alley | canyon | Twin and Wide bricks |
+| 6 | Stone Parlour | mansion | stone |
+| 7 | Airlock Gangway | nostromop | Jinx (stone rails guard the planks) |
+| 8 | Rail Yard | rooftop | bumpers on rails |
+| 9 | Elevator Shaft | nakatomato | sliding bricks |
+| 10 | Oil Drum Alley | thunderdump | TNT drums |
+| 11 | Laser Floor | volcano_lair | the security drone |
+| 12 | Reactor Core | volcano_lair | the finale: drone + sliders + stone + TNT |
+
+`tests/unit/bridge-brawl/ladder.test.ts` reads the layouts and fails if a level adds more than one new thing.
+Vent Maze (`nostromop_vents`) and War Rig Convoy (`thunderdump_convoy`) are the hard story layouts. They are
+not on the ladder; they are in the Random pool and in their map's fixed-arena pool.
+
+New `LayoutDef` fields (all optional, all validated):
+
+- `movers: MoverDef[]` sliding bands. Every `every` ticks the bricks of grid row `row`, columns `c0..c1`,
+  rotate one cell (`dir` +1 right / -1 left) and wrap. Each band needs a mirrored partner on row `21 - row`
+  that slides the other way (a half turn of the field swaps the players, so the belts stay fair). A band
+  waits (at most `moverMaxWait` = 60 ticks) while a live ball is inside it, so it never squeezes a ball. Event
+  `row_shift`. No stone in a band (stone never moves).
+- `drones: DroneDef[]` the security drone: a round enemy r=12 that patrols with a triangle wave (exact, no
+  trig) and bounces every ball. It flies over bricks. Patrol must stay inside x 110..850 and below
+  300 px/s. Event `drone_hit`. `state.drones[i].x/y` are the live positions.
+- `ladderOnly` keeps a layout out of the Random pool and its arena's fixed pool.
+
+Shields: `Paddle.baseH` is the level's resting height (72, or 108 on levels 1-3). A Wide brick still
+grows the shield to 108 for 10 s and it falls back to `baseH`.
+
+Story maps: `nakatomato` (Tower Gap, Elevator Shaft), `nostromop` (Airlock Gangway, Vent Maze), `volcano_lair`
+(Laser Floor, Reactor Core), `thunderdump` (Oil Drum Alley, War Rig Convoy). Their painted plates and
+per-map strip atlases ship in `public/assets/games/bridge-brawl/`; `scene/frames.ts` picks the per-map strip
+atlas for `strip_<place>_ledge | _ledge_end | _rock` and falls back to code-drawn frames.

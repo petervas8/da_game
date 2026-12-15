@@ -8,7 +8,7 @@
  */
 import type * as Phaser from 'phaser';
 import { loadAtlasIfPresent, loadImageIfPresent } from '@/core/assets';
-import type { ArenaId } from './data/types';
+import { ARENA_IDS, type ArenaId } from './data/types';
 
 export const BB_DIR = 'games/bridge-brawl/';
 
@@ -16,13 +16,23 @@ export const BB_DIR = 'games/bridge-brawl/';
 export const ATLAS_KEY = 'bb_sprites';
 export const ATLAS_PATH = `${BB_DIR}bb_sprites.png`;
 
-export const ARENAS: readonly ArenaId[] = ['canyon', 'rooftop', 'mansion'];
+export const ARENAS: readonly ArenaId[] = ARENA_IDS;
+
+/** The Update 2 story maps. Each ships its own strip atlas (ledge, bridge post, trophy rock). */
+export const STORY_ARENAS: readonly ArenaId[] = ['nakatomato', 'nostromop', 'volcano_lair', 'thunderdump'];
+export function stripAtlasKey(a: ArenaId): string {
+  return `bb_strip_${a}`;
+}
 
 /** Shared env folder per arena (`public/assets/env/<stage>/far.png`), used when no game plate ships. */
 export const ARENA_ENV: Record<ArenaId, string> = {
   canyon: 'desert_outpost',
   rooftop: 'rooftop',
   mansion: 'mansion',
+  nakatomato: 'nakatomato',
+  nostromop: 'nostromop',
+  volcano_lair: 'volcano_lair',
+  thunderdump: 'thunderdump',
 };
 
 export interface PlateDef {
@@ -50,4 +60,5 @@ export function preloadBridgeBrawl(scene: Phaser.Scene): void {
     const p = arenaPlates(a);
     for (const plate of [p.strip, p.far, p.mid, p.floor, p.env]) loadImageIfPresent(scene, plate.key, plate.path);
   }
+  for (const a of STORY_ARENAS) loadAtlasIfPresent(scene, stripAtlasKey(a), `${BB_DIR}strip_${a}.png`);
 }

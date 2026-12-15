@@ -1,0 +1,19 @@
+{
+  "mode": "sprite",
+  "output": "games/maze-mayhem/coin_counter_incontinental.png",
+  "prompt_file": "art_src/prompts/story_b.md",
+  "path": "props/incontinental.png",
+  "chroma": "green",
+  "size": [
+    48,
+    48
+  ],
+  "boxes": [
+    [
+      1575,
+      71,
+      1964,
+      373
+    ]
+  ]
+}
