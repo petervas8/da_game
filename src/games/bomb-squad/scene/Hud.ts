@@ -13,6 +13,7 @@ import { PAL } from '@/core/ui/palette';
 import { drawPanel } from '@/core/ui/panel';
 import { PlayerTag } from '@/core/ui/PlayerTag';
 import { measure, text } from '@/core/ui/text';
+import { chooseHdPortrait, setPortraitCrop } from '@/core/characters';
 import { getCharacter } from '@/data/characters';
 import { HUD } from '../assets';
 import type { BombPlayer, BombState } from '../sim';
@@ -62,8 +63,7 @@ class SeatBadge {
       // The portraits face right. Bias the crop towards the face, away from hair and props.
       const sx = 48;
       const sy = 38;
-      this.portrait = scene.add.image(6 - sx, 14 - sy, def.portraitKey)
-        .setOrigin(0, 0).setCrop(sx, sy, PORTRAIT_W, PORTRAIT_H);
+      this.portrait = setPortraitCrop(scene.add.image(6 - sx, 14 - sy, chooseHdPortrait(scene, def.portraitKey)).setOrigin(0, 0), sx, sy, PORTRAIT_W, PORTRAIT_H);
     } else {
       this.portrait = scene.add.image(BADGE_W / 2, 54, heroIconKey(scene, slot.characterId))
         .setScale(2).setCrop(0, 4, 48, 40);

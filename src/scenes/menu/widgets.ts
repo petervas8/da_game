@@ -5,7 +5,7 @@
  */
 import * as Phaser from 'phaser';
 import { CHAR_FEET_Y, CHAR_CELL } from '@/core/contracts';
-import { animKey, type CharacterAnim } from '@/core/characters';
+import { animKey, chooseHdPortrait, heroTextureKey, onHdReady, requestHdHeroes, type CharacterAnim } from '@/core/characters';
 import { settings } from '@/core/settings';
 import {
   GLYPH_H,
@@ -18,7 +18,7 @@ import {
   type GlyphFamily,
   type HintButton,
 } from '@/core/ui';
-import { atlasKeyFor, getCharacter } from '@/data/characters';
+import { getCharacter } from '@/data/characters';
 import { hasTexture } from './assets';
 import { paintTexture } from './paint';
 
@@ -88,7 +88,14 @@ export class HeroFigure {
     this.shadow = opts.shadow ?? true
       ? scene.add.image(this.x, this.y, shadowKey(scene)).setScale(this.scale).setDepth(depth - 1)
       : null;
-    this.sprite = scene.add.sprite(this.x, this.y, atlasKeyFor(characterId, variant), 'idle_0');
+    this.sprite = scene.add.sprite(this.x, this.y, heroTextureKey(scene, 'full', characterId, variant), 'idle_0');
+    requestHdHeroes(scene, [{ characterId, variant }]);
+    onHdReady(scene, () => {
+      if (this.sprite.active && this.sprite.texture.key !== heroTextureKey(scene, 'full', this.characterId, this.variant)) {
+        this.sprite.setTexture(heroTextureKey(scene, 'full', this.characterId, this.variant), this.sprite.frame.name);
+        this.play(this.anim, true);
+      }
+    });
     this.sprite.setOrigin(0.5, CHAR_FEET_Y / CHAR_CELL).setScale(this.scale).setDepth(depth);
     if (opts.facing === -1) this.sprite.setFlipX(true);
     this.play('idle', true);
@@ -97,7 +104,7 @@ export class HeroFigure {
   play(anim: CharacterAnim, restart = false): this {
     if (!restart && anim === this.anim && this.sprite.anims.isPlaying) return this;
     this.anim = anim;
-    this.sprite.play(animKey(atlasKeyFor(this.characterId, this.variant), anim));
+    this.sprite.play(animKey(heroTextureKey(this.scene, 'full', this.characterId, this.variant), anim));
     return this;
   }
 
@@ -105,7 +112,8 @@ export class HeroFigure {
     if (characterId === this.characterId && variant === this.variant) return this;
     this.characterId = characterId;
     this.variant = variant;
-    this.sprite.setTexture(atlasKeyFor(characterId, variant), 'idle_0');
+    this.sprite.setTexture(heroTextureKey(this.scene, 'full', characterId, variant), 'idle_0');
+    requestHdHeroes(this.scene, [{ characterId, variant }]);
     return this.play(this.anim, true);
   }
 
@@ -169,7 +177,7 @@ export class HeroFigure {
 /** 160x160 portrait key, or a tidy painted stand-in (accent backdrop + big initial) when missing. */
 export function portraitKey(scene: Phaser.Scene, id: string): string {
   const def = getCharacter(id);
-  if (hasTexture(scene, def.portraitKey)) return def.portraitKey;
+  if (hasTexture(scene, def.portraitKey)) return chooseHdPortrait(scene, def.portraitKey);
   return paintTexture(scene, `mn_portrait_ph_${def.id}`, 160, 160, (p) => {
     p.rect(0, 0, 160, 160, PAL.ink);
     p.rect(2, 2, 156, 156, def.accent);

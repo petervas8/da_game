@@ -3885,5 +3885,4283 @@
     "generator": "OpenAI image generation via Codex",
     "license": "Project-owned, AI-generated; original design",
     "created": "2026-12-14"
+  },
+  {
+    "path": "public/assets/characters/hd/mcpain.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/mcpain_move.png",
+      "art_src/raw/characters/mcpain_fight.png",
+      "art_src/raw/characters/mcpain_extra.png",
+      "art_src/raw/characters/mcpain_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/mcpain_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/mcpain_move.png",
+      "art_src/raw/characters/mcpain_fight.png",
+      "art_src/raw/characters/mcpain_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/mcpain.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/mcpain_move.png",
+      "art_src/raw/characters/mcpain_fight.png",
+      "art_src/raw/characters/mcpain_extra.png",
+      "art_src/raw/characters/mcpain_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/mcpain_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/mcpain_move.png",
+      "art_src/raw/characters/mcpain_fight.png",
+      "art_src/raw/characters/mcpain_extra.png",
+      "art_src/raw/characters/mcpain_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/mcpain_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/mcpain_move.png",
+      "art_src/raw/characters/mcpain_fight.png",
+      "art_src/raw/characters/mcpain_extra.png",
+      "art_src/raw/characters/mcpain_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/mcpain_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/mcpain_move.png",
+      "art_src/raw/characters/mcpain_fight.png",
+      "art_src/raw/characters/mcpain_extra.png",
+      "art_src/raw/characters/mcpain_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/mcpain_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/mcpain_move.png",
+      "art_src/raw/characters/mcpain_fight.png",
+      "art_src/raw/characters/mcpain_extra.png",
+      "art_src/raw/characters/mcpain_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/mcpain.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/mcpain.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/mcpain_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/mcpain_move.png",
+      "art_src/raw/characters/mcpain_fight.png",
+      "art_src/raw/characters/mcpain_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/mcpain_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/mcpain_move.png",
+      "art_src/raw/characters/mcpain_fight.png",
+      "art_src/raw/characters/mcpain_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/mcpain_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/mcpain_move.png",
+      "art_src/raw/characters/mcpain_fight.png",
+      "art_src/raw/characters/mcpain_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/mcpain_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/mcpain_move.png",
+      "art_src/raw/characters/mcpain_fight.png",
+      "art_src/raw/characters/mcpain_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/mcpain_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/mcpain_move.png",
+      "art_src/raw/characters/mcpain_fight.png",
+      "art_src/raw/characters/mcpain_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bones.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/bones_move.png",
+      "art_src/raw/characters/bones_fight.png",
+      "art_src/raw/characters/bones_extra.png",
+      "art_src/raw/characters/bones_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bones_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/bones_move.png",
+      "art_src/raw/characters/bones_fight.png",
+      "art_src/raw/characters/bones_extra.png",
+      "art_src/raw/characters/bones_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bones_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/bones_move.png",
+      "art_src/raw/characters/bones_fight.png",
+      "art_src/raw/characters/bones_extra.png",
+      "art_src/raw/characters/bones_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bones_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/bones_move.png",
+      "art_src/raw/characters/bones_fight.png",
+      "art_src/raw/characters/bones_extra.png",
+      "art_src/raw/characters/bones_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bones_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/bones_move.png",
+      "art_src/raw/characters/bones_fight.png",
+      "art_src/raw/characters/bones_extra.png",
+      "art_src/raw/characters/bones_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bones.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/bones_move.png",
+      "art_src/raw/characters/bones_fight.png",
+      "art_src/raw/characters/bones_extra.png",
+      "art_src/raw/characters/bones_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/bones.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/bones.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bones_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/bones_move.png",
+      "art_src/raw/characters/bones_fight.png",
+      "art_src/raw/characters/bones_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bones_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/bones_move.png",
+      "art_src/raw/characters/bones_fight.png",
+      "art_src/raw/characters/bones_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bones_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/bones_move.png",
+      "art_src/raw/characters/bones_fight.png",
+      "art_src/raw/characters/bones_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bones_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/bones_move.png",
+      "art_src/raw/characters/bones_fight.png",
+      "art_src/raw/characters/bones_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bones_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/bones_move.png",
+      "art_src/raw/characters/bones_fight.png",
+      "art_src/raw/characters/bones_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bones_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/bones_move.png",
+      "art_src/raw/characters/bones_fight.png",
+      "art_src/raw/characters/bones_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bossman.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/bossman_move.png",
+      "art_src/raw/characters/bossman_fight.png",
+      "art_src/raw/characters/bossman_extra.png",
+      "art_src/raw/characters/bossman_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bossman_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/bossman_move.png",
+      "art_src/raw/characters/bossman_fight.png",
+      "art_src/raw/characters/bossman_extra.png",
+      "art_src/raw/characters/bossman_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bossman_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/bossman_move.png",
+      "art_src/raw/characters/bossman_fight.png",
+      "art_src/raw/characters/bossman_extra.png",
+      "art_src/raw/characters/bossman_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bossman_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/bossman_move.png",
+      "art_src/raw/characters/bossman_fight.png",
+      "art_src/raw/characters/bossman_extra.png",
+      "art_src/raw/characters/bossman_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bossman_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/bossman_move.png",
+      "art_src/raw/characters/bossman_fight.png",
+      "art_src/raw/characters/bossman_extra.png",
+      "art_src/raw/characters/bossman_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bossman.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/bossman_move.png",
+      "art_src/raw/characters/bossman_fight.png",
+      "art_src/raw/characters/bossman_extra.png",
+      "art_src/raw/characters/bossman_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/bossman.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/bossman.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bossman_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/bossman_move.png",
+      "art_src/raw/characters/bossman_fight.png",
+      "art_src/raw/characters/bossman_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bossman_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/bossman_move.png",
+      "art_src/raw/characters/bossman_fight.png",
+      "art_src/raw/characters/bossman_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bossman_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/bossman_move.png",
+      "art_src/raw/characters/bossman_fight.png",
+      "art_src/raw/characters/bossman_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bossman_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/bossman_move.png",
+      "art_src/raw/characters/bossman_fight.png",
+      "art_src/raw/characters/bossman_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bossman_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/bossman_move.png",
+      "art_src/raw/characters/bossman_fight.png",
+      "art_src/raw/characters/bossman_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bossman_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/bossman_move.png",
+      "art_src/raw/characters/bossman_fight.png",
+      "art_src/raw/characters/bossman_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bride.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/bride_move.png",
+      "art_src/raw/characters/bride_fight.png",
+      "art_src/raw/characters/bride_extra.png",
+      "art_src/raw/characters/bride_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bride_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/bride_move.png",
+      "art_src/raw/characters/bride_fight.png",
+      "art_src/raw/characters/bride_extra.png",
+      "art_src/raw/characters/bride_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bride_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/bride_move.png",
+      "art_src/raw/characters/bride_fight.png",
+      "art_src/raw/characters/bride_extra.png",
+      "art_src/raw/characters/bride_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bride_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/bride_move.png",
+      "art_src/raw/characters/bride_fight.png",
+      "art_src/raw/characters/bride_extra.png",
+      "art_src/raw/characters/bride_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bride_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/bride_move.png",
+      "art_src/raw/characters/bride_fight.png",
+      "art_src/raw/characters/bride_extra.png",
+      "art_src/raw/characters/bride_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bride.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/bride_move.png",
+      "art_src/raw/characters/bride_fight.png",
+      "art_src/raw/characters/bride_extra.png",
+      "art_src/raw/characters/bride_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/bride.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/bride.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bride_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/bride_move.png",
+      "art_src/raw/characters/bride_fight.png",
+      "art_src/raw/characters/bride_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bride_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/bride_move.png",
+      "art_src/raw/characters/bride_fight.png",
+      "art_src/raw/characters/bride_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bride_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/bride_move.png",
+      "art_src/raw/characters/bride_fight.png",
+      "art_src/raw/characters/bride_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bride_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/bride_move.png",
+      "art_src/raw/characters/bride_fight.png",
+      "art_src/raw/characters/bride_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bride_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/bride_move.png",
+      "art_src/raw/characters/bride_fight.png",
+      "art_src/raw/characters/bride_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/bride_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/bride_move.png",
+      "art_src/raw/characters/bride_fight.png",
+      "art_src/raw/characters/bride_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/creditor.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/creditor_move.png",
+      "art_src/raw/characters/creditor_fight.png",
+      "art_src/raw/characters/creditor_extra.png",
+      "art_src/raw/characters/creditor_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/creditor_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/creditor_move.png",
+      "art_src/raw/characters/creditor_fight.png",
+      "art_src/raw/characters/creditor_extra.png",
+      "art_src/raw/characters/creditor_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/creditor_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/creditor_move.png",
+      "art_src/raw/characters/creditor_fight.png",
+      "art_src/raw/characters/creditor_extra.png",
+      "art_src/raw/characters/creditor_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/creditor_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/creditor_move.png",
+      "art_src/raw/characters/creditor_fight.png",
+      "art_src/raw/characters/creditor_extra.png",
+      "art_src/raw/characters/creditor_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/creditor_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/creditor_move.png",
+      "art_src/raw/characters/creditor_fight.png",
+      "art_src/raw/characters/creditor_extra.png",
+      "art_src/raw/characters/creditor_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/creditor.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/creditor_move.png",
+      "art_src/raw/characters/creditor_fight.png",
+      "art_src/raw/characters/creditor_extra.png",
+      "art_src/raw/characters/creditor_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/creditor.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/creditor.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/creditor_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/creditor_move.png",
+      "art_src/raw/characters/creditor_fight.png",
+      "art_src/raw/characters/creditor_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/creditor_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/creditor_move.png",
+      "art_src/raw/characters/creditor_fight.png",
+      "art_src/raw/characters/creditor_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/creditor_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/creditor_move.png",
+      "art_src/raw/characters/creditor_fight.png",
+      "art_src/raw/characters/creditor_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/creditor_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/creditor_move.png",
+      "art_src/raw/characters/creditor_fight.png",
+      "art_src/raw/characters/creditor_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/creditor_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/creditor_move.png",
+      "art_src/raw/characters/creditor_fight.png",
+      "art_src/raw/characters/creditor_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/creditor_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/creditor_move.png",
+      "art_src/raw/characters/creditor_fight.png",
+      "art_src/raw/characters/creditor_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/deadfool.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/deadfool_move.png",
+      "art_src/raw/characters/deadfool_fight.png",
+      "art_src/raw/characters/deadfool_extra.png",
+      "art_src/raw/characters/deadfool_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/deadfool_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/deadfool_move.png",
+      "art_src/raw/characters/deadfool_fight.png",
+      "art_src/raw/characters/deadfool_extra.png",
+      "art_src/raw/characters/deadfool_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/deadfool_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/deadfool_move.png",
+      "art_src/raw/characters/deadfool_fight.png",
+      "art_src/raw/characters/deadfool_extra.png",
+      "art_src/raw/characters/deadfool_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/deadfool_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/deadfool_move.png",
+      "art_src/raw/characters/deadfool_fight.png",
+      "art_src/raw/characters/deadfool_extra.png",
+      "art_src/raw/characters/deadfool_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/deadfool_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/deadfool_move.png",
+      "art_src/raw/characters/deadfool_fight.png",
+      "art_src/raw/characters/deadfool_extra.png",
+      "art_src/raw/characters/deadfool_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/deadfool.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/deadfool_move.png",
+      "art_src/raw/characters/deadfool_fight.png",
+      "art_src/raw/characters/deadfool_extra.png",
+      "art_src/raw/characters/deadfool_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/deadfool.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/deadfool.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/deadfool_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/deadfool_move.png",
+      "art_src/raw/characters/deadfool_fight.png",
+      "art_src/raw/characters/deadfool_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/deadfool_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/deadfool_move.png",
+      "art_src/raw/characters/deadfool_fight.png",
+      "art_src/raw/characters/deadfool_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/deadfool_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/deadfool_move.png",
+      "art_src/raw/characters/deadfool_fight.png",
+      "art_src/raw/characters/deadfool_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/deadfool_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/deadfool_move.png",
+      "art_src/raw/characters/deadfool_fight.png",
+      "art_src/raw/characters/deadfool_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/deadfool_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/deadfool_move.png",
+      "art_src/raw/characters/deadfool_fight.png",
+      "art_src/raw/characters/deadfool_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/deadfool_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/deadfool_move.png",
+      "art_src/raw/characters/deadfool_fight.png",
+      "art_src/raw/characters/deadfool_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/germinator.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/germinator_move.png",
+      "art_src/raw/characters/germinator_fight.png",
+      "art_src/raw/characters/germinator_extra.png",
+      "art_src/raw/characters/germinator_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/germinator_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/germinator_move.png",
+      "art_src/raw/characters/germinator_fight.png",
+      "art_src/raw/characters/germinator_extra.png",
+      "art_src/raw/characters/germinator_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/germinator_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/germinator_move.png",
+      "art_src/raw/characters/germinator_fight.png",
+      "art_src/raw/characters/germinator_extra.png",
+      "art_src/raw/characters/germinator_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/germinator_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/germinator_move.png",
+      "art_src/raw/characters/germinator_fight.png",
+      "art_src/raw/characters/germinator_extra.png",
+      "art_src/raw/characters/germinator_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/germinator_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/germinator_move.png",
+      "art_src/raw/characters/germinator_fight.png",
+      "art_src/raw/characters/germinator_extra.png",
+      "art_src/raw/characters/germinator_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/germinator.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/germinator_move.png",
+      "art_src/raw/characters/germinator_fight.png",
+      "art_src/raw/characters/germinator_extra.png",
+      "art_src/raw/characters/germinator_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/germinator.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/germinator.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/germinator_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/germinator_move.png",
+      "art_src/raw/characters/germinator_fight.png",
+      "art_src/raw/characters/germinator_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/germinator_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/germinator_move.png",
+      "art_src/raw/characters/germinator_fight.png",
+      "art_src/raw/characters/germinator_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/germinator_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/germinator_move.png",
+      "art_src/raw/characters/germinator_fight.png",
+      "art_src/raw/characters/germinator_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/germinator_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/germinator_move.png",
+      "art_src/raw/characters/germinator_fight.png",
+      "art_src/raw/characters/germinator_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/germinator_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/germinator_move.png",
+      "art_src/raw/characters/germinator_fight.png",
+      "art_src/raw/characters/germinator_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/germinator_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/germinator_move.png",
+      "art_src/raw/characters/germinator_fight.png",
+      "art_src/raw/characters/germinator_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/governator.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/governator_move.png",
+      "art_src/raw/characters/governator_fight.png",
+      "art_src/raw/characters/governator_extra.png",
+      "art_src/raw/characters/governator_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/governator_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/governator_move.png",
+      "art_src/raw/characters/governator_fight.png",
+      "art_src/raw/characters/governator_extra.png",
+      "art_src/raw/characters/governator_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/governator_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/governator_move.png",
+      "art_src/raw/characters/governator_fight.png",
+      "art_src/raw/characters/governator_extra.png",
+      "art_src/raw/characters/governator_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/governator_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/governator_move.png",
+      "art_src/raw/characters/governator_fight.png",
+      "art_src/raw/characters/governator_extra.png",
+      "art_src/raw/characters/governator_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/governator_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/governator_move.png",
+      "art_src/raw/characters/governator_fight.png",
+      "art_src/raw/characters/governator_extra.png",
+      "art_src/raw/characters/governator_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/governator.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/governator_move.png",
+      "art_src/raw/characters/governator_fight.png",
+      "art_src/raw/characters/governator_extra.png",
+      "art_src/raw/characters/governator_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/governator.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/governator.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/governator_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/governator_move.png",
+      "art_src/raw/characters/governator_fight.png",
+      "art_src/raw/characters/governator_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/governator_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/governator_move.png",
+      "art_src/raw/characters/governator_fight.png",
+      "art_src/raw/characters/governator_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/governator_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/governator_move.png",
+      "art_src/raw/characters/governator_fight.png",
+      "art_src/raw/characters/governator_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/governator_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/governator_move.png",
+      "art_src/raw/characters/governator_fight.png",
+      "art_src/raw/characters/governator_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/governator_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/governator_move.png",
+      "art_src/raw/characters/governator_fight.png",
+      "art_src/raw/characters/governator_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/governator_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/governator_move.png",
+      "art_src/raw/characters/governator_fight.png",
+      "art_src/raw/characters/governator_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/gran.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/gran_move.png",
+      "art_src/raw/characters/gran_fight.png",
+      "art_src/raw/characters/gran_extra.png",
+      "art_src/raw/characters/gran_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/gran_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/gran_move.png",
+      "art_src/raw/characters/gran_fight.png",
+      "art_src/raw/characters/gran_extra.png",
+      "art_src/raw/characters/gran_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/gran_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/gran_move.png",
+      "art_src/raw/characters/gran_fight.png",
+      "art_src/raw/characters/gran_extra.png",
+      "art_src/raw/characters/gran_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/gran_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/gran_move.png",
+      "art_src/raw/characters/gran_fight.png",
+      "art_src/raw/characters/gran_extra.png",
+      "art_src/raw/characters/gran_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/gran_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/gran_move.png",
+      "art_src/raw/characters/gran_fight.png",
+      "art_src/raw/characters/gran_extra.png",
+      "art_src/raw/characters/gran_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/gran.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/gran_move.png",
+      "art_src/raw/characters/gran_fight.png",
+      "art_src/raw/characters/gran_extra.png",
+      "art_src/raw/characters/gran_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/gran.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/gran.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/gran_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/gran_move.png",
+      "art_src/raw/characters/gran_fight.png",
+      "art_src/raw/characters/gran_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/gran_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/gran_move.png",
+      "art_src/raw/characters/gran_fight.png",
+      "art_src/raw/characters/gran_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/gran_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/gran_move.png",
+      "art_src/raw/characters/gran_fight.png",
+      "art_src/raw/characters/gran_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/gran_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/gran_move.png",
+      "art_src/raw/characters/gran_fight.png",
+      "art_src/raw/characters/gran_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/gran_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/gran_move.png",
+      "art_src/raw/characters/gran_fight.png",
+      "art_src/raw/characters/gran_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/gran_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/gran_move.png",
+      "art_src/raw/characters/gran_fight.png",
+      "art_src/raw/characters/gran_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ian.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/ian_move.png",
+      "art_src/raw/characters/ian_fight.png",
+      "art_src/raw/characters/ian_extra.png",
+      "art_src/raw/characters/ian_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ian_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/ian_move.png",
+      "art_src/raw/characters/ian_fight.png",
+      "art_src/raw/characters/ian_extra.png",
+      "art_src/raw/characters/ian_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ian_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/ian_move.png",
+      "art_src/raw/characters/ian_fight.png",
+      "art_src/raw/characters/ian_extra.png",
+      "art_src/raw/characters/ian_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ian_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/ian_move.png",
+      "art_src/raw/characters/ian_fight.png",
+      "art_src/raw/characters/ian_extra.png",
+      "art_src/raw/characters/ian_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ian_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/ian_move.png",
+      "art_src/raw/characters/ian_fight.png",
+      "art_src/raw/characters/ian_extra.png",
+      "art_src/raw/characters/ian_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ian.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/ian_move.png",
+      "art_src/raw/characters/ian_fight.png",
+      "art_src/raw/characters/ian_extra.png",
+      "art_src/raw/characters/ian_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/ian.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/ian.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ian_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/ian_move.png",
+      "art_src/raw/characters/ian_fight.png",
+      "art_src/raw/characters/ian_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ian_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/ian_move.png",
+      "art_src/raw/characters/ian_fight.png",
+      "art_src/raw/characters/ian_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ian_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/ian_move.png",
+      "art_src/raw/characters/ian_fight.png",
+      "art_src/raw/characters/ian_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ian_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/ian_move.png",
+      "art_src/raw/characters/ian_fight.png",
+      "art_src/raw/characters/ian_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ian_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/ian_move.png",
+      "art_src/raw/characters/ian_fight.png",
+      "art_src/raw/characters/ian_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ian_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/ian_move.png",
+      "art_src/raw/characters/ian_fight.png",
+      "art_src/raw/characters/ian_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/juan.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/juan_move.png",
+      "art_src/raw/characters/juan_fight.png",
+      "art_src/raw/characters/juan_extra.png",
+      "art_src/raw/characters/juan_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/juan_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/juan_move.png",
+      "art_src/raw/characters/juan_fight.png",
+      "art_src/raw/characters/juan_extra.png",
+      "art_src/raw/characters/juan_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/juan_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/juan_move.png",
+      "art_src/raw/characters/juan_fight.png",
+      "art_src/raw/characters/juan_extra.png",
+      "art_src/raw/characters/juan_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/juan_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/juan_move.png",
+      "art_src/raw/characters/juan_fight.png",
+      "art_src/raw/characters/juan_extra.png",
+      "art_src/raw/characters/juan_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/juan_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/juan_move.png",
+      "art_src/raw/characters/juan_fight.png",
+      "art_src/raw/characters/juan_extra.png",
+      "art_src/raw/characters/juan_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/juan.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/juan_move.png",
+      "art_src/raw/characters/juan_fight.png",
+      "art_src/raw/characters/juan_extra.png",
+      "art_src/raw/characters/juan_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/juan.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/juan.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/juan_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/juan_move.png",
+      "art_src/raw/characters/juan_fight.png",
+      "art_src/raw/characters/juan_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/juan_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/juan_move.png",
+      "art_src/raw/characters/juan_fight.png",
+      "art_src/raw/characters/juan_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/juan_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/juan_move.png",
+      "art_src/raw/characters/juan_fight.png",
+      "art_src/raw/characters/juan_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/juan_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/juan_move.png",
+      "art_src/raw/characters/juan_fight.png",
+      "art_src/raw/characters/juan_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/juan_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/juan_move.png",
+      "art_src/raw/characters/juan_fight.png",
+      "art_src/raw/characters/juan_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/juan_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/juan_move.png",
+      "art_src/raw/characters/juan_fight.png",
+      "art_src/raw/characters/juan_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/major.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/major_move.png",
+      "art_src/raw/characters/major_fight.png",
+      "art_src/raw/characters/major_extra.png",
+      "art_src/raw/characters/major_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/major_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/major_move.png",
+      "art_src/raw/characters/major_fight.png",
+      "art_src/raw/characters/major_extra.png",
+      "art_src/raw/characters/major_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/major_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/major_move.png",
+      "art_src/raw/characters/major_fight.png",
+      "art_src/raw/characters/major_extra.png",
+      "art_src/raw/characters/major_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/major_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/major_move.png",
+      "art_src/raw/characters/major_fight.png",
+      "art_src/raw/characters/major_extra.png",
+      "art_src/raw/characters/major_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/major_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/major_move.png",
+      "art_src/raw/characters/major_fight.png",
+      "art_src/raw/characters/major_extra.png",
+      "art_src/raw/characters/major_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/major.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/major_move.png",
+      "art_src/raw/characters/major_fight.png",
+      "art_src/raw/characters/major_extra.png",
+      "art_src/raw/characters/major_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/major.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/major.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/major_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/major_move.png",
+      "art_src/raw/characters/major_fight.png",
+      "art_src/raw/characters/major_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/major_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/major_move.png",
+      "art_src/raw/characters/major_fight.png",
+      "art_src/raw/characters/major_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/major_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/major_move.png",
+      "art_src/raw/characters/major_fight.png",
+      "art_src/raw/characters/major_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/major_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/major_move.png",
+      "art_src/raw/characters/major_fight.png",
+      "art_src/raw/characters/major_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/major_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/major_move.png",
+      "art_src/raw/characters/major_fight.png",
+      "art_src/raw/characters/major_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/major_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/major_move.png",
+      "art_src/raw/characters/major_fight.png",
+      "art_src/raw/characters/major_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/maxine.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/maxine_move.png",
+      "art_src/raw/characters/maxine_fight.png",
+      "art_src/raw/characters/maxine_extra.png",
+      "art_src/raw/characters/maxine_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/maxine_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/maxine_move.png",
+      "art_src/raw/characters/maxine_fight.png",
+      "art_src/raw/characters/maxine_extra.png",
+      "art_src/raw/characters/maxine_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/maxine_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/maxine_move.png",
+      "art_src/raw/characters/maxine_fight.png",
+      "art_src/raw/characters/maxine_extra.png",
+      "art_src/raw/characters/maxine_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/maxine_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/maxine_move.png",
+      "art_src/raw/characters/maxine_fight.png",
+      "art_src/raw/characters/maxine_extra.png",
+      "art_src/raw/characters/maxine_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/maxine_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/maxine_move.png",
+      "art_src/raw/characters/maxine_fight.png",
+      "art_src/raw/characters/maxine_extra.png",
+      "art_src/raw/characters/maxine_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/maxine.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/maxine_move.png",
+      "art_src/raw/characters/maxine_fight.png",
+      "art_src/raw/characters/maxine_extra.png",
+      "art_src/raw/characters/maxine_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/maxine.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/maxine.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/maxine_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/maxine_move.png",
+      "art_src/raw/characters/maxine_fight.png",
+      "art_src/raw/characters/maxine_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/maxine_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/maxine_move.png",
+      "art_src/raw/characters/maxine_fight.png",
+      "art_src/raw/characters/maxine_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/maxine_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/maxine_move.png",
+      "art_src/raw/characters/maxine_fight.png",
+      "art_src/raw/characters/maxine_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/maxine_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/maxine_move.png",
+      "art_src/raw/characters/maxine_fight.png",
+      "art_src/raw/characters/maxine_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/maxine_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/maxine_move.png",
+      "art_src/raw/characters/maxine_fight.png",
+      "art_src/raw/characters/maxine_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/maxine_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/maxine_move.png",
+      "art_src/raw/characters/maxine_fight.png",
+      "art_src/raw/characters/maxine_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ohno.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/ohno_move.png",
+      "art_src/raw/characters/ohno_fight.png",
+      "art_src/raw/characters/ohno_extra.png",
+      "art_src/raw/characters/ohno_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ohno_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/ohno_move.png",
+      "art_src/raw/characters/ohno_fight.png",
+      "art_src/raw/characters/ohno_extra.png",
+      "art_src/raw/characters/ohno_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ohno_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/ohno_move.png",
+      "art_src/raw/characters/ohno_fight.png",
+      "art_src/raw/characters/ohno_extra.png",
+      "art_src/raw/characters/ohno_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ohno_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/ohno_move.png",
+      "art_src/raw/characters/ohno_fight.png",
+      "art_src/raw/characters/ohno_extra.png",
+      "art_src/raw/characters/ohno_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ohno_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/ohno_move.png",
+      "art_src/raw/characters/ohno_fight.png",
+      "art_src/raw/characters/ohno_extra.png",
+      "art_src/raw/characters/ohno_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ohno.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/ohno_move.png",
+      "art_src/raw/characters/ohno_fight.png",
+      "art_src/raw/characters/ohno_extra.png",
+      "art_src/raw/characters/ohno_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/ohno.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/ohno.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ohno_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/ohno_move.png",
+      "art_src/raw/characters/ohno_fight.png",
+      "art_src/raw/characters/ohno_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ohno_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/ohno_move.png",
+      "art_src/raw/characters/ohno_fight.png",
+      "art_src/raw/characters/ohno_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ohno_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/ohno_move.png",
+      "art_src/raw/characters/ohno_fight.png",
+      "art_src/raw/characters/ohno_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ohno_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/ohno_move.png",
+      "art_src/raw/characters/ohno_fight.png",
+      "art_src/raw/characters/ohno_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ohno_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/ohno_move.png",
+      "art_src/raw/characters/ohno_fight.png",
+      "art_src/raw/characters/ohno_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/ohno_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/ohno_move.png",
+      "art_src/raw/characters/ohno_fight.png",
+      "art_src/raw/characters/ohno_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/riley.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/riley_move.png",
+      "art_src/raw/characters/riley_fight.png",
+      "art_src/raw/characters/riley_extra.png",
+      "art_src/raw/characters/riley_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/riley_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/riley_move.png",
+      "art_src/raw/characters/riley_fight.png",
+      "art_src/raw/characters/riley_extra.png",
+      "art_src/raw/characters/riley_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/riley_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/riley_move.png",
+      "art_src/raw/characters/riley_fight.png",
+      "art_src/raw/characters/riley_extra.png",
+      "art_src/raw/characters/riley_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/riley_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/riley_move.png",
+      "art_src/raw/characters/riley_fight.png",
+      "art_src/raw/characters/riley_extra.png",
+      "art_src/raw/characters/riley_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/riley_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/riley_move.png",
+      "art_src/raw/characters/riley_fight.png",
+      "art_src/raw/characters/riley_extra.png",
+      "art_src/raw/characters/riley_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/riley.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/riley_move.png",
+      "art_src/raw/characters/riley_fight.png",
+      "art_src/raw/characters/riley_extra.png",
+      "art_src/raw/characters/riley_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/riley.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/riley.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/riley_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/riley_move.png",
+      "art_src/raw/characters/riley_fight.png",
+      "art_src/raw/characters/riley_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/riley_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/riley_move.png",
+      "art_src/raw/characters/riley_fight.png",
+      "art_src/raw/characters/riley_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/riley_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/riley_move.png",
+      "art_src/raw/characters/riley_fight.png",
+      "art_src/raw/characters/riley_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/riley_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/riley_move.png",
+      "art_src/raw/characters/riley_fight.png",
+      "art_src/raw/characters/riley_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/riley_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/riley_move.png",
+      "art_src/raw/characters/riley_fight.png",
+      "art_src/raw/characters/riley_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/riley_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/riley_move.png",
+      "art_src/raw/characters/riley_fight.png",
+      "art_src/raw/characters/riley_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/robochop.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/robochop_move.png",
+      "art_src/raw/characters/robochop_fight.png",
+      "art_src/raw/characters/robochop_extra.png",
+      "art_src/raw/characters/robochop_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/robochop_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/robochop_move.png",
+      "art_src/raw/characters/robochop_fight.png",
+      "art_src/raw/characters/robochop_extra.png",
+      "art_src/raw/characters/robochop_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/robochop_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/robochop_move.png",
+      "art_src/raw/characters/robochop_fight.png",
+      "art_src/raw/characters/robochop_extra.png",
+      "art_src/raw/characters/robochop_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/robochop_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/robochop_move.png",
+      "art_src/raw/characters/robochop_fight.png",
+      "art_src/raw/characters/robochop_extra.png",
+      "art_src/raw/characters/robochop_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/robochop_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/robochop_move.png",
+      "art_src/raw/characters/robochop_fight.png",
+      "art_src/raw/characters/robochop_extra.png",
+      "art_src/raw/characters/robochop_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/robochop.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/robochop_move.png",
+      "art_src/raw/characters/robochop_fight.png",
+      "art_src/raw/characters/robochop_extra.png",
+      "art_src/raw/characters/robochop_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/robochop.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/robochop.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/robochop_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/robochop_move.png",
+      "art_src/raw/characters/robochop_fight.png",
+      "art_src/raw/characters/robochop_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/robochop_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/robochop_move.png",
+      "art_src/raw/characters/robochop_fight.png",
+      "art_src/raw/characters/robochop_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/robochop_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/robochop_move.png",
+      "art_src/raw/characters/robochop_fight.png",
+      "art_src/raw/characters/robochop_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/robochop_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/robochop_move.png",
+      "art_src/raw/characters/robochop_fight.png",
+      "art_src/raw/characters/robochop_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/robochop_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/robochop_move.png",
+      "art_src/raw/characters/robochop_fight.png",
+      "art_src/raw/characters/robochop_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/robochop_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/robochop_move.png",
+      "art_src/raw/characters/robochop_fight.png",
+      "art_src/raw/characters/robochop_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/shhnobi.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/shhnobi_move.png",
+      "art_src/raw/characters/shhnobi_fight.png",
+      "art_src/raw/characters/shhnobi_extra.png",
+      "art_src/raw/characters/shhnobi_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/shhnobi_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/shhnobi_move.png",
+      "art_src/raw/characters/shhnobi_fight.png",
+      "art_src/raw/characters/shhnobi_extra.png",
+      "art_src/raw/characters/shhnobi_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/shhnobi_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/shhnobi_move.png",
+      "art_src/raw/characters/shhnobi_fight.png",
+      "art_src/raw/characters/shhnobi_extra.png",
+      "art_src/raw/characters/shhnobi_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/shhnobi_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/shhnobi_move.png",
+      "art_src/raw/characters/shhnobi_fight.png",
+      "art_src/raw/characters/shhnobi_extra.png",
+      "art_src/raw/characters/shhnobi_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/shhnobi_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/shhnobi_move.png",
+      "art_src/raw/characters/shhnobi_fight.png",
+      "art_src/raw/characters/shhnobi_extra.png",
+      "art_src/raw/characters/shhnobi_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/shhnobi.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/shhnobi_move.png",
+      "art_src/raw/characters/shhnobi_fight.png",
+      "art_src/raw/characters/shhnobi_extra.png",
+      "art_src/raw/characters/shhnobi_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/shhnobi.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/shhnobi.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/shhnobi_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/shhnobi_move.png",
+      "art_src/raw/characters/shhnobi_fight.png",
+      "art_src/raw/characters/shhnobi_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/shhnobi_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/shhnobi_move.png",
+      "art_src/raw/characters/shhnobi_fight.png",
+      "art_src/raw/characters/shhnobi_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/shhnobi_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/shhnobi_move.png",
+      "art_src/raw/characters/shhnobi_fight.png",
+      "art_src/raw/characters/shhnobi_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/shhnobi_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/shhnobi_move.png",
+      "art_src/raw/characters/shhnobi_fight.png",
+      "art_src/raw/characters/shhnobi_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/shhnobi_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/shhnobi_move.png",
+      "art_src/raw/characters/shhnobi_fight.png",
+      "art_src/raw/characters/shhnobi_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/shhnobi_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/shhnobi_move.png",
+      "art_src/raw/characters/shhnobi_fight.png",
+      "art_src/raw/characters/shhnobi_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/slayclaus.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/slayclaus_move.png",
+      "art_src/raw/characters/slayclaus_fight.png",
+      "art_src/raw/characters/slayclaus_extra.png",
+      "art_src/raw/characters/slayclaus_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/slayclaus_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/slayclaus_move.png",
+      "art_src/raw/characters/slayclaus_fight.png",
+      "art_src/raw/characters/slayclaus_extra.png",
+      "art_src/raw/characters/slayclaus_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/slayclaus_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/slayclaus_move.png",
+      "art_src/raw/characters/slayclaus_fight.png",
+      "art_src/raw/characters/slayclaus_extra.png",
+      "art_src/raw/characters/slayclaus_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/slayclaus_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/slayclaus_move.png",
+      "art_src/raw/characters/slayclaus_fight.png",
+      "art_src/raw/characters/slayclaus_extra.png",
+      "art_src/raw/characters/slayclaus_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/slayclaus_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/slayclaus_move.png",
+      "art_src/raw/characters/slayclaus_fight.png",
+      "art_src/raw/characters/slayclaus_extra.png",
+      "art_src/raw/characters/slayclaus_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/slayclaus.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/slayclaus_move.png",
+      "art_src/raw/characters/slayclaus_fight.png",
+      "art_src/raw/characters/slayclaus_extra.png",
+      "art_src/raw/characters/slayclaus_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/slayclaus.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/slayclaus.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/slayclaus_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/slayclaus_move.png",
+      "art_src/raw/characters/slayclaus_fight.png",
+      "art_src/raw/characters/slayclaus_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/slayclaus_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/slayclaus_move.png",
+      "art_src/raw/characters/slayclaus_fight.png",
+      "art_src/raw/characters/slayclaus_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/slayclaus_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/slayclaus_move.png",
+      "art_src/raw/characters/slayclaus_fight.png",
+      "art_src/raw/characters/slayclaus_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/slayclaus_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/slayclaus_move.png",
+      "art_src/raw/characters/slayclaus_fight.png",
+      "art_src/raw/characters/slayclaus_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/slayclaus_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/slayclaus_move.png",
+      "art_src/raw/characters/slayclaus_fight.png",
+      "art_src/raw/characters/slayclaus_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/slayclaus_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/slayclaus_move.png",
+      "art_src/raw/characters/slayclaus_fight.png",
+      "art_src/raw/characters/slayclaus_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/smirk.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/smirk_move.png",
+      "art_src/raw/characters/smirk_fight.png",
+      "art_src/raw/characters/smirk_extra.png",
+      "art_src/raw/characters/smirk_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/smirk_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/smirk_move.png",
+      "art_src/raw/characters/smirk_fight.png",
+      "art_src/raw/characters/smirk_extra.png",
+      "art_src/raw/characters/smirk_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/smirk_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/smirk_move.png",
+      "art_src/raw/characters/smirk_fight.png",
+      "art_src/raw/characters/smirk_extra.png",
+      "art_src/raw/characters/smirk_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/smirk_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/smirk_move.png",
+      "art_src/raw/characters/smirk_fight.png",
+      "art_src/raw/characters/smirk_extra.png",
+      "art_src/raw/characters/smirk_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/smirk_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/smirk_move.png",
+      "art_src/raw/characters/smirk_fight.png",
+      "art_src/raw/characters/smirk_extra.png",
+      "art_src/raw/characters/smirk_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/smirk.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/smirk_move.png",
+      "art_src/raw/characters/smirk_fight.png",
+      "art_src/raw/characters/smirk_extra.png",
+      "art_src/raw/characters/smirk_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/smirk.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/smirk.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/smirk_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/smirk_move.png",
+      "art_src/raw/characters/smirk_fight.png",
+      "art_src/raw/characters/smirk_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/smirk_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/smirk_move.png",
+      "art_src/raw/characters/smirk_fight.png",
+      "art_src/raw/characters/smirk_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/smirk_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/smirk_move.png",
+      "art_src/raw/characters/smirk_fight.png",
+      "art_src/raw/characters/smirk_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/smirk_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/smirk_move.png",
+      "art_src/raw/characters/smirk_fight.png",
+      "art_src/raw/characters/smirk_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/smirk_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/smirk_move.png",
+      "art_src/raw/characters/smirk_fight.png",
+      "art_src/raw/characters/smirk_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/smirk_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/smirk_move.png",
+      "art_src/raw/characters/smirk_fight.png",
+      "art_src/raw/characters/smirk_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/tuxinator.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/tuxinator_move.png",
+      "art_src/raw/characters/tuxinator_fight.png",
+      "art_src/raw/characters/tuxinator_extra.png",
+      "art_src/raw/characters/tuxinator_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/tuxinator_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/tuxinator_move.png",
+      "art_src/raw/characters/tuxinator_fight.png",
+      "art_src/raw/characters/tuxinator_extra.png",
+      "art_src/raw/characters/tuxinator_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/tuxinator_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/tuxinator_move.png",
+      "art_src/raw/characters/tuxinator_fight.png",
+      "art_src/raw/characters/tuxinator_extra.png",
+      "art_src/raw/characters/tuxinator_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/tuxinator_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/tuxinator_move.png",
+      "art_src/raw/characters/tuxinator_fight.png",
+      "art_src/raw/characters/tuxinator_extra.png",
+      "art_src/raw/characters/tuxinator_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/tuxinator_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/tuxinator_move.png",
+      "art_src/raw/characters/tuxinator_fight.png",
+      "art_src/raw/characters/tuxinator_extra.png",
+      "art_src/raw/characters/tuxinator_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/tuxinator.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/tuxinator_move.png",
+      "art_src/raw/characters/tuxinator_fight.png",
+      "art_src/raw/characters/tuxinator_extra.png",
+      "art_src/raw/characters/tuxinator_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/tuxinator.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/tuxinator.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/tuxinator_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/tuxinator_move.png",
+      "art_src/raw/characters/tuxinator_fight.png",
+      "art_src/raw/characters/tuxinator_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/tuxinator_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/tuxinator_move.png",
+      "art_src/raw/characters/tuxinator_fight.png",
+      "art_src/raw/characters/tuxinator_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/tuxinator_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/tuxinator_move.png",
+      "art_src/raw/characters/tuxinator_fight.png",
+      "art_src/raw/characters/tuxinator_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/tuxinator_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/tuxinator_move.png",
+      "art_src/raw/characters/tuxinator_fight.png",
+      "art_src/raw/characters/tuxinator_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/tuxinator_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/tuxinator_move.png",
+      "art_src/raw/characters/tuxinator_fight.png",
+      "art_src/raw/characters/tuxinator_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/tuxinator_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/tuxinator_move.png",
+      "art_src/raw/characters/tuxinator_fight.png",
+      "art_src/raw/characters/tuxinator_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wolfgang.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/wolfgang_move.png",
+      "art_src/raw/characters/wolfgang_fight.png",
+      "art_src/raw/characters/wolfgang_extra.png",
+      "art_src/raw/characters/wolfgang_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wolfgang_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/wolfgang_move.png",
+      "art_src/raw/characters/wolfgang_fight.png",
+      "art_src/raw/characters/wolfgang_extra.png",
+      "art_src/raw/characters/wolfgang_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wolfgang_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/wolfgang_move.png",
+      "art_src/raw/characters/wolfgang_fight.png",
+      "art_src/raw/characters/wolfgang_extra.png",
+      "art_src/raw/characters/wolfgang_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wolfgang_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/wolfgang_move.png",
+      "art_src/raw/characters/wolfgang_fight.png",
+      "art_src/raw/characters/wolfgang_extra.png",
+      "art_src/raw/characters/wolfgang_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wolfgang_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/wolfgang_move.png",
+      "art_src/raw/characters/wolfgang_fight.png",
+      "art_src/raw/characters/wolfgang_extra.png",
+      "art_src/raw/characters/wolfgang_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wolfgang.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/wolfgang_move.png",
+      "art_src/raw/characters/wolfgang_fight.png",
+      "art_src/raw/characters/wolfgang_extra.png",
+      "art_src/raw/characters/wolfgang_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/wolfgang.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/wolfgang.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wolfgang_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/wolfgang_move.png",
+      "art_src/raw/characters/wolfgang_fight.png",
+      "art_src/raw/characters/wolfgang_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wolfgang_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/wolfgang_move.png",
+      "art_src/raw/characters/wolfgang_fight.png",
+      "art_src/raw/characters/wolfgang_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wolfgang_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/wolfgang_move.png",
+      "art_src/raw/characters/wolfgang_fight.png",
+      "art_src/raw/characters/wolfgang_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wolfgang_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/wolfgang_move.png",
+      "art_src/raw/characters/wolfgang_fight.png",
+      "art_src/raw/characters/wolfgang_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wolfgang_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/wolfgang_move.png",
+      "art_src/raw/characters/wolfgang_fight.png",
+      "art_src/raw/characters/wolfgang_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wolfgang_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/wolfgang_move.png",
+      "art_src/raw/characters/wolfgang_fight.png",
+      "art_src/raw/characters/wolfgang_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wuhoo.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/wuhoo_move.png",
+      "art_src/raw/characters/wuhoo_fight.png",
+      "art_src/raw/characters/wuhoo_extra.png",
+      "art_src/raw/characters/wuhoo_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wuhoo_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/wuhoo_move.png",
+      "art_src/raw/characters/wuhoo_fight.png",
+      "art_src/raw/characters/wuhoo_extra.png",
+      "art_src/raw/characters/wuhoo_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wuhoo_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/wuhoo_move.png",
+      "art_src/raw/characters/wuhoo_fight.png",
+      "art_src/raw/characters/wuhoo_extra.png",
+      "art_src/raw/characters/wuhoo_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wuhoo_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/wuhoo_move.png",
+      "art_src/raw/characters/wuhoo_fight.png",
+      "art_src/raw/characters/wuhoo_extra.png",
+      "art_src/raw/characters/wuhoo_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wuhoo_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/wuhoo_move.png",
+      "art_src/raw/characters/wuhoo_fight.png",
+      "art_src/raw/characters/wuhoo_extra.png",
+      "art_src/raw/characters/wuhoo_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wuhoo.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/wuhoo_move.png",
+      "art_src/raw/characters/wuhoo_fight.png",
+      "art_src/raw/characters/wuhoo_extra.png",
+      "art_src/raw/characters/wuhoo_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/wuhoo.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/wuhoo.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wuhoo_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/wuhoo_move.png",
+      "art_src/raw/characters/wuhoo_fight.png",
+      "art_src/raw/characters/wuhoo_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wuhoo_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/wuhoo_move.png",
+      "art_src/raw/characters/wuhoo_fight.png",
+      "art_src/raw/characters/wuhoo_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wuhoo_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/wuhoo_move.png",
+      "art_src/raw/characters/wuhoo_fight.png",
+      "art_src/raw/characters/wuhoo_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wuhoo_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/wuhoo_move.png",
+      "art_src/raw/characters/wuhoo_fight.png",
+      "art_src/raw/characters/wuhoo_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wuhoo_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/wuhoo_move.png",
+      "art_src/raw/characters/wuhoo_fight.png",
+      "art_src/raw/characters/wuhoo_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/wuhoo_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/wuhoo_move.png",
+      "art_src/raw/characters/wuhoo_fight.png",
+      "art_src/raw/characters/wuhoo_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/yeti.webp",
+    "kind": "character_hd",
+    "source_raw": [
+      "art_src/raw/characters/yeti_move.png",
+      "art_src/raw/characters/yeti_fight.png",
+      "art_src/raw/characters/yeti_extra.png",
+      "art_src/raw/characters/yeti_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/yeti_rim.webp",
+    "kind": "character_hd_rim",
+    "source_raw": [
+      "art_src/raw/characters/yeti_move.png",
+      "art_src/raw/characters/yeti_fight.png",
+      "art_src/raw/characters/yeti_extra.png",
+      "art_src/raw/characters/yeti_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/yeti_v1.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/yeti_move.png",
+      "art_src/raw/characters/yeti_fight.png",
+      "art_src/raw/characters/yeti_extra.png",
+      "art_src/raw/characters/yeti_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/yeti_v2.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/yeti_move.png",
+      "art_src/raw/characters/yeti_fight.png",
+      "art_src/raw/characters/yeti_extra.png",
+      "art_src/raw/characters/yeti_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/yeti_v3.webp",
+    "kind": "character_hd_variant",
+    "source_raw": [
+      "art_src/raw/characters/yeti_move.png",
+      "art_src/raw/characters/yeti_fight.png",
+      "art_src/raw/characters/yeti_extra.png",
+      "art_src/raw/characters/yeti_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/yeti.json",
+    "kind": "character_hd_atlas",
+    "source_raw": [
+      "art_src/raw/characters/yeti_move.png",
+      "art_src/raw/characters/yeti_fight.png",
+      "art_src/raw/characters/yeti_extra.png",
+      "art_src/raw/characters/yeti_combat.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/portraits/hd/yeti.webp",
+    "kind": "portrait_hd",
+    "source_raw": [
+      "art_src/raw/portraits/yeti.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/yeti_mini.webp",
+    "kind": "character_hd_mini",
+    "source_raw": [
+      "art_src/raw/characters/yeti_move.png",
+      "art_src/raw/characters/yeti_fight.png",
+      "art_src/raw/characters/yeti_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/yeti_mini_rim.webp",
+    "kind": "character_hd_rim_mini",
+    "source_raw": [
+      "art_src/raw/characters/yeti_move.png",
+      "art_src/raw/characters/yeti_fight.png",
+      "art_src/raw/characters/yeti_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/yeti_mini_v1.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/yeti_move.png",
+      "art_src/raw/characters/yeti_fight.png",
+      "art_src/raw/characters/yeti_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/yeti_mini_v2.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/yeti_move.png",
+      "art_src/raw/characters/yeti_fight.png",
+      "art_src/raw/characters/yeti_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/yeti_mini_v3.webp",
+    "kind": "character_hd_variant_mini",
+    "source_raw": [
+      "art_src/raw/characters/yeti_move.png",
+      "art_src/raw/characters/yeti_fight.png",
+      "art_src/raw/characters/yeti_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
+  },
+  {
+    "path": "public/assets/characters/hd/yeti_mini.json",
+    "kind": "character_hd_atlas_mini",
+    "source_raw": [
+      "art_src/raw/characters/yeti_move.png",
+      "art_src/raw/characters/yeti_fight.png",
+      "art_src/raw/characters/yeti_extra.png"
+    ],
+    "tool": "tools/sprite_pipeline.py",
+    "prompt_file": "art_src/prompts/characters.md",
+    "generator": "OpenAI image generation via Codex",
+    "license": "Project-owned, AI-generated; original design",
+    "created": "2026-12-15"
   }
 ]

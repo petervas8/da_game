@@ -49,7 +49,7 @@ export function quietBackdrop(scene: Phaser.Scene, opts: QuietBackdropOptions): 
   const boost = settings.get('highContrastTags') ? 1.3 : 1;
   const alpha = Math.min(0.6, Math.max(0, opts.amount * boost));
   const r = scene.add.rectangle(
-    opts.x ?? 0, opts.y ?? 0, opts.w ?? cam.width, opts.h ?? cam.height, opts.tint ?? POP_QUIET_TINT, alpha,
+    opts.x ?? 0, opts.y ?? 0, opts.w ?? cam.width / cam.zoom, opts.h ?? cam.height / cam.zoom, opts.tint ?? POP_QUIET_TINT, alpha,
   ).setOrigin(0).setDepth(opts.depth);
   if (opts.container) {
     scene.children.remove(r);
@@ -142,6 +142,16 @@ export function bakeRimTexture(scene: Phaser.Scene, srcKey: string, color: numbe
   return key;
 }
 
+/**
+ * Rims baked offline (HD hero atlases): source texture key -> white rim texture with the same frame
+ * names and cells (no padding). Baking a rim at runtime on textures that big would take too long.
+ */
+const prebakedRims = new Map<string, string>();
+
+export function setPrebakedRim(srcKey: string, rimKey: string): void {
+  prebakedRims.set(srcKey, rimKey);
+}
+
 function shadowKey(scene: Phaser.Scene, w: number, h: number, alpha: number): string {
   const a = Math.round(alpha * 100);
   return ensureTexture(scene, `aa_pop_shadow_${w}x${h}_${a}`, w, h, (p) => {
@@ -193,6 +203,8 @@ interface Follower {
   rimAlpha: number;
   rimThick: number;
   rimFilter: ((frameName: string) => boolean) | null;
+  /** Rim cell padding in texture px: the rim thickness for runtime bakes, 0 for prebaked rims. */
+  rimPad: number;
   srcKey: string;
   frameName: string | null;
   /** Last crop applied to the rim, as a string key (cheap change check). */
@@ -246,7 +258,7 @@ class PopLayer {
     const container = target.parentContainer;
     const highContrast = settings.get('highContrastTags');
     const f: Follower = {
-      target, rim: null, rimColor: POP_RIM_LIGHT, rimAlpha: 1, rimThick: 1, rimFilter: null, srcKey: '', frameName: null, cropKey: '',
+      target, rim: null, rimColor: POP_RIM_LIGHT, rimAlpha: 1, rimThick: 1, rimFilter: null, rimPad: 0, srcKey: '', frameName: null, cropKey: '',
       shadow: null, shadowOpts: null, inContainer: !!container,
     };
     if (opts.shadow) {
@@ -318,11 +330,23 @@ class PopLayer {
       const key = t.texture.key;
       if (key !== f.srcKey) {
         f.srcKey = key;
-        const k0 = performance.now();
-        const before = this.scene.textures.exists(`${key}__rim_${f.rimColor.toString(16)}_${f.rimThick}`);
-        const rimKey = bakeRimTexture(this.scene, key, f.rimColor, f.rimThick);
-        if (!before && this.scene.textures.exists(rimKey)) noteBake(key, performance.now() - k0);
-        rim.setTexture(rimKey);
+        const pre = prebakedRims.get(key);
+        if (pre && this.scene.textures.exists(pre)) {
+          // A white offline rim; other colours are a multiply tint of it. Its width is fixed at one
+          // logical pixel (High-contrast tags do not thicken it), and its cells are not padded.
+          rim.setTexture(pre);
+          if (f.rimColor === POP_RIM_LIGHT) rim.clearTint();
+          else rim.setTint(f.rimColor);
+          f.rimPad = 0;
+        } else {
+          const k0 = performance.now();
+          const before = this.scene.textures.exists(`${key}__rim_${f.rimColor.toString(16)}_${f.rimThick}`);
+          const rimKey = bakeRimTexture(this.scene, key, f.rimColor, f.rimThick);
+          if (!before && this.scene.textures.exists(rimKey)) noteBake(key, performance.now() - k0);
+          rim.setTexture(rimKey);
+          rim.clearTint();
+          f.rimPad = f.rimThick;
+        }
         f.frameName = null;
       }
       const name = t.frame.name;
@@ -336,7 +360,7 @@ class PopLayer {
       ok = ok && f.frameName !== null;
       rim.visible = shown && ok;
       if (rim.visible) {
-        const th = f.rimThick;
+        const th = f.rimPad;
         rim.setDisplayOrigin(t.displayOriginX + th, t.displayOriginY + th);
         rim.x = t.x;
         rim.y = t.y;

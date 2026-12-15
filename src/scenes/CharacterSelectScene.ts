@@ -24,6 +24,7 @@ import { input } from '@/core/input';
 import { flow, session } from '@/core/session';
 import { settings } from '@/core/settings';
 import { PAL, PlayerTag, drawPanel, fitText, strokeCutRect, ui } from '@/core/ui';
+import { setPortraitCrop } from '@/core/characters';
 import { CHARACTERS, getCharacter } from '@/data/characters';
 import { ARENA_MOVE_SLOTS, arenaMoves } from './menu/arenaMoves';
 import { cursorCorner, gridMove, predictVariant, randomOther, wrapIndex } from './menu/logic';
@@ -142,7 +143,7 @@ export class CharacterSelectScene extends MenuScene {
       g.fillStyle(c.accent, 0.45).fillRect(x + 2, y + 2, TILE_W - 4, TILE_H - 4);
       g.fillStyle(0xffffff, 0.15).fillRect(x + 2, y + 2, TILE_W - 4, 2);
       const img = this.add.image(x + 2 - FACE_X, y + 2 - FACE_Y, portraitKey(this, c.id)).setOrigin(0, 0).setDepth(21);
-      img.setCrop(FACE_X, FACE_Y, TILE_W - 4, TILE_H - 4);
+      setPortraitCrop(img, FACE_X, FACE_Y, TILE_W - 4, TILE_H - 4);
     });
     // spare cells of the last row: a dim empty slot, never selectable (gridMove skips them)
     for (let i = CHARACTERS.length; i < COLS * ROWS; i++) {
@@ -182,7 +183,7 @@ export class CharacterSelectScene extends MenuScene {
     c.add(g);
     const portrait = this.make.image({ x: right ? PANEL_W - 168 : 8, y: ART_H - 160 + 6, key: portraitKey(this, slot.characterId) }, false).setOrigin(0, 0);
     portrait.setFlipX(right);
-    portrait.setCrop(0, 7, 160, 147);
+    setPortraitCrop(portrait, 0, 7, 160, 147);
     c.add(portrait);
     const flash = this.add.rectangle(3, 3, PANEL_W - 6, ART_H - 3, PAL.white, 0.6);
     flash.setOrigin(0, 0).setVisible(false);
@@ -380,7 +381,7 @@ export class CharacterSelectScene extends MenuScene {
     const locked = slot.isBot || this.locked.has(slot.index);
     if (p.shown !== id) {
       p.portrait.setTexture(portraitKey(this, id));
-      p.portrait.setCrop(0, 7, 160, 147);
+      setPortraitCrop(p.portrait, 0, 7, 160, 147);
       p.name.setText(def.name.toUpperCase());
       fitText(p.name, PANEL_W - 12);
       p.title.setText(def.title);

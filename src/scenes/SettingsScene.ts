@@ -3,7 +3,7 @@ import { audio } from '@/core/audio';
 import { t } from '@/core/i18n';
 import { input } from '@/core/input';
 import { flow } from '@/core/session';
-import { settings, RULES_CARD_VALUES, TOUCH_CONTROLS_VALUES } from '@/core/settings';
+import { settings, GRAPHICS_VALUES, RULES_CARD_VALUES, TOUCH_CONTROLS_VALUES } from '@/core/settings';
 import { isFullscreen, MenuList, PAL, toggleFullscreen, ui } from '@/core/ui';
 import { SceneKeys } from './sceneKeys';
 import { MenuScene } from './menu/MenuScene';
@@ -13,7 +13,7 @@ import { menuIconKey } from './menu/emblems';
 
 const KEYS = [
   'masterVolume', 'musicVolume', 'sfxVolume', 'voiceVolume', 'subtitles', 'screenShake',
-  'flashes', 'reducedMotion', 'highContrastTags', 'integerScaling', 'fullscreen', 'rumble', 'touchControls', 'rulesCard', 'reset',
+  'flashes', 'reducedMotion', 'highContrastTags', 'graphics', 'integerScaling', 'fullscreen', 'rumble', 'touchControls', 'rulesCard', 'reset',
 ] as const;
 type Key = typeof KEYS[number];
 
@@ -33,7 +33,8 @@ export class SettingsScene extends MenuScene {
     ui.panel(this, 66, 70, 490, 412, { cut: 10 }).setDepth(10);
     this.info = this.add.container(576, 70).setDepth(10);
     this.list = ui.menu(this, 90, 82, this.items(), {
-      width: 444, itemHeight: 24, gap: 2, font: 'title',
+      // gap 1 (was 2) so the 16th row (Graphics) still fits the panel
+      width: 444, itemHeight: 24, gap: 1, font: 'title',
       onBack: () => flow.toMainMenu(),
       onFocus: () => this.describe(),
       onSelect: (_, i) => this.change(KEYS[i], 1),
@@ -49,7 +50,7 @@ export class SettingsScene extends MenuScene {
     return KEYS.map(id => {
       const label = t(id === 'flashes' ? 'settings.reduce_flashes' : `settings.${id}`);
       if (id === 'reset') return { id, label };
-      if (id === 'touchControls' || id === 'rulesCard') return { id, label, value: t(`settings.value.${settings.get(id)}`) };
+      if (id === 'touchControls' || id === 'rulesCard' || id === 'graphics') return { id, label, value: t(`settings.value.${settings.get(id)}`) };
       const v = id === 'fullscreen' ? isFullscreen() : id === 'flashes' ? !settings.get(id) : settings.get(id);
       const value = typeof v === 'number' ? t('settings.percent', { value: Math.round(v * 100) }) : t(v ? 'common.on' : 'common.off');
       return { id, label, value };
@@ -72,7 +73,7 @@ export class SettingsScene extends MenuScene {
       { align: 'center', color: PAL.focus, maxWidth: 284 }));
     const help = this.confirming ? 'settings.reset_warning' : id === 'flashes' ? 'settings.reduce_help' : `settings.help.${id}`;
     c.add(ui.text(this, 158, 226, t(help), 'title', { align: 'center', color: PAL.textDim, maxWidth: 274 }));
-    const value = id !== 'reset' && id !== 'fullscreen' && id !== 'touchControls' && id !== 'rulesCard' ? settings.get(id) : null;
+    const value = id !== 'reset' && id !== 'fullscreen' && id !== 'touchControls' && id !== 'rulesCard' && id !== 'graphics' ? settings.get(id) : null;
     if (typeof value === 'number') {
       const g = this.make.graphics({}, false);
       for (let i = 0; i < 10; i++) {
@@ -106,6 +107,17 @@ export class SettingsScene extends MenuScene {
       });
       return;
     }
+    if (id === 'graphics') {
+      // The render size is fixed when the game boots, so a switch saves and reloads.
+      const next = GRAPHICS_VALUES[(GRAPHICS_VALUES.indexOf(settings.get(id)) + dir + GRAPHICS_VALUES.length) % GRAPHICS_VALUES.length];
+      settings.set(id, next);
+      audio.sfx('ui_confirm');
+      this.refresh();
+      this.list.setInputEnabled(false);
+      ui.toast(this, t('settings.graphics_reload'));
+      this.time.delayedCall(450, () => window.location.reload());
+      return;
+    }
     if (id === 'touchControls' || id === 'rulesCard') {
       const all: readonly string[] = id === 'touchControls' ? TOUCH_CONTROLS_VALUES : RULES_CARD_VALUES;
       const next = all[(all.indexOf(settings.get(id)) + dir + all.length) % all.length];
@@ -132,7 +144,17 @@ export class SettingsScene extends MenuScene {
     const m = input.menu('any');
     if (!m.back && !m.confirm) return;
     if (m.confirm) {
+      const hadGraphics = settings.get('graphics');
       settings.reset();
+      if (settings.get('graphics') !== hadGraphics) {
+        // The render size is fixed at boot, so a changed Graphics value needs a reload (like the row itself).
+        audio.sfx('ui_confirm');
+        this.confirming = false;
+        this.list.setInputEnabled(false);
+        ui.toast(this, t('settings.graphics_reload'));
+        this.time.delayedCall(450, () => window.location.reload());
+        return;
+      }
       ui.toast(this, t('settings.reset_done'));
     }
     audio.sfx(m.confirm ? 'ui_confirm' : 'ui_back');

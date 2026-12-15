@@ -61,6 +61,21 @@ python3 tools/check_sprites.py smirk bossman slayclaus && python3 tools/check_sp
 python3 tools/mini_contact.py
 ```
 
+### HD heroes (Graphics: HD)
+
+`--hd` writes smooth atlases for the HD graphics setting from the same raw sheets: same frame names,
+frames and anchors, cells 3x bigger (H in `tools/sprite_hd.py`, HD_SCALE in
+`src/core/characters/hdChoice.ts`), Lanczos on premultiplied alpha, green despill, no palette work. It
+also writes the pop rim (`<id>_rim.webp`) and the mini set, plus a 480 px portrait. All HD files are lossy WebP (quality 86, alpha kept), about 1.4 MB per hero. Costume variants use a mask closed over stains so pants and shirts recolour whole. Output goes to
+`public/assets/characters/hd/` and `public/assets/portraits/hd/`; a hero without these files stays
+pixel art in HD mode.
+
+```bash
+flock art_src/.pipeline.lock python3 tools/sprite_pipeline.py --hd mcpain
+flock art_src/.pipeline.lock python3 tools/sprite_pipeline.py --hd --all   # every hero (about 2 min)
+# check: art_src/review/hd/<id>_atlas.png and <id>_mini_atlas.png (rim + atlas on grey)
+```
+
 `--mini` writes `public/assets/characters/<id>_mini.png|.json` and `<id>_mini_v1..v3.png` (384×192, one
 shared JSON), plus `art_src/review/<id>_mini_contact.png|_colours.png|_anims.gif` and manifest rows. A hero
 needs only its normal spec. The 96 px coordinates in `nudges`, `reuse`, `cleanup`, `depth`, `costume` and

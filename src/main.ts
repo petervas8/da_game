@@ -12,6 +12,7 @@ import { bindFlowToGame } from '@/core/session/phaserBinding';
 import { settings } from '@/core/settings';
 import { initTouch, touchEnabled } from '@/core/touch';
 import { OverlayScene, setupScreen, toggleFullscreen, ui } from '@/core/ui';
+import { applyRenderZoom, bootRenderZoom } from '@/core/ui/screen';
 import { allGameScenes } from '@/games/registry';
 import { BootScene } from '@/scenes/BootScene';
 import { DevLauncherScene } from '@/scenes/DevLauncherScene';
@@ -38,11 +39,15 @@ const MENU_SCENES: (new () => Phaser.Scene)[] = [
   PodiumScene,
 ];
 
+// Graphics: Pixel renders 960x540 as always. HD renders at a whole multiple and zooms every camera
+// (applyRenderZoom), so game code still sees 960x540.
+const zoom = bootRenderZoom();
+
 const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
-  width: GAME_W,
-  height: GAME_H,
+  width: GAME_W * zoom,
+  height: GAME_H * zoom,
   backgroundColor: '#18141f',
   pixelArt: true,
   roundPixels: true,
@@ -53,8 +58,8 @@ const game = new Phaser.Game({
     // Fullscreen the #game element itself, so the HTML touch layer (its child) stays on screen.
     fullscreenTarget: 'game',
     autoCenter: Phaser.Scale.CENTER_BOTH,
-    width: GAME_W,
-    height: GAME_H,
+    width: GAME_W * zoom,
+    height: GAME_H * zoom,
   },
   // Input and audio are our own services (core/input, core/audio), not Phaser's plugins.
   input: { keyboard: false, gamepad: false, mouse: true, touch: true },
@@ -67,6 +72,7 @@ input.init(game);
 audio.init();
 if (flags.mute) audio.setMuted(true);
 bindFlowToGame(game);
+applyRenderZoom(game, zoom);
 setupScreen(game);
 initTouch(game);
 

@@ -3,9 +3,12 @@
  * settings.integerScaling the display size snaps to whole multiples (when the window is at least
  * 960x540, otherwise it falls back to plain FIT so the game never overflows).
  */
-import type * as Phaser from 'phaser';
+import * as Phaser from 'phaser';
 import { GAME_H, GAME_W } from '@/core/contracts';
 import { settings } from '@/core/settings';
+import { pickRenderZoom } from './renderZoom';
+
+export { pickRenderZoom } from './renderZoom';
 
 let gameRef: Phaser.Game | null = null;
 
@@ -48,4 +51,48 @@ export function toggleFullscreen(): void {
 
 export function isFullscreen(): boolean {
   return gameRef?.scale.isFullscreen ?? false;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Render zoom (Graphics: HD)
+// ---------------------------------------------------------------------------------------------------
+
+/** Zoom read at boot from the saved setting and the screen. */
+export function bootRenderZoom(): number {
+  if (typeof window === 'undefined') return 1;
+  const s = window.screen;
+  return pickRenderZoom(settings.get('graphics'), s?.width ?? GAME_W, s?.height ?? GAME_H, window.devicePixelRatio || 1);
+}
+
+let zoomRef = 1;
+
+/** Current render zoom (1 in Pixel mode). */
+export function renderZoom(): number {
+  return zoomRef;
+}
+
+function zoomCamera(scene: Phaser.Scene): void {
+  const cam = scene.cameras?.main;
+  // Origin 0: the zoom grows from the top-left, so world 0..960 fills the 960*z canvas.
+  if (cam && cam.zoom !== zoomRef) cam.setOrigin(0, 0).setZoom(zoomRef);
+}
+
+/**
+ * One shared place for the HD render scale: the canvas is GAME_W*z x GAME_H*z and every scene's
+ * main camera zooms by z, so all game code keeps 960x540 logical coordinates. The camera manager
+ * makes a fresh main camera on each scene start; this listener runs after it (added later).
+ */
+export function applyRenderZoom(game: Phaser.Game, zoom: number): void {
+  zoomRef = zoom;
+  if (zoom === 1) return;
+  const hook = () => {
+    for (const scene of game.scene.scenes) {
+      scene.sys.events.on(Phaser.Scenes.Events.START, () => zoomCamera(scene));
+      scene.sys.events.on(Phaser.Scenes.Events.CREATE, () => zoomCamera(scene));
+      zoomCamera(scene);
+    }
+  };
+  // The scene list fills on READY (after the default textures load), which may come after boot.
+  if (game.scene.scenes.length > 0) hook();
+  else game.events.once(Phaser.Core.Events.READY, hook);
 }

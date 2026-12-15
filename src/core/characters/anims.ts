@@ -12,6 +12,7 @@ import {
   CHARACTER_ANIMS, CHARACTER_FRAMES, type CharacterFrame,
 } from '@/core/contracts';
 import { hasAsset } from '@/core/assets';
+import { loadHdPortraits } from './hdPortrait';
 import { CHARACTERS, CHARACTER_VARIANTS, atlasKeyFor, getCharacter } from '@/data/characters';
 import { PAL } from '@/core/ui/palette';
 import { ensureTexture } from '@/core/ui/pixelTex';
@@ -63,6 +64,7 @@ export function loadCharacterAssets(load: Phaser.Loader.LoaderPlugin, base = 'as
     if (hasAsset(`portraits/${c.id}.png`)) load.image(c.portraitKey, `${base}portraits/${c.id}.png`);
     if (hasAsset(`icons/${c.id}.png`)) load.image(c.iconKey, `${base}icons/${c.id}.png`);
   }
+  loadHdPortraits(load, base);
 }
 
 /**

@@ -14,6 +14,8 @@ export interface SettingsData {
   touchControls: TouchControlsSetting;
   /** When the rules card shows before a match. */
   rulesCard: RulesCardSetting;
+  /** 'hd' draws at a higher backing resolution with smooth hero art. Read once at boot (needs a reload). */
+  graphics: GraphicsSetting;
   /** Games whose rules card was shown once (for rulesCard 'first'). Keys are GameIds. */
   rulesSeen: Record<string, boolean>;
   bindings: { kb1: Record<string, string[]>; kb2: Record<string, string[]> } | null;
@@ -25,6 +27,8 @@ export type SettingsKey = keyof SettingsData;
 
 export type TouchControlsSetting = 'auto' | 'on' | 'off';
 export type RulesCardSetting = 'always' | 'first' | 'off';
+export type GraphicsSetting = 'pixel' | 'hd';
+export const GRAPHICS_VALUES: readonly GraphicsSetting[] = ['pixel', 'hd'];
 export const TOUCH_CONTROLS_VALUES: readonly TouchControlsSetting[] = ['auto', 'on', 'off'];
 export const RULES_CARD_VALUES: readonly RulesCardSetting[] = ['always', 'first', 'off'];
 
@@ -32,6 +36,7 @@ export const RULES_CARD_VALUES: readonly RulesCardSetting[] = ['always', 'first'
 const ENUM_KEYS: Partial<Record<SettingsKey, readonly string[]>> = {
   touchControls: TOUCH_CONTROLS_VALUES,
   rulesCard: RULES_CARD_VALUES,
+  graphics: GRAPHICS_VALUES,
 };
 
 export const SETTINGS_STORAGE_KEY = 'action-arcade.settings.v1';
@@ -52,6 +57,7 @@ export function defaultSettings(): SettingsData {
     rumble: true,
     touchControls: 'auto',
     rulesCard: 'always',
+    graphics: 'pixel',
     rulesSeen: {},
     bindings: null,
     lastMatchSettings: {},

@@ -110,7 +110,10 @@ export class Fx {
     const amount = Math.min(MAX_SHAKE_PX, px) * scale;
     if (amount < 0.5) return;
     const cam = this.scene.cameras.main;
-    cam.shake(Math.min(MAX_SHAKE_MS, ms), new Phaser.Math.Vector2(amount / GAME_W, amount / GAME_H), true);
+    // Phaser scales the intensity by the camera size and twice by its zoom; dividing by zoom^2 keeps
+    // the shake `amount` logical pixels in HD (zoom 1 in Pixel mode: unchanged).
+    const z2 = cam.zoom * cam.zoom;
+    cam.shake(Math.min(MAX_SHAKE_MS, ms), new Phaser.Math.Vector2(amount / (GAME_W * z2), amount / (GAME_H * z2)), true);
   }
 
   /** Full-screen flash: 60% alpha, at most ~2 ticks. Removed entirely by "Reduce flashing". */

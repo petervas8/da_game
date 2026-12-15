@@ -12,6 +12,7 @@ from PIL import Image
 
 from sprite_pixels import MASTER, INK, key, recolour, reduce_art, remove_flecks
 from sprite_review import review
+from sprite_hd import build_hd
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "art_src"
@@ -249,10 +250,12 @@ def pack(frames, hero, prof=FULL):
 
 def update_manifest(files, spec):
     entries = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else []
-    by_path = {row["path"]: row for row in entries}
+    # Drop HD rows whose file is gone (the pilot's PNGs, replaced by WebP).
+    by_path = {row["path"]: row for row in entries
+               if "/hd/" not in row["path"] or (ROOT / row["path"]).exists()}
     for path, kind in files.items():
         name = path.relative_to(ROOT).as_posix()
-        sources = [spec["portrait"]] if kind in ["portrait", "icon"] else spec["sheets"].values()
+        sources = [spec["portrait"]] if kind in ["portrait", "icon", "portrait_hd"] else spec["sheets"].values()
         by_path[name] = dict(
             path=name, kind=kind, source_raw=["art_src/raw/" + s["path"] for s in sources],
             tool="tools/sprite_pipeline.py", prompt_file="art_src/prompts/characters.md",
@@ -299,6 +302,14 @@ def build(hero, prof=FULL):
     print(f"{hero}{sfx}: {len(frames)} frames{' (with combat)' if extra else ''}, {len(files)} shipped files")
 
 
+def build_hd_set(hero, mini=False):
+    """Smooth HD atlases (graphics setting "HD") from the same raw sheets; see tools/sprite_hd.py."""
+    spec = json.loads((ART / "specs" / f"{hero}.json").read_text())
+    names, _ = contract()
+    spec, extra = with_combat(spec, hero, MINI if mini else FULL)
+    update_manifest(build_hd(hero, spec, names + extra, mini, ROOT, ART, split), spec)
+
+
 def hero_ids():
     """Every id that has a spec with raw sheets (the asset specs live in a subfolder)."""
     return sorted(p.stem for p in (ART / "specs").glob("*.json") if "sheets" in json.loads(p.read_text()))
@@ -312,12 +323,18 @@ def main():
     parser.add_argument("--both", action="store_true",
                         help="write the full atlas and then the mini atlas; use this for a new hero")
     parser.add_argument("--all", action="store_true", help="every hero that has a spec")
+    parser.add_argument("--hd", action="store_true",
+                        help="write only the smooth HD atlases (full and mini) to public/assets/characters/hd/")
     args = parser.parse_args()
     heroes = hero_ids() if args.all else args.heroes
     if not heroes:
         parser.error("Give hero ids or --all")
     # Reduce from raw, once per scale. Run under `flock art_src/.pipeline.lock`.
     for hero_id in heroes:
+        if args.hd:
+            build_hd_set(hero_id)
+            build_hd_set(hero_id, mini=True)
+            continue
         if not args.mini:
             build(hero_id, FULL)
         if args.mini or args.both:

@@ -262,3 +262,15 @@ The game is hosted at https://petervas8.github.io/da_game/ by `.github/workflows
 every push to `main`). Pages on the free plan needs a public repo, so `da_game` was made public after a
 secrets scan of files and history found nothing. Rejected: a separate public repo with only the built
 game (more setup) and paying for GitHub Pro. Old commits show the owner's email; accepted.
+
+## 42. HD heroes graphics mode
+Settings → Graphics: Pixel (default) or HD. In HD the canvas renders at a whole-number multiple of
+960x540 (2x at 1080p, up to 4x) with one shared camera zoom, so game code keeps logical coordinates.
+Heroes then use atlases built from the raw drawings at 3x (`--hd` in the sprite pipeline): smooth
+filtering, rim baked offline. HD textures carry resolution 3 and a logical 96 px frame, so games keep
+`setScale(1)`. AGENTS.md rule 8 (integer scaling) is waived for HD hero sprites only. Maps, props and
+menus stay pixel art. Rejected: turning off pixelArt (blurs, does not sharpen) and HD for everything
+(maps' raw art is only ~1.7x, small gain for the cost). H=3, not 4: 1:1 at 1440p, ~1.8x smaller files.
+HD files are WebP (~1.4 MB per hero, 32 MB for 23 vs ~130 MB as PNG) because the game is served from
+GitHub Pages and phones. Portrait crops in HD use a trimmed frame (`hdPortrait.ts`) since `setCrop`
+works in texture pixels.

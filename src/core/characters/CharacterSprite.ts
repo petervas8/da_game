@@ -11,7 +11,8 @@ import { settings } from '@/core/settings';
 import { PAL } from '@/core/ui/palette';
 import { ellipseMask, ensureTexture } from '@/core/ui/pixelTex';
 import { PlayerTag } from '@/core/ui/PlayerTag';
-import { CHARACTER_SCALES, animKey, atlasKeyAt, registerCharacterAnims, type CharacterAnim, type CharacterScale } from './anims';
+import { CHARACTER_SCALES, animKey, registerCharacterAnims, type CharacterAnim, type CharacterScale } from './anims';
+import { heroTextureKey, onHdReady, requestHdHeroes } from './hd';
 
 export interface CharacterSpriteOptions {
   /** Head tag (P-number + shape). Default true for seats, false for plain characters. */
@@ -115,7 +116,7 @@ export class CharacterSprite {
     this.bob = opts.bob ?? true;
     this.depthBase = opts.depthBase ?? 20;
     registerCharacterAnims(scene, this.scale); // no-op after the first call; covers scenes started without Preload
-    this.texKey = atlasKeyAt(this.scale, this.characterId, this.variant);
+    this.texKey = heroTextureKey(scene, this.scale, this.characterId, this.variant);
 
     this.shadow = opts.shadow ?? true
       ? scene.add.image(0, 0, shadowTexture(scene, this.playerIndex, this.scale)).setDepth(18)
@@ -130,6 +131,10 @@ export class CharacterSprite {
     this.tag = this.playerIndex !== null && (opts.tag ?? true) ? new PlayerTag(scene, this.playerIndex) : null;
     this.play('idle');
     this.setDepthByY();
+
+    // Graphics: HD. Ask for this hero's HD art (no-op in Pixel mode) and swap to it once it is ready.
+    requestHdHeroes(scene, [{ characterId: this.characterId, variant: this.variant }], [this.scale]);
+    onHdReady(scene, this.onHdReady);
 
     scene.events.on(Phaser.Scenes.Events.UPDATE, this.update, this);
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, this.destroy, this);
@@ -203,12 +208,25 @@ export class CharacterSprite {
   setCharacter(characterId: string, variant = 0): this {
     this.characterId = characterId;
     this.variant = variant;
-    this.texKey = atlasKeyAt(this.scale, characterId, variant);
+    this.texKey = heroTextureKey(this.scene, this.scale, characterId, variant);
+    requestHdHeroes(this.scene, [{ characterId, variant }], [this.scale]);
     const anim = this.current ?? 'idle';
     this.current = null;
     this.body.setTexture(this.texKey, 'idle_0');
     return this.play(anim);
   }
+
+  private readonly onHdReady = (): void => {
+    if (this.destroyed) return;
+    const key = heroTextureKey(this.scene, this.scale, this.characterId, this.variant);
+    if (key === this.texKey) return;
+    // Keep the pose and frame progress: same frame names in both atlases.
+    const frame = this.body.frame.name;
+    const progress = this.body.anims.getProgress();
+    this.setCharacter(this.characterId, this.variant);
+    if (this.body.anims.currentAnim) this.body.anims.setProgress(progress);
+    else this.body.setFrame(frame);
+  };
 
   private layout(): void {
     this.body.setPosition(this.x, this.y - this.lift - this.bobOffset);

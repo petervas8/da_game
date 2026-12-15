@@ -17,6 +17,7 @@ import { Banner } from '@/core/ui/Banner';
 import { PAL } from '@/core/ui/palette';
 import { text } from '@/core/ui/text';
 import { heroIconKey } from '@/core/ui/PlayerBadge';
+import { chooseHdPortrait, setPortraitCrop } from '@/core/characters';
 import { getCharacter } from '@/data/characters';
 import type { MenuItem } from '@/core/ui/MenuList';
 import {
@@ -873,8 +874,8 @@ export class ActionArenaScene extends MatchScene {
     const stripe = this.add.rectangle(0, 92, GAME_W, 4, this.color(e.player)).setOrigin(0, 0);
     const def = getCharacter(slot.characterId);
     const big = this.textures.exists(def.portraitKey);
-    const face = this.add.image(fromLeft ? 120 : GAME_W - 120, 48, big ? def.portraitKey : heroIconKey(this, slot.characterId));
-    if (big) face.setCrop(0, 30, 160, 96).setY(48 - 30 + 48 - 48);
+    const face = this.add.image(fromLeft ? 120 : GAME_W - 120, 48, big ? chooseHdPortrait(this, def.portraitKey) : heroIconKey(this, slot.characterId));
+    if (big) setPortraitCrop(face, 0, 30, 160, 96).setY(48 - 30 + 48 - 48);
     else face.setScale(2);
     face.setFlipX(!fromLeft);
     const label = text(this, fromLeft ? 230 : GAME_W - 230, 30, e.name.toUpperCase(), 'title', {
