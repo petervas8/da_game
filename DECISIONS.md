@@ -256,3 +256,9 @@ specials became R1 weapons (Bookmarks, Stapler Cannon, Golden Statuette); Major'
 Drill Charge because Major lost 82% to Governator. Bot balance is not human feel; playtests may still
 move numbers. The kit files and the in-game move list are the source of truth, not the CHARACTERS.md
 kit table.
+
+## 40. Public repo + GitHub Pages
+The game is hosted at https://petervas8.github.io/da_game/ by `.github/workflows/pages.yml` (build on
+every push to `main`). Pages on the free plan needs a public repo, so `da_game` was made public after a
+secrets scan of files and history found nothing. Rejected: a separate public repo with only the built
+game (more setup) and paying for GitHub Pro. Old commits show the owner's email; accepted.

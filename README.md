@@ -1,7 +1,9 @@
 # Action Arcade
 
 A local-multiplayer party game for the browser. Up to four players on one screen. Six arcade
-minigames. Twenty parody action heroes. Pixel art, chiptune music, controller first.
+minigames. Twenty-three parody action heroes. Pixel art, chiptune music, controller first.
+
+**Play it:** https://petervas8.github.io/da_game/ (updates on every push to `main`).
 
 > Status: in development. See `IMPLEMENTATION_PLAN.md` for what is done and what is next.
 
