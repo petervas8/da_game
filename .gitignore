@@ -9,3 +9,19 @@ tools/.tts_spend.json.lock
 art_src/**/raw_tmp
 __pycache__
 .DS_Store
+
+# secrets and local tool state (added before going public)
+.claude/
+.codex/
+.vscode/
+.idea/
+*.pem
+*.key
+*.log
+.ruff_cache
+tools/.tts_spend.json
+credentials*.json
+
+# Re-downloaded by tools/build_fonts.py; lock file for the art pipeline.
+art_src/fonts_tmp/
+art_src/.pipeline.lock
